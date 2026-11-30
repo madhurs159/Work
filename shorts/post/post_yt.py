@@ -29,4 +29,8 @@ with open(f, "rb") as fh:
     u = requests.put(r.headers["Location"], headers={**H, "Content-Type": "video/mp4"}, data=fh, timeout=3600)
 if u.status_code >= 400: sys.exit(f"upload {u.status_code} {u.text}")
 v = u.json(); print("youtube:", v["id"], v["status"].get("privacyStatus"))
+if item.get("thumb"):   # custom thumbnails need a phone-verified channel; a failure here does not undo the upload
+    t = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={v['id']}",
+                      headers={**H, "Content-Type": "image/jpeg"}, data=(ROOT / item["thumb"]).read_bytes())
+    print("thumbnail:", t.status_code, "" if t.ok else t.text[:300])
 item["yt"] = v["id"]; Q.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n")

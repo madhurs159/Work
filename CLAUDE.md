@@ -23,6 +23,7 @@ Read this first in every session. The owner should not have to repeat any of it.
 3. `python3 audio.py <ep> unused dark` → `mix.wav` (music + SFX).
 4. `<ep>/film.html` — one shot per line; `node render.js <ep> --size 1920x1080` → `final.mp4`.
 5. `node <ep>/cut_shorts.js` → vertical shorts in `<ep>/shorts/`.
+6. `node thumb.js <ep> "<line1>" "<line2>" [focusX%] [bgWidth]` → `<ep>/thumb.jpg` (bg = a frame saved as `<ep>/thumb_bg.jpg`); set `thumb` on the long item in `post/queue.json`.
 
 Keep videos under 100 MB (GitHub limit) and H.264 level 4.0 (`-preset medium`) so phones play them.
 Episode 1 is `shorts/long1/` ("आख़िरी बस", 4:11).

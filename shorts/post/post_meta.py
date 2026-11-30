@@ -24,32 +24,33 @@ page = ok(requests.get(f"{G}/me", params={"fields": "id,name,instagram_business_
 PID = page["id"]; IG = (page.get("instagram_business_account") or {}).get("id")
 print("page:", page["name"], "| instagram:", IG or "not linked")
 data = f.read_bytes(); hdr = {"Authorization": f"OAuth {TOK}", "offset": "0", "file_size": str(len(data))}
-res = {}
+res = item.setdefault("ids", {})
+RAW = "https://raw.githubusercontent.com/madhurs159/Work/main/shorts/" + item["file"]   # repo is public: Instagram fetches the file itself
+def save(): Q.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n")
 
 if item["kind"] == "reel":
     # Facebook Reel
-    v = ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "start", "access_token": TOK}))
-    ok(requests.post(f"{RU}/video-upload/v27.0/{v['video_id']}", headers=hdr, data=data))
-    ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "finish", "video_id": v["video_id"],
-        "video_state": "PUBLISHED", "description": text, "access_token": TOK}))
-    res["fb"] = v["video_id"]; print("facebook reel:", v["video_id"])
+    if "fb" not in res:
+      v = ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "start", "access_token": TOK}))
+      ok(requests.post(f"{RU}/video-upload/v27.0/{v['video_id']}", headers=hdr, data=data))
+      ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "finish", "video_id": v["video_id"],
+          "video_state": "PUBLISHED", "description": text, "access_token": TOK}))
+      res["fb"] = v["video_id"]; save(); print("facebook reel:", v["video_id"])
     # Instagram Reel
-    if IG:
-        c = ok(requests.post(f"{G}/{IG}/media", data={"media_type": "REELS", "upload_type": "resumable",
+    if IG and "ig" not in res:
+        c = ok(requests.post(f"{G}/{IG}/media", data={"media_type": "REELS", "video_url": RAW,
             "caption": text, "share_to_feed": "true", "access_token": TOK}))
-        ok(requests.post(f"{RU}/ig-api-upload/v27.0/{c['id']}", headers=hdr, data=data))
         for _ in range(60):
             s = ok(requests.get(f"{G}/{c['id']}", params={"fields": "status_code,status", "access_token": TOK}))
             if s["status_code"] == "FINISHED": break
             if s["status_code"] in ("ERROR", "EXPIRED"): sys.exit(f"instagram processing failed: {s}")
             time.sleep(10)
         m = ok(requests.post(f"{G}/{IG}/media_publish", data={"creation_id": c["id"], "access_token": TOK}))
-        res["ig"] = m["id"]; print("instagram reel:", m["id"])
+        res["ig"] = m["id"]; save(); print("instagram reel:", m["id"])
 else:
     with open(f, "rb") as fh:
         v = ok(requests.post(f"https://graph-video.facebook.com/v27.0/{PID}/videos", files={"source": fh},
             data={"title": item["title"], "description": text, "access_token": TOK}, timeout=1800))
     res["fb"] = v["id"]; print("facebook video:", v["id"])
 
-item["done"] = time.strftime("%Y-%m-%d"); item["ids"] = res
-Q.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n")
+item["done"] = time.strftime("%Y-%m-%d"); save()

@@ -6,7 +6,7 @@ import json, os, sys, time
 from pathlib import Path
 import requests
 
-G = "https://graph.facebook.com/v21.0"; RU = "https://rupload.facebook.com"
+G = "https://graph.facebook.com/v27.0"; RU = "https://rupload.facebook.com"
 Q = Path(__file__).with_name("queue.json"); ROOT = Path(__file__).resolve().parent.parent
 q = json.loads(Q.read_text()); item = next((i for i in q["items"] if not i.get("done")), None)
 if not item: print("queue empty"); sys.exit(0)
@@ -29,7 +29,7 @@ res = {}
 if item["kind"] == "reel":
     # Facebook Reel
     v = ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "start", "access_token": TOK}))
-    ok(requests.post(f"{RU}/video-upload/v21.0/{v['video_id']}", headers=hdr, data=data))
+    ok(requests.post(f"{RU}/video-upload/v27.0/{v['video_id']}", headers=hdr, data=data))
     ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "finish", "video_id": v["video_id"],
         "video_state": "PUBLISHED", "description": text, "access_token": TOK}))
     res["fb"] = v["video_id"]; print("facebook reel:", v["video_id"])
@@ -37,7 +37,7 @@ if item["kind"] == "reel":
     if IG:
         c = ok(requests.post(f"{G}/{IG}/media", data={"media_type": "REELS", "upload_type": "resumable",
             "caption": text, "share_to_feed": "true", "access_token": TOK}))
-        ok(requests.post(f"{RU}/ig-api-upload/v21.0/{c['id']}", headers=hdr, data=data))
+        ok(requests.post(f"{RU}/ig-api-upload/v27.0/{c['id']}", headers=hdr, data=data))
         for _ in range(60):
             s = ok(requests.get(f"{G}/{c['id']}", params={"fields": "status_code,status", "access_token": TOK}))
             if s["status_code"] == "FINISHED": break
@@ -47,7 +47,7 @@ if item["kind"] == "reel":
         res["ig"] = m["id"]; print("instagram reel:", m["id"])
 else:
     with open(f, "rb") as fh:
-        v = ok(requests.post(f"https://graph-video.facebook.com/v21.0/{PID}/videos", files={"source": fh},
+        v = ok(requests.post(f"https://graph-video.facebook.com/v27.0/{PID}/videos", files={"source": fh},
             data={"title": item["title"], "description": text, "access_token": TOK}, timeout=1800))
     res["fb"] = v["id"]; print("facebook video:", v["id"])
 

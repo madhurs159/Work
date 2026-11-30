@@ -15,7 +15,7 @@ Read this first in every session. The owner should not have to repeat any of it.
 - Visual style: 80s cel anime, drawn in code (`shorts/opuscar/cel-anime-80s/`).
 - Voice: OmniVoice, narrator "voice A" (`shorts/voice_samples/narrator_A.wav`), heavy voice, directed delivery (`shorts/voice_ov.py`).
 - Formats: long video 16:9, 5–6 min (~700 Hindi words); 3–4 vertical Shorts cut from it; same Shorts go to Instagram Reels.
-- Posting: planned GitHub Actions workflow. YouTube secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`; Instagram needs a Professional account + Facebook Page + Graph API token. Not built yet.
+- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts the next item of `shorts/post/queue.json` daily (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube not built yet (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
 
 ## Pipeline (`shorts/`)
 1. `<ep>/lines.json` — script lines (id, who, say).

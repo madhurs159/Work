@@ -49,6 +49,7 @@ def _say(text, who, speed, seed):
     torch.manual_seed(seed)
     kw = voice_kw(who)
     a = raw(m.generate(text=text, language="hi", speed=speed, **kw))
+    if a.size < 2400 or not np.abs(a).max(): return _say(text, who, speed, seed + 1000)   # empty output: retry with another seed
     nz = np.where(np.abs(a) > 0.012 * np.abs(a).max())[0]; a = a[max(nz[0] - 400, 0): nz[-1] + 1800]   # trim silence
     return a * (0.11 / (np.sqrt(np.mean(a ** 2)) or 1e-6))
 

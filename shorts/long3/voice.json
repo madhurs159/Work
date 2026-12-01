@@ -1,0 +1,29 @@
+{
+ "narrator": {
+  "ref": "voice_samples/narrator_A.wav",
+  "ref_text": "रात के ग्यारह चालीस। अर्जुन ने आख़िरी बस पकड़ी। बस ख़ाली थी।"
+ },
+ "voices": {
+  "rohan": {
+   "ref_text": "भैया, एक टिकट। शिव नगर।"
+  },
+  "chowk": {
+   "instruct": "male, middle-aged, low pitch",
+   "ref_text": "साहब, मैं तो रात दस बजे घर चला जाता हूँ।",
+   "seed": 34
+  },
+  "dbl": {
+   "ref_text": "भैया, एक टिकट। शिव नगर।"
+  }
+ },
+ "speed": {
+  "narr": 0.88,
+  "rohan": 1.0,
+  "chowk": 0.92,
+  "dbl": 0.9
+ },
+ "lead": 0.8,
+ "gap": 0.7,
+ "tail": 3.0,
+ "lines": {}
+}

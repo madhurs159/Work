@@ -25,5 +25,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add shorts/post/queue.json
+          git add shorts/post/yt.json
           git diff --cached --quiet || (git commit -m "Uploaded next item to YouTube" && git pull --rebase && git push)

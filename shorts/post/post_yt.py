@@ -1,12 +1,14 @@
 """Upload the next item of queue.json not yet on YouTube (long videos and Shorts alike).
 usage: python post_yt.py [--dry]     env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
-Marks item["yt"] with the video id; the workflow commits queue.json back."""
+Records file -> video id in yt.json; the workflow commits queue.json back."""
 import json, os, sys
 from pathlib import Path
 import requests
 
 Q = Path(__file__).with_name("queue.json"); ROOT = Path(__file__).resolve().parent.parent
-q = json.loads(Q.read_text()); item = next((i for i in q["items"] if not i.get("yt")), None)
+Y = Path(__file__).with_name("yt.json")   # own file, so it never conflicts with the Meta bot's commits to queue.json
+q = json.loads(Q.read_text()); done = json.loads(Y.read_text()) if Y.exists() else {}
+item = next((i for i in q["items"] if i["file"] not in done), None)
 if not item: print("queue empty"); sys.exit(0)
 short = item["kind"] == "reel"; f = ROOT / item["file"]
 title = (item.get("title") or item["caption"].split("·")[0].strip())[:90] + (" #Shorts" if short else "")
@@ -33,4 +35,4 @@ if item.get("thumb"):   # custom thumbnails need a phone-verified channel; a fai
     t = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={v['id']}",
                       headers={**H, "Content-Type": "image/jpeg"}, data=(ROOT / item["thumb"]).read_bytes())
     print("thumbnail:", t.status_code, "" if t.ok else t.text[:300])
-item["yt"] = v["id"]; Q.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n")
+done[item["file"]] = v["id"]; Y.write_text(json.dumps(done, indent=1) + "\n")

@@ -1,11 +1,5 @@
 name: Post to Instagram + Facebook
-on:
-  schedule:   # 5 a day, IST 09:47 13:17 16:47 19:47 21:47
-    - cron: "17 4 * * *"
-    - cron: "47 7 * * *"
-    - cron: "17 11 * * *"
-    - cron: "17 14 * * *"
-    - cron: "17 16 * * *"
+on:   # started by scheduler.yml at the posting slots
   workflow_dispatch:
 permissions:
   contents: write

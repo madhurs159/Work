@@ -15,7 +15,7 @@ Read this first in every session. The owner should not have to repeat any of it.
 - Visual style: 80s cel anime, drawn in code (`shorts/opuscar/cel-anime-80s/`).
 - Voice: OmniVoice, narrator "voice A" (`shorts/voice_samples/narrator_A.wav`), heavy voice, directed delivery (`shorts/voice_ov.py`).
 - Formats: long video 16:9, 5–6 min (~700 Hindi words); 3–4 vertical Shorts cut from it; same Shorts go to Instagram Reels.
-- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts the next item of `shorts/post/queue.json` 5× a day (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
+- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts the next item of `shorts/post/queue.json` 5× a day (fired by `.github/workflows/scheduler.yml`, a self-restarting timer, because GitHub cron skipped slots) (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
 
 ## Daily episode (scheduled task, 3 am IST, fresh session each day)
 A new episode `long<N>` every day, end to end, unattended: write + self-review the story (~700 words, new premise, not a repeat),

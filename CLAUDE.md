@@ -17,7 +17,7 @@ Read this first in every session. The owner should not have to repeat any of it.
 - Formats: long video 16:9, 5–6 min (~700 Hindi words); 3–4 vertical Shorts cut from it; same Shorts go to Instagram Reels.
 - Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts the next item of `shorts/post/queue.json` 5× a day (fired by `.github/workflows/scheduler.yml`, a self-restarting timer, because GitHub cron skipped slots) (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
 
-## Daily episode (scheduled task, 3 am IST, fresh session each day)
+## Daily episode (scheduled task, 3 am IST, fires into the owner's main session: fresh sessions had no push access)
 A new episode `long<N>` every day, end to end, unattended: write + self-review the story (~700 words, new premise, not a repeat),
 `bash shorts/setup.sh` first in a fresh container, then the pipeline below. Voice: run detached with `setsid nohup`
 (the clip cache in `<ep>/cache/` resumes a killed run). Append the 4 shorts then the long video (with `thumb`) to `shorts/post/queue.json`,

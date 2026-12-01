@@ -46,7 +46,11 @@
    "kind": "fbvideo",
    "title": "किराए का कमरा | हिंदी हॉरर कहानी",
    "caption": "₹800 का कमरा। बस एक नियम: रात बारह बजे के बाद दरवाज़ा मत खोलना। पूरी कहानी।",
-   "thumb": "long2/thumb.jpg"
+   "thumb": "long2/thumb.jpg",
+   "ids": {
+    "fb": "1711133993693951"
+   },
+   "done": "2026-12-01"
   },
   {
    "file": "long1/shorts/short1.mp4",

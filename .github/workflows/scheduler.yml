@@ -4,6 +4,8 @@ name: Scheduler
 # from GITHUB_TOKEN is allowed to start runs). The cron below only restarts the chain if it ever breaks.
 on:
   workflow_dispatch:
+    inputs:
+      handover: {description: "started by the previous scheduler run", default: "0"}
   schedule:
     - cron: "5 */6 * * *"
 permissions:
@@ -19,6 +21,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           R: ${{ github.repository }}
           ME: ${{ github.run_id }}
+          HANDOVER: ${{ inputs.handover || '0' }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, time, datetime as dt
@@ -26,7 +29,7 @@ jobs:
           def gh(*a): return subprocess.run(["gh", "api", *a], capture_output=True, text=True).stdout
           # another chain already running? then this copy is a duplicate
           runs = json.loads(gh(f"repos/{R}/actions/workflows/scheduler.yml/runs?status=in_progress&per_page=10") or "{}").get("workflow_runs", [])
-          if any(r["id"] != ME for r in runs): print("scheduler already running, exit"); raise SystemExit
+          if os.environ["HANDOVER"] != "1" and any(r["id"] != ME for r in runs): print("scheduler already running, exit"); raise SystemExit
           # IST slots -> workflow file
           SLOTS = {"09:13": "post-yt.yml", "09:47": "post-meta.yml", "12:43": "post-yt.yml", "13:17": "post-meta.yml",
                    "15:47": "post-yt.yml", "16:47": "post-meta.yml", "18:13": "post-yt.yml", "19:47": "post-meta.yml",
@@ -41,8 +44,10 @@ jobs:
               return min(c)
           while True:
               t, wf, hm = nxt(); wait = (t - dt.datetime.now(IST)).total_seconds()
-              if time.time() - start + wait > 5.4 * 3600:
-                  print("handing over to a fresh scheduler run"); gh("-X", "POST", f"repos/{R}/actions/workflows/scheduler.yml/dispatches", "-f", "ref=main"); break
+              left = 5.4 * 3600 - (time.time() - start)
+              if wait > left:   # next slot is past this run's limit: sleep out the run, then hand over
+                  print(f"sleep {left/60:.0f} min, then hand over", flush=True); time.sleep(max(left, 0))
+                  gh("-X", "POST", f"repos/{R}/actions/workflows/scheduler.yml/dispatches", "-f", "ref=main", "-f", "inputs[handover]=1"); break
               print(f"sleep {wait/60:.0f} min until {hm} IST -> {wf}", flush=True); time.sleep(max(wait, 0))
               gh("-X", "POST", f"repos/{R}/actions/workflows/{wf}/dispatches", "-f", "ref=main"); print("fired", wf, flush=True)
           PY

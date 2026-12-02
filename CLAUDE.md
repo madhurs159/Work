@@ -14,13 +14,13 @@ Read this first in every session. The owner should not have to repeat any of it.
 - Niche: Hindi suspense / horror storytelling.
 - Visual style: 80s cel anime, drawn in code (`shorts/opuscar/cel-anime-80s/`).
 - Voice: OmniVoice, narrator "voice A" (`shorts/voice_samples/narrator_A.wav`), heavy voice, directed delivery (`shorts/voice_ov.py`).
-- Formats: long video 16:9, 5–6 min (~700 Hindi words); 3–4 vertical Shorts cut from it; same Shorts go to Instagram Reels.
-- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts the next item of `shorts/post/queue.json` 5× a day (fired by `.github/workflows/scheduler.yml`, a self-restarting timer, because GitHub cron skipped slots) (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
+- Formats: long video 16:9, 5–6 min (~700 Hindi words); 7 vertical Shorts cut from it; same Shorts go to Instagram Reels.
+- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts from `shorts/post/queue.json`: 2 reels a day (12:43/13:17 and 19:13/19:47 IST) and the long video (kind fbvideo) on Wednesday and Sunday (18:13/18:47); `KIND` picks reel or fbvideo (fired by `.github/workflows/scheduler.yml`, a self-restarting timer, because GitHub cron skipped slots) (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
 
-## Daily episode (scheduled task, 3 am IST, fires into the owner's main session: fresh sessions had no push access)
-A new episode `long<N>` every day, end to end, unattended: write + self-review the story (~700 words, new premise, not a repeat),
+## Episodes (scheduled task, 3 am IST Tuesday and Saturday, so 2 long videos a week; fires into the owner's main session: fresh sessions had no push access)
+A new episode `long<N>` each run, end to end, unattended: write + self-review the story (~700 words, new premise, not a repeat),
 `bash shorts/setup.sh` first in a fresh container, then the pipeline below. Voice: run detached with `setsid nohup`
-(the clip cache in `<ep>/cache/` resumes a killed run). Append the 4 shorts then the long video (with `thumb`) to `shorts/post/queue.json`,
+(the clip cache in `<ep>/cache/` resumes a killed run). Cut 7 shorts (2 reels a day × 3.5 days), append them then the long video (with `thumb`) to `shorts/post/queue.json`,
 commit and push to the session branch AND to `main` (workflows run from main). Keep film.html lean: reuse long2's helpers/characters.
 
 ## Pipeline (`shorts/`)

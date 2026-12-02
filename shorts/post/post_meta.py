@@ -8,7 +8,8 @@ import requests
 
 G = "https://graph.facebook.com/v27.0"; RU = "https://rupload.facebook.com"
 Q = Path(__file__).with_name("queue.json"); ROOT = Path(__file__).resolve().parent.parent
-q = json.loads(Q.read_text()); item = next((i for i in q["items"] if not i.get("done")), None)
+import os; KIND = os.environ.get("KIND") or "reel"   # reel or fbvideo (the long video)
+q = json.loads(Q.read_text()); item = next((i for i in q["items"] if not i.get("done") and i["kind"] == KIND), None)
 if not item: print("queue empty"); sys.exit(0)
 f = ROOT / item["file"]; text = item["caption"] + "\n\n" + q["tags"]
 print("next:", item["file"], item["kind"])

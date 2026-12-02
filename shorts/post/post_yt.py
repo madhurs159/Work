@@ -7,8 +7,9 @@ import requests
 
 Q = Path(__file__).with_name("queue.json"); ROOT = Path(__file__).resolve().parent.parent
 Y = Path(__file__).with_name("yt.json")   # own file, so it never conflicts with the Meta bot's commits to queue.json
+import os; KIND = os.environ.get("KIND") or "reel"   # reel or fbvideo (the long video)
 q = json.loads(Q.read_text()); done = json.loads(Y.read_text()) if Y.exists() else {}
-item = next((i for i in q["items"] if i["file"] not in done), None)
+item = next((i for i in q["items"] if i["file"] not in done and i["kind"] == KIND), None)
 if not item: print("queue empty"); sys.exit(0)
 short = item["kind"] == "reel"; f = ROOT / item["file"]
 title = (item.get("title") or item["caption"].split("·")[0].strip())[:90] + (" #Shorts" if short else "")

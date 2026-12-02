@@ -31,15 +31,18 @@ jobs:
           runs = json.loads(gh(f"repos/{R}/actions/workflows/scheduler.yml/runs?status=in_progress&per_page=10") or "{}").get("workflow_runs", [])
           if os.environ["HANDOVER"] != "1" and any(r["id"] != ME for r in runs): print("scheduler already running, exit"); raise SystemExit
           # IST slots -> workflow file
-          SLOTS = {"09:13": "post-yt.yml", "09:47": "post-meta.yml", "12:43": "post-yt.yml", "13:17": "post-meta.yml",
-                   "15:47": "post-yt.yml", "16:47": "post-meta.yml", "18:13": "post-yt.yml", "19:47": "post-meta.yml",
-                   "20:47": "post-yt.yml", "21:47": "post-meta.yml"}
+          # IST slots -> (workflow file, kind): 2 reels a day; the long video on Wednesday and Sunday (weekday 2, 6)
+          DAILY = {"12:43": [("post-yt.yml", "reel")], "13:17": [("post-meta.yml", "reel")],
+                   "19:13": [("post-yt.yml", "reel")], "19:47": [("post-meta.yml", "reel")]}
+          LONG = {"18:13": [("post-yt.yml", "fbvideo")], "18:47": [("post-meta.yml", "fbvideo")]}
+          def slots(day): return {**DAILY, **(LONG if day.weekday() in (2, 6) else {})}
           IST = dt.timezone(dt.timedelta(hours=5, minutes=30)); start = time.time()
           def nxt():
               now = dt.datetime.now(IST); c = []
-              for d in (0, 1):
-                  for hm, wf in SLOTS.items():
-                      h, m = map(int, hm.split(":")); t = (now + dt.timedelta(days=d)).replace(hour=h, minute=m, second=0, microsecond=0)
+              for d in (0, 1, 2):
+                  day = now + dt.timedelta(days=d)
+                  for hm, wf in slots(day).items():
+                      h, m = map(int, hm.split(":")); t = day.replace(hour=h, minute=m, second=0, microsecond=0)
                       if t > now: c.append((t, wf, hm))
               return min(c)
           while True:
@@ -49,5 +52,6 @@ jobs:
                   print(f"sleep {left/60:.0f} min, then hand over", flush=True); time.sleep(max(left, 0))
                   gh("-X", "POST", f"repos/{R}/actions/workflows/scheduler.yml/dispatches", "-f", "ref=main", "-f", "inputs[handover]=1"); break
               print(f"sleep {wait/60:.0f} min until {hm} IST -> {wf}", flush=True); time.sleep(max(wait, 0))
-              gh("-X", "POST", f"repos/{R}/actions/workflows/{wf}/dispatches", "-f", "ref=main"); print("fired", wf, flush=True)
+              for f, k in wf:
+                  gh("-X", "POST", f"repos/{R}/actions/workflows/{f}/dispatches", "-f", "ref=main", "-f", f"inputs[kind]={k}"); print("fired", f, k, flush=True)
           PY

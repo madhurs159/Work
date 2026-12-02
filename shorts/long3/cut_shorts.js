@@ -5,10 +5,13 @@ const path = require('path');
 const D = __dirname, OUT = path.join(D, 'shorts');
 const T = JSON.parse(require('fs').readFileSync(path.join(D, 'timings.json'))).lines, at = id => T.find(l => l.id === id);
 const CUTS = [ // [first line id, last line id, hook] -> times from timings.json
-  ['b1', 'c5', 'रात 2:13… कॉल उसके अपने नंबर से आई'],
+  ['h1', 'h5', 'रात 2:13… कॉल उसके अपने नंबर से आई'],
+  ['a1', 'b3', 'चौकीदार बोला: रात को सीढ़ियों से नीचे मत आना'],
+  ['c1', 'c5', 'फ़ोन पर उसकी अपनी आवाज़: नीचे मत आना'],
   ['d1', 'd7', 'तीन साल पहले, उसी कमरे में…'],
   ['e1', 'e7', 'दरवाज़े के बाहर, उसकी अपनी आवाज़ थी'],
-  ['e8', 'j4', 'आउटगोइंग कॉल: रात 2:13… पर उसने कॉल नहीं की'],
+  ['e8', 'f4', 'आउटगोइंग कॉल: रात 2:13… पर उसने कॉल नहीं की'],
+  ['j1', 'j4', 'तो उस रात उसे बचाने वाला कौन था?'],
 ].map(([a, b, h]) => [Math.max(0, at(a).start - .25), at(b).end + .6, h]);
 const html = (i, hook) => `<html><head><style>
 @font-face{font-family:Mukta;font-weight:800;src:url(file://${D}/../node_modules/@fontsource/mukta/files/mukta-devanagari-800-normal.woff2)}

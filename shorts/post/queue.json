@@ -92,7 +92,11 @@
    "kind": "fbvideo",
    "title": "आख़िरी बस | हिंदी हॉरर कहानी",
    "caption": "रात की आख़िरी बस। कंडक्टर ने टिकट नहीं माँगा। पूरी कहानी।",
-   "thumb": "long1/thumb.jpg"
+   "thumb": "long1/thumb.jpg",
+   "ids": {
+    "fb": "1683234259819095"
+   },
+   "done": "2026-12-02"
   },
   {
    "file": "long3/shorts/short1.mp4",

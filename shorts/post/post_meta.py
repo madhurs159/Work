@@ -9,7 +9,10 @@ import requests
 G = "https://graph.facebook.com/v27.0"; RU = "https://rupload.facebook.com"
 Q = Path(__file__).with_name("queue.json"); ROOT = Path(__file__).resolve().parent.parent
 import os; KIND = os.environ.get("KIND") or "reel"   # reel or fbvideo (the long video)
-q = json.loads(Q.read_text()); item = next((i for i in q["items"] if not i.get("done") and i["kind"] == KIND), None)
+q = json.loads(Q.read_text())
+if KIND == "repost":   # Facebook only: reels first posted while the app was in development mode (seen by nobody)
+    item = next((i for i in q["items"] if i.get("done") and i["kind"] == "reel" and i.get("repost") and "fb2" not in i["ids"]), None)
+else: item = next((i for i in q["items"] if not i.get("done") and i["kind"] == KIND), None)
 if not item: print("queue empty"); sys.exit(0)
 f = ROOT / item["file"]; text = item["caption"] + "\n\n" + q["tags"]
 print("next:", item["file"], item["kind"])
@@ -29,7 +32,13 @@ res = item.setdefault("ids", {})
 RAW = "https://raw.githubusercontent.com/madhurs159/Work/main/shorts/" + item["file"]   # repo is public: Instagram fetches the file itself
 def save(): Q.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n")
 
-if item["kind"] == "reel":
+if KIND == "repost":
+    v = ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "start", "access_token": TOK}))
+    ok(requests.post(f"{RU}/video-upload/v27.0/{v['video_id']}", headers=hdr, data=data))
+    ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "finish", "video_id": v["video_id"],
+        "video_state": "PUBLISHED", "description": text, "access_token": TOK}))
+    res["fb2"] = v["video_id"]; save(); print("facebook reel (repost):", v["video_id"]); sys.exit(0)
+elif item["kind"] == "reel":
     # Facebook Reel
     if "fb" not in res:
       v = ok(requests.post(f"{G}/{PID}/video_reels", data={"upload_phase": "start", "access_token": TOK}))

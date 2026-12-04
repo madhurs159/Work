@@ -33,7 +33,9 @@ jobs:
           # IST slots -> workflow file
           # IST slots -> (workflow file, kind): 2 reels a day; the long video on Wednesday and Sunday (weekday 2, 6)
           DAILY = {"12:43": [("post-yt.yml", "reel")], "13:17": [("post-meta.yml", "reel")],
-                   "19:13": [("post-yt.yml", "reel")], "19:47": [("post-meta.yml", "reel")]}
+                   "19:13": [("post-yt.yml", "reel")], "19:47": [("post-meta.yml", "reel")],
+                   # Facebook re-posts of reels made while the app was in development mode (no-op once done)
+                   "10:47": [("post-meta.yml", "repost")], "16:17": [("post-meta.yml", "repost")], "22:17": [("post-meta.yml", "repost")]}
           LONG = {"18:13": [("post-yt.yml", "fbvideo")], "18:47": [("post-meta.yml", "fbvideo")]}
           def slots(day): return {**DAILY, **(LONG if day.weekday() in (2, 6) else {})}
           IST = dt.timezone(dt.timedelta(hours=5, minutes=30)); start = time.time()

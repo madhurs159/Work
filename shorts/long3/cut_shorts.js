@@ -27,7 +27,7 @@ body{margin:0;width:1080px;height:1920px;position:relative;text-align:center;col
 (async () => {
   require('fs').mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (let i = +(process.env.FROM || 0); i < CUTS.length; i++) {
+  for (let i = +(process.env.FROM || 0); i < +(process.env.TO || CUTS.length); i++) {
     const [s, e, hook] = CUTS[i], png = path.join(OUT, `ov${i + 1}.png`), d = e - s;
     await pg.setContent(html(i, hook)); await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: png, omitBackground: true });

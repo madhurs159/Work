@@ -29,7 +29,7 @@ body{margin:0;width:1080px;height:1920px;position:relative;text-align:center;col
     await pg.screenshot({ path: png, omitBackground: true });
     const fc = `[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,gblur=sigma=40,eq=brightness=-0.25[bg];` +
       `[b]crop=1216:1080,scale=1080:960[fg];[bg][fg]overlay=0:480[v0];[v0][1:v]overlay=0:0,` +
-      `fade=t=in:d=0.3,fade=t=out:st=${(d - 0.4).toFixed(2)}:d=0.4[v]`;
+      `fade=t=out:st=${(d - 0.4).toFixed(2)}:d=0.4[v]`;
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(s), '-t', String(d), '-i', path.join(D, 'final.mp4'), '-i', png,
       '-filter_complex', fc, '-map', '[v]', '-map', '0:a', '-af', `afade=t=in:d=0.3,afade=t=out:st=${(d - 0.5).toFixed(2)}:d=0.5`,
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-level', '4.0', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',

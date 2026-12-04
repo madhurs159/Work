@@ -39,7 +39,7 @@ if item["kind"] == "reel":
       res["fb"] = v["video_id"]; save(); print("facebook reel:", v["video_id"])
     # Instagram Reel
     if IG and "ig" not in res:
-        c = ok(requests.post(f"{G}/{IG}/media", data={"media_type": "REELS", "video_url": RAW,
+        c = ok(requests.post(f"{G}/{IG}/media", data={"media_type": "REELS", "video_url": RAW, "thumb_offset": 1500,
             "caption": text, "share_to_feed": "true", "access_token": TOK}))
         for _ in range(60):
             s = ok(requests.get(f"{G}/{c['id']}", params={"fields": "status_code,status", "access_token": TOK}))

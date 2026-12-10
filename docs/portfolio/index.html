@@ -4,438 +4,670 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madhur film portfolio</title>
-<meta name="claude:search" content="Portfolio website of Madhur, a director, editor and AI filmmaker in Delhi. Visitors browse five reels of work: AI films and an original Hindi horror series, AI ad films, music videos, hotel and brand shoots, and event aftermovies, then find contact links. Dark screening-room look with a split hero frame comparing camera footage and AI generation, a scroll timecode and a film-poster credit block. Also a showreel page or filmmaker site.">
-<meta name="description" content="Madhur — director, editor and AI filmmaker in Delhi. Hotel and brand films, AI ad films, music videos and original series.">
+<meta name="claude:search" content="Portfolio website of Madhur, a filmmaker and AI director in Delhi who makes hotel and brand films, AI ad films, music videos and event aftermovies. Visitors scroll through a live WebGL hero, a showreel frame, a particle animation that morphs between a camera, an AI spark and a play button, a sideways gallery of five work reels, a process shown as an editing timeline, and can regrade the whole site with colour looks. Dark cinematic showreel site with a custom cursor and contact links.">
+<meta name="description" content="Madhur — filmmaker and AI director in Delhi. Hotel and brand films, AI ad films, music videos.">
+<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("ready")},3200)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;600&family=Six+Caps&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+@property --acc{syntax:"<color>";inherits:true;initial-value:#ff8a3d}
 :root{
-  /* One screening room. Every film is tagged by its light: tungsten 3200K = shot on camera, daylight 5600K = generated with AI. */
-  --ink:#0b0d12; --ink-2:#141720; --line:#2b2f3b;
-  --bone:#ece6d8; --dim:#a09c8d;
-  --tungsten:#ffb454; --daylight:#8ec5ff; --rec:#e5483b;
-  --display:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
-  --hindi:"Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari",serif;
-  --credits:"Six Caps","Arial Narrow",Impact,sans-serif;
-  --gutter:clamp(16px,4vw,56px);
-  color-scheme:dark;
+  /* A film in six scenes. Pinned scenes scrub with the scroll like a playhead. One accent, set by the grade the visitor picks. */
+  --bg:#070a0b; --bg2:#0f1516; --fg:#f2eee6; --dim:#8b938f; --line:#ffffff24; --acc:#ff8a3d;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --g:clamp(18px,4vw,60px);
+  color-scheme:dark; transition:--acc .8s;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-main{overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
-.mono{font:400 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter)}
-.shot{color:var(--tungsten)} .gen{color:var(--daylight)}
-[lang="hi"]{font-family:var(--hindi)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+canvas{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.wrap{width:100%;max-width:1480px;margin:0 auto;padding:0 var(--g)}
+.mono{font:400 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.acc{color:var(--acc)} .dim{color:var(--dim)}
+.x{font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.88}
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
 
-/* draft strip */
-#draft{background:var(--tungsten);color:#1a1205;text-align:center;padding:7px var(--gutter)}
-#draft[hidden]{display:none}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:99;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s}
+#cur.link{width:46px;height:46px;margin:-23px}
+#cur.big{width:96px;height:96px;margin:-48px;background:var(--acc);mix-blend-mode:normal}
+#cur::after{content:attr(data-l);font:500 11px/1 var(--mono);letter-spacing:.14em;color:#000}
+html.cur,html.cur a,html.cur button{cursor:none}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:24px;height:56px}
-.mark{font:italic 600 24px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
-nav{display:flex;gap:22px;margin-left:auto}
-nav a{text-decoration:none;color:var(--dim)} nav a:hover{color:var(--bone)}
-.tc{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;color:var(--bone)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.6s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
+/* preloader: film leader */
+#pre{display:none}
+html.js #pre{position:fixed;inset:0;z-index:95;background:var(--bg);display:grid;place-items:center;align-content:center;gap:26px;transition:transform 1s cubic-bezier(.76,0,.2,1)}
+html.ready #pre{transform:translateY(-101%)}
+.leader{position:relative;width:170px;height:170px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.leader::before,.leader::after{content:"";position:absolute;background:var(--line)}
+.leader::before{left:50%;top:0;bottom:0;width:1px}.leader::after{top:50%;left:0;right:0;height:1px}
+.leader i{position:absolute;inset:0;background:conic-gradient(#ffffff26 0 25%,transparent 0);animation:spin .4s linear infinite}
+.leader b{position:relative;font:800 84px/1 var(--sans);font-stretch:125%}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:28px;padding:18px var(--g)}
+.nav::before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(var(--bg) 10%,transparent);opacity:.85;z-index:-1;pointer-events:none}
+.logo{font:800 17px/1 var(--sans);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
+.logo small{font:italic 400 17px/1 var(--serif);text-transform:none;color:var(--acc);margin-left:6px}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{opacity:.7;transition:opacity .2s}.nav nav a:hover{opacity:1}
+.pill{white-space:nowrap;display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:9px 15px;background:#0006;backdrop-filter:blur(10px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:70}
 
 /* hero */
-.hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,72px)}
-.hero .eyebrow{color:var(--dim);margin:0 0 18px}
-h1{font:italic 500 clamp(2.7rem,8.2vw,7.2rem)/.96 var(--display);letter-spacing:-.025em;margin:0;text-wrap:balance}
-h1 span{display:block}
-.lede{max-width:56ch;color:var(--dim);font-size:clamp(1rem,1.4vw,1.15rem);margin:26px 0 0}
-.lede b{color:var(--bone);font-weight:600}
+.hero{position:relative;height:100vh;height:100svh;min-height:580px;display:flex;align-items:flex-end;overflow:hidden}
+#heroc{position:absolute;inset:0;width:100%;height:100%}
+.nogl #heroc,.nogl canvas.sh{background:radial-gradient(120% 90% at 70% 30%,color-mix(in srgb,var(--acc) 55%,#000) 0,#0b2a2d 45%,var(--bg) 80%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0008 0,transparent 26%,transparent 50%,var(--bg) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:2;padding-bottom:clamp(22px,4vh,46px)}
+.hud{display:flex;justify-content:space-between;gap:16px;color:#fffc}
+.role{font:italic 400 clamp(1.5rem,3.3vw,3.1rem)/1.05 var(--serif);margin:0 0 .12em;overflow:hidden}
+.role span{display:inline-block}
+h1{font:800 100px/.9 var(--sans);font-stretch:125%;text-transform:uppercase;letter-spacing:-.045em;white-space:nowrap;width:max-content;margin-left:-.04em}
+h1 .m,.role{overflow:hidden} h1 .m{display:inline-block;vertical-align:top}
+h1 .ch{display:inline-block}
+html.js h1 .ch,html.js .role span{transform:translateY(108%);transition:transform 1.1s cubic-bezier(.2,.85,.2,1);transition-delay:calc(var(--i,0)*70ms + .45s)}
+html.ready h1 .ch,html.ready .role span{transform:none}
+.foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:24px;align-items:end;border-top:1px solid var(--line);margin-top:clamp(14px,2.4vh,26px);padding-top:18px}
+.foot p{max-width:34ch;font-size:clamp(.95rem,1.15vw,1.08rem);line-height:1.45}
+.type{min-height:2.8em;color:#fffd;text-transform:none;letter-spacing:.02em;font-size:12.5px}
+.type b{color:var(--acc);font-weight:500;letter-spacing:.14em;margin-right:8px}
+.type span::after{content:"▍";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll{display:flex;align-items:center;gap:12px}
+.scroll i{width:1px;height:44px;background:linear-gradient(var(--fg) 50%,transparent 0) 0 0/100% 200%;animation:drip 1.8s linear infinite}
+@keyframes drip{from{background-position:0 100%}to{background-position:0 -100%}}
 
-.frame{--split:50%;position:relative;margin-top:clamp(28px,4vw,48px);aspect-ratio:2.39/1;background:#000;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize;user-select:none}
-.frame canvas{position:absolute;inset:0;width:100%;height:100%}
-.hud{position:absolute;inset:0;pointer-events:none;padding:clamp(10px,2vw,22px);display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 8px #000a}
-.hud.cam{clip-path:inset(0 calc(100% - var(--split)) 0 0);color:#fff}
-.hud.ai{clip-path:inset(0 0 0 var(--split));color:#fff;align-items:flex-end;text-align:right}
-.hud .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.hud.ai .row{justify-content:flex-end}
-.hud .big{font:italic 500 clamp(1.1rem,3vw,2.4rem)/1 var(--display);letter-spacing:-.01em;text-transform:none}
-.prompt{max-width:34ch;text-transform:none;letter-spacing:.02em;font-size:clamp(10px,1.1vw,13px)}
-.prompt::after{content:"▍";animation:blink 1s steps(2) infinite}
-.corner{position:absolute;width:18px;height:18px;border:1.5px solid #fff9;pointer-events:none}
-.corner.a{left:10px;top:10px;border-right:0;border-bottom:0}.corner.b{right:10px;top:10px;border-left:0;border-bottom:0}
-.corner.c{left:10px;bottom:10px;border-right:0;border-top:0}.corner.d{right:10px;bottom:10px;border-left:0;border-top:0}
-.knob{position:absolute;top:0;bottom:0;left:var(--split);width:44px;margin-left:-22px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:ew-resize;color:#fff}
-.knob::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;margin-left:-.75px;background:#fff}
-.knob i{position:relative;width:40px;height:40px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;font:500 13px/1 var(--mono);font-style:normal;box-shadow:0 2px 14px #0009}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.legend div:last-child{text-align:right}
-.legend p{margin:4px 0 0;color:var(--dim);font-size:15px;line-height:1.45}
+/* marquee */
+.marq{padding:clamp(26px,4vw,54px) 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.mrow{display:flex;white-space:nowrap;will-change:transform;font-size:clamp(2.6rem,7.5vw,7rem)}
+.mrow span{padding-right:.5em}
+.mrow .o{color:transparent;-webkit-text-stroke:1px var(--fg)}
+.mrow em{color:var(--acc);font-size:1.08em}
 
-/* reel index */
-.index{border-top:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
-.index a{display:grid;grid-template-columns:5.5rem 1fr auto auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
-.index a:hover{background:var(--ink-2);padding-left:14px;padding-right:14px}
-.index .t{font:italic 500 clamp(1.4rem,3.2vw,2.4rem)/1.1 var(--display);letter-spacing:-.015em}
-.index .n,.index .c{color:var(--dim)}
-@media(max-width:640px){.index a{grid-template-columns:4rem 1fr auto}.index .c{display:none}}
+/* section heads */
+.sh-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(60px,9vw,130px) 0 22px}
+.sh-h .mono b{color:var(--acc);font-weight:500;margin-right:10px}
 
-/* reels */
-section.reel{padding:clamp(56px,8vw,112px) 0 0}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:20px 48px;align-items:end;margin-bottom:28px}
-.head .k{display:flex;gap:14px;align-items:center;margin-bottom:10px;color:var(--dim)}
-.chip{border:1px solid currentColor;border-radius:99px;padding:3px 10px}
-h2{font:italic 500 clamp(2rem,5.2vw,4.2rem)/1 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
-.head p{margin:0;color:var(--dim);font-size:16px}
-@media(max-width:820px){.head{grid-template-columns:1fr}}
+/* showreel */
+.reelframe{position:relative;aspect-ratio:16/9;max-height:86vh;width:100%;margin:0 auto;overflow:hidden;border-radius:28px;transform:scale(.8);will-change:transform;background:var(--bg2)}
+canvas.sh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-ui{position:absolute;inset:0;padding:clamp(14px,2.4vw,30px);display:grid;grid-template:auto 1fr auto/1fr 1fr;color:#fff}
+.reel-ui .r{text-align:right}
+.playbtn{grid-column:1/-1;place-self:center;position:relative;width:clamp(120px,15vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#0005;backdrop-filter:blur(8px);border:1px solid #fff5;transition:background .3s,color .3s}
+.playbtn:hover{background:var(--fg);color:#000}
+.playbtn svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 14s linear infinite}
+.playbtn svg text{font:500 9.2px var(--mono);letter-spacing:.3em;fill:currentColor;text-transform:uppercase}
+.playbtn i{border-left:22px solid currentColor;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.reel-ui .bl{align-self:end}.reel-ui .br{align-self:end;text-align:right;font-variant-numeric:tabular-nums}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 22px}
-.card{display:block;text-decoration:none;min-width:0}
-.thumb{position:relative;aspect-ratio:16/9;background:var(--ink-2);overflow:hidden;border:1px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-a.card:hover .thumb img{transform:scale(1.045)}
-.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:#000b;color:#fff;padding:6px 10px 6px 8px;border-radius:99px;backdrop-filter:blur(6px)}
-.play::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
-.soon{position:absolute;left:12px;bottom:12px;background:#000b;color:var(--daylight);padding:6px 10px;border-radius:99px}
-.card h3{font:600 18px/1.3 var(--body);margin:12px 0 2px}
-.card h3[lang="hi"]{font:400 21px/1.35 var(--hindi)}
-.card .en{color:var(--bone);font-size:15px;margin:0}
-.card .meta{color:var(--dim);margin-top:6px}
-.slot .thumb{border:1px dashed #5a5f70;background:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff08 14px 15px);display:grid;place-items:center;text-align:center;color:var(--dim);padding:16px}
-.slot .thumb b{display:block;font:italic 500 1.5rem/1.1 var(--display);color:var(--bone);text-transform:none;letter-spacing:0;margin-bottom:6px}
+/* pinned scenes */
+.pin{position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
-@media(min-width:700px){.grid.feature>:first-child{grid-column:span 2;grid-row:span 2}.grid.feature>:first-child h3[lang="hi"]{font-size:30px}}
+/* units: particle morph */
+.units{height:340vh}
+#pc{position:absolute;right:0;top:0;width:60%;height:100%}
+.units-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:26px;pointer-events:none}
+.steps{display:grid;max-width:min(46%,560px)}
+.step{grid-area:1/1;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(2.7rem,7.6vw,8rem);margin:14px 0 22px}
+.step h2 em{color:var(--acc)}
+.step p{max-width:36ch;color:#d9d6ce;font-size:clamp(1rem,1.25vw,1.15rem)}
+.ticks{display:flex;gap:8px}.ticks i{width:44px;height:2px;background:var(--line);transition:background .4s}.ticks i.on{background:var(--acc)}
 
-/* series banner + verticals */
-.series{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin:0 0 20px;padding-top:16px;border-top:1px solid var(--line)}
-.series strong{font:400 clamp(1.4rem,3vw,2rem)/1.2 var(--hindi)}
-.series span{color:var(--dim)}
-.striphead{display:flex;align-items:center;gap:12px;margin:44px 0 16px;color:var(--dim)}
-.striphead .sp{flex:1;height:1px;background:var(--line)}
-.striphead button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--bone);font:500 15px/1 var(--mono);cursor:pointer}
-.striphead button:hover{border-color:var(--bone)}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.strip .card{flex:0 0 clamp(150px,19vw,210px);scroll-snap-align:start}
-.strip .thumb{aspect-ratio:9/16}
-.strip .card h3{font:400 16px/1.4 var(--hindi);margin-top:10px}
+/* work: sideways reel */
+.work .sticky{display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6vh,28px)}
+.work-h{display:flex;justify-content:space-between;align-items:baseline}
+.track{display:flex;gap:clamp(18px,2.4vw,34px);padding:0 var(--g);width:max-content;will-change:transform;align-items:stretch}
+.intro{flex:0 0 min(78vw,460px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding-bottom:8px}
+.intro h2{font-size:clamp(3.2rem,7vw,7rem)}
+.intro p{color:var(--dim);max-width:30ch}
+.card{flex:0 0 min(80vw,640px,calc((100svh - 340px)*1.7));min-width:260px;perspective:1100px}
+.card-in{height:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;transform-style:preserve-3d}
+.card:hover .card-in{border-color:#fff6;transition-duration:.12s}
+.cover{position:relative;aspect-ratio:16/9;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .no{position:absolute;left:18px;bottom:6px;font-size:clamp(3.4rem,7vw,6.4rem);color:#fff;mix-blend-mode:overlay}
+.cover .chip{position:absolute;right:14px;top:14px;background:#0008;backdrop-filter:blur(8px);border-radius:99px;padding:7px 12px;color:#fff}
+.cover::after{content:"";position:absolute;inset:12px;border:1px solid #fff3;border-radius:8px;clip-path:polygon(0 0,22px 0,22px 1px,1px 1px,1px 22px,0 22px,0 0,100% 0,100% 22px,calc(100% - 1px) 22px,calc(100% - 1px) 1px,calc(100% - 22px) 1px,calc(100% - 22px) 0,100% 0,100% 100%,calc(100% - 22px) 100%,calc(100% - 22px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 22px),100% calc(100% - 22px),100% 100%,0 100%,0 calc(100% - 22px),1px calc(100% - 22px),1px calc(100% - 1px),22px calc(100% - 1px),22px 100%,0 100%);pointer-events:none}
+.cbody{padding:20px 22px 22px}
+.cbody h3{font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1}
+.cbody p{color:var(--dim);font-size:15.5px;margin-top:10px;max-width:46ch}
+.films{list-style:none;padding:0;margin-top:14px;border-top:1px solid var(--line)}
+.films a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;transition:color .2s,padding .25s}
+.films a:hover{color:var(--acc);padding-left:8px}
+.films a span:last-child{color:var(--dim)}
+.wbar{height:1px;background:var(--line);margin:0 var(--g)}.wbar i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+
+/* process: editing timeline */
+.proc{height:330vh}
+.proc .sticky{display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.4vh,40px)}
+.proc-h{display:flex;justify-content:space-between;align-items:baseline}
+#ptc{font-size:13px;color:var(--fg);font-variant-numeric:tabular-nums}
+.stages{display:grid}
+.st{grid-area:1/1;align-self:end;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.st.on{opacity:1;transform:none}
+.st h2{font-size:clamp(2.4rem,6.6vw,6.8rem);line-height:.94}
+.st h2 em{color:var(--acc);font-size:.5em;vertical-align:.7em;margin-right:.25em;letter-spacing:0}
+.st p{max-width:46ch;color:#d9d6ce;margin-top:16px;font-size:clamp(.98rem,1.2vw,1.12rem)}
+.nle{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:12px 14px 14px 0}
+.ruler{position:relative;height:22px;margin-left:46px;border-bottom:1px solid var(--line);color:var(--dim)}
+.ruler span{position:absolute;top:0;font:400 10px/1 var(--mono);padding-left:5px;border-left:1px solid var(--line);height:100%}
+.trk{display:grid;grid-template-columns:46px 1fr;align-items:center;margin-top:8px}
+.trk>b{font:500 10.5px/1 var(--mono);color:var(--dim);text-align:center}
+.lane{position:relative;height:clamp(32px,7vh,62px);display:flex;gap:3px}
+.clip{position:relative;height:100%;border-radius:5px;background:#ffffff12;border:1px solid #ffffff1c;overflow:hidden;white-space:nowrap;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:0 9px;display:flex;align-items:center;color:#fff9;transition:background .35s,color .35s,border-color .35s}
+.clip.done{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:#fff}
+.clip.on{background:var(--acc);border-color:var(--acc);color:#000}
+.clip.gfx{background:#ffffff0a;position:absolute;top:0}
+.lane canvas{width:100%;height:100%}
+.beats{flex:1;border-radius:5px;background:repeating-linear-gradient(90deg,#ffffff1f 0 1px,transparent 1px 3.3333%) #ffffff0a;border:1px solid #ffffff1c}
+.phw{position:absolute;left:46px;right:14px;top:8px;bottom:8px;pointer-events:none}
+.ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--fg)}
+.ph::before{content:"";position:absolute;left:-6px;top:0;border:7px solid transparent;border-top:9px solid var(--fg)}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-@media(max-width:860px){.about{grid-template-columns:1fr}}
-.slate{background:#101218;border:1px solid var(--line);transform:rotate(-1.6deg)}
-.slate .sticks{height:34px;background:repeating-linear-gradient(115deg,var(--bone) 0 28px,#101218 28px 56px)}
-.slate dl{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0}
-.slate div{padding:10px 12px 12px;border-top:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
-.slate div.w{grid-column:1/-1;border-right:0}.slate div:nth-child(3n+1):not(.w){}
-.slate dt{color:var(--dim)}
-.slate dd{margin:4px 0 0;font:italic 500 1.55rem/1.1 var(--display)}
-.about p{max-width:62ch;margin:0 0 16px}
-.about p.big{font:italic 400 clamp(1.35rem,2.4vw,1.9rem)/1.3 var(--display);letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
-.cols h4{margin:0 0 10px;color:var(--dim);font-weight:400}
-.cols ul,.cols ol{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:16px}
-.cols ol{counter-reset:s}.cols ol li{counter-increment:s;display:flex;gap:10px}
-.cols ol li::before{content:counter(s,decimal-leading-zero);font:400 12px/1.9 var(--mono);color:var(--dim)}
-.stats{display:flex;flex-wrap:wrap;gap:36px;margin:8px 0 28px}
-.stats b{display:block;font:italic 500 3rem/1 var(--display);font-variant-numeric:tabular-nums}
-.stats span{color:var(--dim)}
+.say{font-size:clamp(1.7rem,4.6vw,4.6rem);font-weight:600;font-stretch:112%;letter-spacing:-.03em;line-height:1.06;max-width:22ch;text-wrap:balance}
+.say span{opacity:.16;transition:opacity .35s}.say span.lit{opacity:1}
+.say em{font-size:1.06em}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,90px);margin-top:clamp(40px,6vw,80px)}
+.stats[hidden]{display:none}
+.stats b{display:block;font-size:clamp(3rem,7vw,6.4rem);font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(28px,5vw,80px);align-items:end;margin-top:clamp(56px,8vw,120px);padding-top:28px;border-top:1px solid var(--line)}
+.grade h3{font-size:clamp(2rem,4.4vw,4rem)}.grade h3 em{color:var(--acc)}
+.grade p{color:var(--dim);margin-top:12px;max-width:32ch}
+.looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.looks button{text-align:left;display:grid;gap:10px}
+.looks i{display:block;aspect-ratio:1/1.25;border-radius:12px;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.looks button:hover i{transform:translateY(-6px)}
+.looks button[aria-pressed="true"] i{border-color:var(--fg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--fg)}
+.looks span{color:var(--dim)}.looks button[aria-pressed="true"] span{color:var(--fg)}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:clamp(48px,6vw,90px)}
+.caps h4{color:var(--dim);font-weight:400;margin-bottom:14px}
+.caps ul{list-style:none;padding:0;display:grid;gap:0}
+.caps li{padding:11px 0;border-top:1px solid var(--line);font-size:16px}
 
 /* contact */
-.contact{padding:clamp(72px,10vw,140px) 0 clamp(48px,6vw,80px);text-align:left}
-.contact h2{font-size:clamp(3rem,12vw,10rem);line-height:.9}
-.contact p{color:var(--dim);max-width:46ch;margin:22px 0 28px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);padding:14px 20px;min-width:200px;transition:border-color .2s,background .2s}
-.btn:hover{border-color:var(--bone);background:var(--ink-2)}
-.btn small{color:var(--dim)} .btn span{font-weight:600;overflow-wrap:anywhere}
-.btn.slotbtn{border-style:dashed;color:var(--dim)}
+.contact{position:relative;margin-top:clamp(70px,10vw,150px);overflow:hidden;padding:clamp(70px,11vw,170px) 0 clamp(40px,6vw,80px)}
+.contact canvas.sh{opacity:.55}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 35%,transparent 60%,var(--bg));pointer-events:none}
+.contact .wrap{position:relative;z-index:2}
+.cta{font-size:clamp(3.4rem,13.5vw,14rem);margin:18px 0 clamp(28px,4vw,56px);margin-left:-.04em}
+.cta em{color:var(--acc);font-size:1.05em}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:grid;gap:4px;min-width:min(100%,230px);padding:16px 22px;border:1px solid #fff4;border-radius:14px;background:#0006;backdrop-filter:blur(10px);transition:background .3s,color .3s,border-color .3s}
+a.btn:hover{background:var(--fg);color:#000;border-color:var(--fg)}
+.btn span{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.btn.wait{border-style:dashed;color:#fff9}
+footer{border-top:1px solid var(--line);padding:30px 0 34px}
+.billing{font:600 clamp(.95rem,1.9vw,1.5rem)/1.5 var(--sans);font-stretch:62%;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:center;max-width:1100px;margin:0 auto;text-wrap:balance}
+.billing b{color:var(--fg);font-size:1.5em;letter-spacing:.06em;font-weight:700}
+.fb{display:flex;justify-content:space-between;gap:16px;color:var(--dim);margin-top:22px;flex-wrap:wrap}
+#draft{position:fixed;right:0;top:50%;z-index:70;background:var(--fg);color:#000;border-radius:0 0 8px 8px;padding:6px 12px;transform-origin:100% 0;transform:rotate(90deg) translateX(50%);white-space:nowrap;font-size:10px}
+#draft[hidden]{display:none}
 
-/* billing block */
-footer{border-top:1px solid var(--line);padding:34px 0 40px;text-align:center}
-.billing{font:400 clamp(1.5rem,3.6vw,2.6rem)/1.25 var(--credits);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);max-width:1100px;margin:0 auto;text-wrap:balance}
-.billing b{font-weight:400;color:var(--bone);font-size:1.45em;letter-spacing:.07em}
-footer .mono{color:var(--dim);margin-top:18px}
-
-/* lightbox */
-dialog{border:0;padding:0;background:#000;width:min(94vw,1200px);max-height:92vh;overflow:visible}
+dialog{border:0;padding:0;background:#000;width:min(94vw,1240px);overflow:visible;margin:auto}
 dialog.v{width:min(92vw,calc(86vh*9/16))}
-dialog::backdrop{background:#000d}
+dialog::backdrop{background:#000e}
 dialog .pl{aspect-ratio:16/9}dialog.v .pl{aspect-ratio:9/16}
 dialog iframe{width:100%;height:100%;border:0;display:block}
-dialog button{position:absolute;right:0;top:-40px;background:none;border:0;color:#fff;cursor:pointer;padding:8px 0}
+dialog button{position:absolute;right:0;top:-38px;color:#fff;padding:8px 0}
 
-@media(max-width:640px){
-  nav{display:none}.tc{margin-left:auto}
-  .frame{aspect-ratio:4/3}
-  .hud .hide-s{display:none}
+@media(max-width:820px){
+  .nav nav{display:none}.pill{margin-left:auto}
+  .foot{grid-template-columns:1fr auto}.type{grid-column:1/-1;order:3}
+  #pc{width:100%;height:52%}
+  .units-in{justify-content:flex-end;padding-bottom:9vh}
+  .steps{max-width:100%}
+  .grade{grid-template-columns:1fr}
+  .looks{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.looks span{font-size:8.5px;letter-spacing:.06em}
+  .clip{padding:0 5px;font-size:8.5px;letter-spacing:0}
+  .reelframe{border-radius:18px}
+  .hide-s{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .rv,html.js h1 .ch,html.js .role span{opacity:1;transform:none}
+  html.js #pre{display:none}
+}
 </style>
 </head>
 <body>
-<div id="draft" class="mono" hidden>Draft · dashed frames are waiting for your film links</div>
+<div id="pre" aria-hidden="true"><div class="leader"><i></i><b id="cnt">3</b></div><span class="mono dim">Madhur — Portfolio 2026</span></div>
+<div id="cur" hidden></div>
+<div id="prog"></div>
+<div id="draft" class="mono" hidden>Draft · film links pending</div>
 
-<header><div class="wrap bar">
-  <a class="mark" href="#top">Madhur</a>
-  <nav class="mono" aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <div class="tc mono" aria-hidden="true"><span class="dot"></span><span id="tc">00:00:00:00</span></div>
-</div></header>
+<header class="nav">
+  <a class="logo" href="#top">Madhur<small>films</small></a>
+  <nav class="mono" aria-label="Sections"><a href="#reel">Reel</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
+  <a class="pill mono mag" href="#contact"><i></i><span>Available<span class="hide-s"> for projects</span></span></a>
+</header>
 
-<main id="top">
-<div class="wrap hero">
-  <p class="mono eyebrow">Director · Editor · AI filmmaker — Delhi, India</p>
-  <h1><span>Shot on <em class="shot">camera.</em></span><span>Generated with <em class="gen">AI.</em></span></h1>
-  <p class="lede">I'm <b>Madhur</b>. I shoot and edit films for <b>hotels and brands</b>, and I make <b>AI ad films, music videos and original series</b>. Same director on both sides of the line. Drag it.</p>
-
-  <div class="frame" id="frame">
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="hud cam mono">
-      <div class="row"><span><span class="dot" style="display:inline-block;margin-right:6px"></span>REC</span><span id="rtc">00:00:12:08</span><span class="hide-s">3200K · 1/50 · f/2.8 · ISO 800</span></div>
-      <div><div class="big">Shot</div><div class="hide-s" style="margin-top:6px">Real light, real places</div></div>
-    </div>
-    <div class="hud ai mono">
-      <div class="row"><span class="hide-s">5600K · 24 fps · seed 482913</span><span id="step">STEP 01/30</span></div>
-      <div><div class="big">Generated</div><div class="prompt hide-s" id="prompt" style="margin-top:6px"></div></div>
-    </div>
-    <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
-    <button class="knob" id="knob" role="slider" aria-label="Compare shot and generated" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button>
-  </div>
-  <div class="legend">
-    <div><span class="mono shot">Tungsten · 3200K</span><p>Hotels, brands, events. On location with a camera.</p></div>
-    <div><span class="mono gen">Daylight · 5600K</span><p>Ad films, music videos, series. Built with AI, finished by hand.</p></div>
-  </div>
-
-  <div class="index" id="work"></div>
-</div>
-
-<div id="reels"></div>
-
-<section class="reel wrap" id="about">
-  <div class="head"><div><div class="k mono"><span>Behind the camera</span></div><h2>About</h2></div></div>
-  <div class="about">
-    <div class="slate" aria-label="Clapper slate">
-      <div class="sticks"></div>
-      <dl>
-        <div class="w"><dt class="mono">Production</dt><dd>Portfolio 2026</dd></div>
-        <div><dt class="mono">Roll</dt><dd>A01</dd></div><div><dt class="mono">Scene</dt><dd>05</dd></div><div style="border-right:0"><dt class="mono">Take</dt><dd>1</dd></div>
-        <div class="w"><dt class="mono">Director</dt><dd>Madhur</dd></div>
-        <div class="w"><dt class="mono">Camera · Edit · AI</dt><dd>Madhur</dd></div>
-        <div class="w"><dt class="mono">Base</dt><dd>Delhi, India</dd></div>
-      </dl>
-    </div>
-    <div>
-      <div class="stats" id="stats" hidden></div>
-      <p class="big">I started with a camera and an edit timeline. AI became the second unit.</p>
-      <p id="bio">I'm a filmmaker based in Delhi. I plan, shoot and cut films for hotels and brands, and I produce AI-generated ad films, music videos and series, where one person can carry a whole production from concept to final master.</p>
-      <p>Every film gets the same finishing, however it was made: an edit with rhythm, a proper grade, and sound design that does half the storytelling.</p>
-      <div class="cols">
-        <div><h4 class="mono">What I make</h4><ul><li>Hotel and property films</li><li>Brand films and social reels</li><li>AI ad films and spec films</li><li>Music videos</li><li>Event highlights, aftermovies, teasers</li><li>Original AI series</li></ul></div>
-        <div><h4 class="mono">How a film gets made</h4><ol><li>Concept and visual direction</li><li>Storyboard and shot plan</li><li>Shoot, or AI generation</li><li>Edit, pacing, sequencing</li><li>Colour grade</li><li>Sound design, score, mix</li></ol></div>
-        <div><h4 class="mono">Delivery</h4><ul><li>9:16 vertical and 16:9 horizontal</li><li>1080p masters, MP4 H.264</li><li>Cut-downs for Reels and Shorts</li><li>Finished in Premiere Pro</li></ul></div>
-      </div>
+<main>
+<section class="hero" id="top">
+  <canvas id="heroc" aria-hidden="true"></canvas>
+  <div class="hero-in wrap">
+    <p class="role"><span>Filmmaker <span class="acc">&amp;</span> AI director</span></p>
+    <h1 id="name" aria-label="Madhur"></h1>
+    <div class="foot">
+      <p>Hotel and brand films, shot on location. Ad films and music videos, generated with AI.</p>
+      <div class="type mono" aria-hidden="true"><b id="tl">PROMPT ›</b><span id="tt"></span></div>
+      <a class="scroll mono" href="#reel"><span>Delhi, IN · <span id="clock">--:--</span> IST</span><i></i></a>
     </div>
   </div>
 </section>
 
-<section class="wrap contact" id="contact">
-  <p class="mono" style="color:var(--dim);margin:0 0 14px">Next production</p>
-  <h2>Let's roll.</h2>
-  <p>Tell me what you're making: a hotel film, a brand campaign, an AI ad, a music video. I'll reply with an approach and a quote.</p>
-  <div class="btns" id="btns"></div>
+<div class="marq x" aria-hidden="true"><div class="mrow" data-d="1"></div><div class="mrow" data-d="-1"></div></div>
+
+<section class="wrap" id="reel">
+  <div class="sh-h rv"><span class="mono"><b>01</b>Showreel</span><span class="mono dim">Scroll to open</span></div>
+  <div class="reelframe" id="rf">
+    <canvas class="sh" data-seed="2.4" data-zoom="1.25" width="640" height="360"></canvas>
+    <div class="reel-ui">
+      <span class="mono">Reel 2026</span><span class="mono r hide-s">Hotels · Brands · AI ads · Music videos</span>
+      <button class="playbtn mag" id="playreel" data-cur="PLAY" aria-label="Play showreel">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#circ">Play showreel · Play showreel · Play showreel ·</textPath></text></svg><i></i>
+      </button>
+      <span class="mono bl" id="reelnote">Madhur — director's cut</span><span class="mono br" id="rtc">00:00:00:00</span>
+    </div>
+  </div>
+</section>
+
+<section class="pin units" data-pin="units" id="units">
+  <div class="sticky">
+    <canvas id="pc" aria-hidden="true"></canvas>
+    <div class="wrap units-in">
+      <span class="mono"><b class="acc" style="font-weight:500;margin-right:10px">02</b>Two units, one director</span>
+      <div class="steps">
+        <article class="step on"><span class="mono dim">Unit A · Camera</span><h2 class="x">Shoot<em>.</em></h2><p>Hotels, resorts, brands and events. On location, with real light and real people, framed to make someone want to be there.</p></article>
+        <article class="step"><span class="mono dim">Unit B · AI</span><h2 class="x">Generate<em>.</em></h2><p>Ad films, music videos and worlds no crew can reach. Built with AI from a written idea, held consistent shot after shot.</p></article>
+        <article class="step"><span class="mono dim">Final · Master</span><h2 class="x">Finish<em>.</em></h2><p>Every film gets the same ending: a cut with rhythm, a proper grade and sound design. Finished by hand in Premiere Pro.</p></article>
+      </div>
+      <div class="ticks"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="pin work" data-pin="work" id="work">
+  <div class="sticky">
+    <div class="work-h wrap"><span class="mono"><b class="acc" style="font-weight:500;margin-right:10px">03</b>Selected work</span><span class="mono" id="wn">01 / 05</span></div>
+    <div class="track" id="track"></div>
+    <div class="wbar"><i id="wb"></i></div>
+  </div>
+</section>
+
+<section class="pin proc" data-pin="proc" id="process">
+  <div class="sticky wrap">
+    <div class="proc-h"><span class="mono"><b class="acc" style="font-weight:500;margin-right:10px">04</b>Process · scroll to scrub</span><span class="mono" id="ptc">00:00:00:00</span></div>
+    <div class="stages" id="stages"></div>
+    <div class="nle" aria-hidden="true">
+      <div class="ruler" id="ruler"></div>
+      <div class="trk"><b>V2</b><div class="lane"><span class="clip gfx" style="left:2%;width:9%">Title</span><span class="clip gfx" style="left:63%;width:8%">Logo</span><span class="clip gfx" style="left:88%;width:11%">End card</span></div></div>
+      <div class="trk"><b>V1</b><div class="lane" id="v1"></div></div>
+      <div class="trk"><b>A1</b><div class="lane"><canvas id="wave"></canvas></div></div>
+      <div class="trk"><b>A2</b><div class="lane"><span class="beats"></span></div></div>
+      <div class="phw"><div class="ph" id="ph"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="sh-h rv"><span class="mono"><b>05</b>About</span><span class="mono dim">Delhi, India</span></div>
+  <p class="say" id="say">I started with a camera and an edit timeline. Then AI became my <em>second unit.</em> Today I plan, shoot and cut films for hotels and brands, and build ad films and music videos with AI, from the first idea to the final master.</p>
+  <div class="stats" id="stats" hidden></div>
+  <div class="grade rv">
+    <div><h3 class="x">Grade this site<em>.</em></h3><p>Every film starts with a look. Pick one and the whole site is regraded.</p></div>
+    <div class="looks" id="looks"></div>
+  </div>
+  <div class="caps rv">
+    <div><h4 class="mono">Films</h4><ul><li>Hotel and resort films</li><li>Brand and campaign films</li><li>AI ad films and spec films</li><li>Music videos</li><li>Event highlights and aftermovies</li></ul></div>
+    <div><h4 class="mono">Craft</h4><ul><li>Direction and cinematography</li><li>AI generation and consistency</li><li>Editing and pacing</li><li>Colour grading</li><li>Sound design and mix</li></ul></div>
+    <div><h4 class="mono">Delivery</h4><ul><li>16:9 horizontal and 9:16 vertical</li><li>1080p masters, MP4 H.264</li><li>Cut-downs for Reels and Shorts</li><li>Two revision rounds per film</li></ul></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <canvas class="sh" data-seed="7.7" data-zoom="1" data-k=".35" width="640" height="360" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="mono"><b class="acc" style="font-weight:500;margin-right:10px">06</b>Next production</span>
+    <h2 class="cta x">Let's make<br>a <em>film.</em></h2>
+    <div class="links" id="links"></div>
+  </div>
 </section>
 </main>
 
 <footer><div class="wrap">
-  <p class="billing">a film portfolio by <b>Madhur</b> · directed by <b>Madhur</b> · director of photography <b>Madhur</b> · edit, colour and sound <b>Madhur</b> · AI generation <b>Madhur</b> · filmed and rendered in <b>Delhi, India</b></p>
-  <p class="mono">© 2026 Madhur · All films belong to their makers and clients</p>
+  <p class="billing">a film portfolio by <b>Madhur</b> · directed by <b>Madhur</b> · director of photography <b>Madhur</b> · edit, colour and sound <b>Madhur</b> · AI generation <b>Madhur</b> · made in <b>Delhi, India</b></p>
+  <div class="fb mono"><span>© 2026 Madhur</span><a href="#top">Back to top ↑</a></div>
 </div></footer>
 
 <dialog id="lb" aria-label="Film player"><button class="mono" id="lbx">Close ✕</button><div class="pl"><iframe id="lbf" title="Film" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div></dialog>
 
 <script>
-/* ===== EDIT HERE: everything on the page comes from SITE and REELS ===== */
+/* ============ EDIT HERE ============ */
 const SITE = {
-  years: null,            // e.g. 8  → shows "8 years behind the camera"
-  films: null,            // e.g. 120 → "120 films delivered"
-  clients: null,          // e.g. 30 → "30 hotels and brands"
-  whatsapp: "",           // e.g. "9198XXXXXXXX" (country code, no +)
-  instagram: "",          // handle without @
-  email: "",
-  youtube: ""             // channel URL
+  reel: "",        // showreel YouTube ID
+  years: null, films: null, clients: null,   // numbers for the About stats, e.g. 8, 120, 30
+  whatsapp: "",    // "9198XXXXXXXX"
+  instagram: "",   // handle without @
+  email: ""
 };
-// item: {t, en, yt, img, dur, year, v:1 for vertical}  ·  no yt yet → {soon:1}  ·  waiting for a link → {slot:"what goes here"}
-const REELS = [
- {id:"ai", title:"AI films & originals", light:"gen",
-  blurb:"Stories built end to end with AI: written, voiced, animated and scored, then finished like any other film.",
-  series:{name:"आधी रात की कहानियाँ", note:"Original Hindi horror series · 80s cel-anime look · two new episodes a week"},
-  items:[
-   {t:"आख़िरी बस", en:"The Last Bus", yt:"BBM5rG6uLl8", img:"img/ep1.jpg", dur:"4:11", year:2026},
-   {t:"किराए का कमरा", en:"The Rented Room", yt:"gsWYqEzL584", img:"img/ep2.jpg", dur:"5:47", year:2026},
-   {t:"2:13 की कॉल", en:"The 2:13 Call", yt:"tYEqGGRidwA", img:"img/ep3.jpg", dur:"4:15", year:2026},
-   {t:"चीनी वाली अम्मा", en:"The Woman Who Asks for Sugar", yt:"IIjcm6XlFEk", img:"img/ep4.jpg", dur:"3:37", year:2026},
-   {t:"कल की ख़बरें", en:"Tomorrow's News", soon:1, img:"img/ep5.jpg", dur:"4:57", year:2026}
-  ],
-  strip:[
-   {t:"कंडक्टर ने टिकट क्यों नहीं माँगा?", yt:"DWqaPefUpFA", img:"img/s1.jpg"},
-   {t:"रात बारह बजे दरवाज़े पर कौन था?", yt:"OWZstbH8HuM", img:"img/s2.jpg"},
-   {t:"कॉल उसके अपने नंबर से थी", yt:"cjFcxpA7kwc", img:"img/s3.jpg"},
-   {t:"“बेटा, थोड़ी चीनी मिलेगी?”", yt:"e4TLTnv4mhQ", img:"img/s4.jpg"},
-   {t:"बिना बैटरी का रेडियो बोल उठा", yt:"_EtYtajZ3ZQ", img:"img/s5.jpg"},
-   {t:"उसी कमरे में एक लड़का ग़ायब हुआ था", yt:"rBV6S_jGoSo", img:"img/s6.jpg"}
-  ]},
- {id:"ads", title:"AI ad films", light:"gen",
-  blurb:"Thirty-second films for brands and campaigns. Concept, generation, edit, grade and sound from one desk.",
-  items:[ {slot:"SILAI · Diwali spec film · 30 sec"}, {slot:"AI ad film"}, {slot:"AI ad film"} ]},
- {id:"music", title:"Music videos", light:"gen",
-  blurb:"Songs turned into pictures, cut on the beat.",
-  items:[ {slot:"Music video"}, {slot:"Music video"}, {slot:"Music video"} ]},
- {id:"hotels", title:"Hotels & brands", light:"shot",
-  blurb:"On-location shoots: rooms, food, pools, people. Films that make a guest want to book.",
-  items:[ {slot:"Hotel film"}, {slot:"Hotel film"}, {slot:"Brand film"} ]},
- {id:"events", title:"Events & aftermovies", light:"shot",
-  blurb:"Highlights, aftermovies and teasers cut from hours of footage. Edited for SAM Workshop youth events with a live rock band, musical ballets and packed halls.",
-  items:[ {slot:"SAM x IITF 2026 · teaser"}, {slot:"Event highlight"}, {slot:"Aftermovie"} ]}
+// film: {t:"Title", by:"Client", yt:"YouTubeID"}   or   {t:"Title", by:"Client", url:"https://…"}   ·  add v:1 for a vertical video
+const WORK = [
+  { t: "Hotels & resorts", unit: "Shot on location", blurb: "Rooms, food, pools and the people who run them. Films that make a guest want to book.", films: [] },
+  { t: "Brand films", unit: "Shot on location", blurb: "Campaign films, product stories and the social cut-downs that go with them.", films: [] },
+  { t: "AI ad films", unit: "Generated with AI", blurb: "Thirty-second films built with AI. Concept, generation, edit, grade and sound from one desk.", films: [] },
+  { t: "Music videos", unit: "Shot + generated", blurb: "Songs turned into pictures and cut on the beat.", films: [] },
+  { t: "Events & aftermovies", unit: "Shot on location", blurb: "Highlights, teasers and aftermovies found in hours of footage.", films: [] }
 ];
-/* ===== end of content ===== */
+/* ============ end ============ */
 
-const $ = (s, r = document) => r.querySelector(s);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, TOUCH = matchMedia("(hover: none)").matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const two = n => String(n).padStart(2, "0");
+const fmt = f => `00:${two(Math.floor(f / 1440) % 60)}:${two(Math.floor(f / 24) % 60)}:${two(f % 24)}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const hi = s => /[ऀ-ॿ]/.test(s) ? ' lang="hi"' : "";
-const K = { gen: ["gen", "Generated · 5600K"], shot: ["shot", "Shot · 3200K"] };
+const root = document.documentElement;
 
-function card(it, light, v) {
-  if (it.slot) return `<div class="card slot"><div class="thumb mono"><div><b>${esc(it.slot)}</b>Link pending</div></div></div>`;
-  const meta = [it.year, it.dur, it.client].filter(Boolean).join(" · ");
-  const inner = `<div class="thumb"><img src="${esc(it.img)}" alt="" loading="lazy">${it.yt ? `<span class="play mono">${v ? "Play" : "Play film"}</span>` : `<span class="soon mono">Releasing soon</span>`}</div>
-    <h3${hi(it.t)}>${esc(it.t)}</h3>${it.en ? `<p class="en">${esc(it.en)}</p>` : ""}${meta ? `<div class="meta mono">${esc(meta)}</div>` : ""}`;
-  return it.yt ? `<a class="card" href="https://www.youtube.com/watch?v=${esc(it.yt)}" target="_blank" rel="noopener" data-yt="${esc(it.yt)}"${v ? ' data-v="1"' : ""}>${inner}</a>` : `<div class="card">${inner}</div>`;
+/* ---------- looks (grades) ---------- */
+const LOOKS = [
+  { id: "teal-orange", name: "Teal & Orange", acc: "#ff8a3d", c: [[.015, .05, .06], [.04, .34, .38], [1, .55, .2]] },
+  { id: "golden", name: "Golden Hour", acc: "#f4c57c", c: [[.06, .028, .015], [.5, .2, .06], [1, .84, .55]] },
+  { id: "silver", name: "Silver Mono", acc: "#e8ecf2", c: [[.025, .028, .035], [.27, .3, .35], [.96, .97, 1]] },
+  { id: "monsoon", name: "Monsoon", acc: "#5fe3b1", c: [[.008, .045, .04], [.04, .36, .3], [.7, 1, .84]] },
+  { id: "neon", name: "Neon Night", acc: "#ff4f9a", c: [[.03, .015, .08], [.16, .1, .62], [1, .3, .62]] }
+];
+let look = LOOKS[0], ACC = look.acc;
+const LC = look.c.map(c => Float32Array.from(c));
+const css = c => `rgb(${c.map(v => Math.round(Math.sqrt(v) * 255)).join(",")})`;
+function setLook(id, save) {
+  look = LOOKS.find(l => l.id === id) || LOOKS[0]; ACC = look.acc;
+  root.style.setProperty("--acc", look.acc);
+  $$("#looks button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === look.id));
+  if (save) try { localStorage.setItem("look", look.id); } catch (e) {}
+}
+$("#looks").innerHTML = LOOKS.map(l => `<button type="button" data-id="${l.id}" aria-pressed="false"><i style="background:linear-gradient(160deg,${css(l.c[2])},${css(l.c[1])} 48%,${css(l.c[0])})"></i><span class="mono">${l.name}</span></button>`).join("");
+$("#looks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLook(b.dataset.id, true); });
+let saved = null; try { saved = localStorage.getItem("look"); } catch (e) {}
+setLook(saved || LOOKS[0].id);
+if (saved) look.c.forEach((c, i) => LC[i].set(c));
+
+/* ---------- WebGL: flowing silk, coloured by the current look ---------- */
+const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R,M;uniform float T,S,Z,K;uniform vec3 C0,C1,C2;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
+  vec2 p=uv*Z+S;float t=T*.07;vec2 m=(M-.5)*.7;
+  vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));
+  vec2 r=vec2(fbm(p+2.4*q+vec2(1.7,9.2)+t*1.2+m),fbm(p+2.4*q+vec2(8.3,2.8)-t+m));
+  float f=fbm(p+3.*r);
+  float fold=.5+.5*sin(f*13.+r.x*7.+q.y*3.);
+  float sheen=pow(fold,5.);
+  vec3 a=mix(C1,C2*.55,K),b=mix(C2,C1*1.7+.12,K);
+  vec3 c=mix(C0,a,smoothstep(.2,.78,f+.3*(q.x-.5)));
+  c=mix(c,b,sheen*smoothstep(.3,.75,r.y)*.95);
+  c+=b*pow(fold,18.)*.35;
+  c*=.5+.85*f;
+  c*=clamp(1.-dot(uv,uv)*.42,0.,1.);
+  gl_FragColor=vec4(sqrt(c),1.);
+}`;
+function makeGL(cv) {
+  try {
+    const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" }); if (!gl) return null;
+    const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const U = {}; ["R", "M", "T", "S", "Z", "K", "C0", "C1", "C2"].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+    return (t, seed, zoom, k) => {
+      gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.M, mx, 1 - my);
+      gl.uniform1f(U.T, t); gl.uniform1f(U.S, seed); gl.uniform1f(U.Z, zoom); gl.uniform1f(U.K, k || 0);
+      gl.uniform3fv(U.C0, LC[0]); gl.uniform3fv(U.C1, LC[1]); gl.uniform3fv(U.C2, LC[2]); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  } catch (e) { return null; }
+}
+let mx = .5, my = .5, tmx = .5, tmy = .5;
+const heroC = $("#heroc"), heroR = makeGL(heroC);
+const off = document.createElement("canvas"); off.width = 640; off.height = 360;
+const offR = makeGL(off);
+if (!heroR || !offR) root.classList.add("nogl");
+function sizeHero() { const s = Math.min(1, 1100 / innerWidth); heroC.width = Math.round(heroC.clientWidth * s); heroC.height = Math.round(heroC.clientHeight * s); }
+
+/* ---------- hero text ---------- */
+const nameEl = $("#name");
+nameEl.innerHTML = [..."Madhur"].map((c, i) => `<span class="m"><span class="ch" style="--i:${i}">${c}</span></span>`).join("");
+function fitName() { nameEl.style.fontSize = "100px"; const w = nameEl.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(nameEl.parentElement).paddingLeft); nameEl.style.fontSize = Math.min(100 * w / nameEl.offsetWidth, innerHeight * .44) + "px"; }
+const LINES = [["PROMPT ›", "A tailor's shop on Diwali night, warm tungsten light, rain outside the window."], ["SHOT LIST ›", "Sunrise over the infinity pool. Slow push-in, 35mm, no people yet."], ["PROMPT ›", "Monsoon street at midnight, neon in the puddles, camera pulls back."], ["SHOT LIST ›", "Chef plating at the pass. Handheld, shallow focus, steam in the backlight."]];
+(function typer(i = 0, n = 0, dir = 1) {
+  const [l, s] = LINES[i]; $("#tl").textContent = l;
+  if (RM) { $("#tt").textContent = s; return; }
+  $("#tt").textContent = s.slice(0, n);
+  if (dir > 0 && n === s.length) return setTimeout(typer, 2400, i, n, -1);
+  if (dir < 0 && n === 0) return setTimeout(typer, 300, (i + 1) % LINES.length, 0, 1);
+  setTimeout(typer, dir > 0 ? 34 : 9, i, n + dir, dir);
+})();
+const clock = () => { try { $("#clock").textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()); } catch (e) {} };
+clock(); setInterval(clock, 15000);
+
+/* ---------- marquee ---------- */
+const MQ = ["Hotel films", "Brand films", "AI ad films", "Music videos", "Aftermovies"];
+const rows = $$(".mrow").map((el, k) => {
+  const one = MQ.map((s, i) => `<span class="${(i + k) % 2 ? "o" : ""}">${s} <em>✳</em></span>`).join("");
+  el.innerHTML = one + one + one + one; return { el, d: +el.dataset.d, x: 0, w: 0 };
+});
+
+/* ---------- work cards ---------- */
+$("#track").innerHTML = `<div class="intro"><h2 class="x">Five<br>reels<em class="acc">.</em></h2><p>One for each kind of film I make. Keep scrolling, the reel runs sideways.</p></div>` + WORK.map((w, i) => {
+  const f = w.films || [], first = f.find(x => x.yt);
+  return `<article class="card"${f.length ? "" : ""}><div class="card-in"><div class="cover"><canvas class="sh" data-seed="${(i * 3.7 + 11).toFixed(1)}" data-zoom="${(1.1 + (i % 3) * .35).toFixed(2)}" data-k="${[0, .55, 1, .3, .8][i % 5]}" width="640" height="360"></canvas>${first ? `<img src="https://i.ytimg.com/vi/${esc(first.yt)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="no x">${two(i + 1)}</span><span class="chip mono">${esc(w.unit)}</span></div>
+  <div class="cbody"><h3 class="x">${esc(w.t)}</h3><p>${esc(w.blurb)}</p>${f.length ? `<ul class="films">${f.slice(0, 4).map(x => `<li><a href="${esc(x.yt ? "https://www.youtube.com/watch?v=" + x.yt : x.url)}" target="_blank" rel="noopener" data-cur="PLAY"${x.yt ? ` data-yt="${esc(x.yt)}"` : ""}${x.v ? ' data-v="1"' : ""}><span>${esc(x.t)}</span><span class="mono">${esc(x.by || "")}</span></a></li>`).join("")}</ul>` : ""}</div></div></article>`;
+}).join("") + `<div style="flex:0 0 1px"></div>`;
+$("#wn").textContent = "01 / " + two(WORK.length);
+
+/* ---------- process timeline ---------- */
+const ST = [
+  ["Concept", 10, "One clear idea, references and a visual direction you approve before anything is made."],
+  ["Storyboard", 14, "Every shot planned on paper: frame, movement and timing against the music."],
+  ["Shoot / Generate", 26, "On location with a camera, or generated with AI. Often both in the same film."],
+  ["Edit", 22, "Pacing and sequencing. The cut is where the film is actually found."],
+  ["Grade", 12, "Colour that fits the brand and holds from the first shot to the last."],
+  ["Sound", 16, "Sound design, score and mix. Half of what the viewer feels is audio."]
+];
+$("#stages").innerHTML = ST.map((s, i) => `<div class="st${i ? "" : " on"}"><h2 class="x"><em>${two(i + 1)}</em>${s[0].replace(" / ", " <em style='color:inherit;font-size:.8em;vertical-align:0;margin:0'>or</em> ")}</h2><p>${s[2]}</p></div>`).join("");
+$("#v1").innerHTML = ST.map(s => `<span class="clip" style="flex:${s[1]} 1 0">${s[0]}</span>`).join("");
+$("#ruler").innerHTML = [0, 5, 10, 15, 20, 25].map(s => `<span style="left:${s / 30 * 100}%">00:${two(s)}</span>`).join("");
+const stages = $$(".st"), clips = $$("#v1 .clip"), wave = $("#wave"), wx = wave.getContext("2d");
+function drawWave(p) {
+  const w = wave.width, h = wave.height, n = Math.floor(w / 5); wx.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) {
+    const a = .18 + .82 * Math.abs(Math.sin(i * .37) * Math.sin(i * .113 + 1.3) * Math.cos(i * .029));
+    wx.fillStyle = i / n < p ? ACC : "#ffffff40"; wx.fillRect(i * 5, (h - a * h) / 2, 3, a * h);
+  }
 }
 
-$("#work").innerHTML = REELS.map((r, i) => {
-  const n = r.items.filter(x => !x.slot).length + (r.strip ? r.strip.length : 0);
-  return `<a href="#${r.id}"><span class="mono n">Reel ${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(r.title)}</span><span class="mono c">${n ? n + " films" : "Loading reel"}</span><span class="mono ${K[r.light][0]}">${K[r.light][1]}</span></a>`;
-}).join("");
+/* ---------- particles: camera → AI spark → play ---------- */
+const pc = $("#pc"), px = pc.getContext("2d"), NP = innerWidth < 820 ? 2600 : 5200;
+function sample(draw) {
+  const s = 240, c = document.createElement("canvas"); c.width = c.height = s; const x = c.getContext("2d");
+  x.fillStyle = x.strokeStyle = "#fff"; draw(x);
+  const d = x.getImageData(0, 0, s, s).data, pts = []; for (let i = 0; i < s * s; i++) if (d[i * 4 + 3] > 120) pts.push(i);
+  const o = new Float32Array(NP * 3);
+  for (let i = 0; i < NP; i++) { const k = pts[(Math.random() * pts.length) | 0]; o[i * 3] = ((k % s) + Math.random()) / s * 2 - 1; o[i * 3 + 1] = (((k / s) | 0) + Math.random()) / s * 2 - 1; o[i * 3 + 2] = (Math.random() - .5) * .3; }
+  return o;
+}
+const hole = (x, cx, cy, r) => { x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.globalCompositeOperation = "source-over"; };
+const SHAPES = [
+  x => { // cinema camera
+    x.fillRect(34, 112, 128, 84);
+    x.beginPath(); x.arc(70, 76, 32, 0, 7); x.fill(); x.beginPath(); x.arc(134, 68, 40, 0, 7); x.fill();
+    hole(x, 70, 76, 13); hole(x, 134, 68, 16);
+    x.beginPath(); x.moveTo(166, 136); x.lineTo(212, 112); x.lineTo(212, 196); x.lineTo(166, 172); x.closePath(); x.fill();
+    x.fillRect(22, 128, 12, 30); hole(x, 60, 154, 9);
+    x.fillRect(84, 196, 28, 14); x.fillRect(92, 210, 12, 22);
+  },
+  x => { // AI spark
+    const star = (cx, cy, R) => { const k = R * .1; x.beginPath(); x.moveTo(cx, cy - R); x.quadraticCurveTo(cx + k, cy - k, cx + R, cy); x.quadraticCurveTo(cx + k, cy + k, cx, cy + R); x.quadraticCurveTo(cx - k, cy + k, cx - R, cy); x.quadraticCurveTo(cx - k, cy - k, cx, cy - R); x.fill(); };
+    star(104, 132, 96); star(192, 50, 40); star(198, 200, 26);
+  },
+  x => { // play
+    x.lineWidth = 11; x.beginPath(); x.arc(120, 120, 98, 0, 7); x.stroke();
+    x.beginPath(); x.moveTo(92, 66); x.lineTo(180, 120); x.lineTo(92, 174); x.closePath(); x.fill();
+  }
+].map(sample);
+const RV = new Float32Array(NP * 3).map(() => Math.random() - .5);
+function sizeP() { const d = Math.min(2, devicePixelRatio || 1); pc.width = pc.clientWidth * d; pc.height = pc.clientHeight * d; wave.width = wave.clientWidth * d; wave.height = wave.clientHeight * d; }
+function drawP(p, t) {
+  const w = pc.width, h = pc.height; px.clearRect(0, 0, w, h);
+  const seg = p * 2, i0 = Math.min(1, Math.floor(seg)), k = ease(clamp((seg - i0 - .2) / .6));
+  const A = SHAPES[i0], B = SHAPES[i0 + 1], sc = Math.min(w, h) * .4, sw = Math.sin(Math.PI * k);
+  const ang = (RM ? 0 : Math.sin(t * .5) * .28) + (mx - .5) * .9 + (i0 + k) * Math.PI * 2, ca = Math.cos(ang), sa = Math.sin(ang), tilt = (my - .5) * .5;
+  const d = Math.max(1, w / 900);
+  for (let pass = 0; pass < 2; pass++) {
+    px.fillStyle = pass ? ACC : "#f2eee6";
+    for (let i = pass; i < NP; i += 1) {
+      if ((i % 4 === 0) !== !!pass) continue;
+      const j = i * 3, n = sw * (.55 + .35 * Math.sin(t * 1.4 + i));
+      let X = lerp(A[j], B[j], k) + RV[j] * n, Y = lerp(A[j + 1], B[j + 1], k) + RV[j + 1] * n, Z = lerp(A[j + 2], B[j + 2], k) + RV[j + 2] * n * 2;
+      Y += Math.sin(t * .9 + i * .37) * .006;
+      const x2 = X * ca + Z * sa, z2 = -X * sa + Z * ca, y2 = Y + z2 * tilt, ps = 1 / (1.9 - z2 * .9) * 1.9, s = (z2 > 0 ? 2.1 : 1.4) * d * ps;
+      px.globalAlpha = clamp(.35 + z2 * 1.4 + .5, .18, 1);
+      px.fillRect(w / 2 + x2 * sc * ps, h / 2 + y2 * sc * ps, s, s);
+    }
+  }
+  px.globalAlpha = 1;
+}
 
-$("#reels").innerHTML = REELS.map((r, i) => `<section class="reel wrap" id="${r.id}">
-  <div class="head"><div><div class="k mono"><span>Reel ${String(i + 1).padStart(2, "0")}</span><span class="chip ${K[r.light][0]}">${K[r.light][1]}</span></div><h2>${esc(r.title)}</h2></div><p>${esc(r.blurb)}</p></div>
-  ${r.series ? `<div class="series"><strong lang="hi">${esc(r.series.name)}</strong><span class="mono">${esc(r.series.note)}</span></div>` : ""}
-  <div class="grid${r.series ? " feature" : ""}">${r.items.map(it => card(it, r.light)).join("")}</div>
-  ${r.strip ? `<div class="striphead mono"><span>Cut for vertical · Shorts and Reels</span><span class="sp"></span><button type="button" data-dir="-1" aria-label="Previous shorts">←</button><button type="button" data-dir="1" aria-label="Next shorts">→</button></div>
-  <div class="strip" tabindex="0" aria-label="Vertical shorts">${r.strip.map(it => card(it, r.light, 1)).join("")}</div>` : ""}
-</section>`).join("");
+/* ---------- pinned scenes ---------- */
+const steps = $$(".step"), ticks = $$(".ticks i"), track = $("#track"), workEl = $("#work");
+let workDist = 0;
+const PIN = {
+  units(p, t) { const i = p < .27 ? 0 : p < .77 ? 1 : 2; steps.forEach((s, j) => s.classList.toggle("on", j === i)); ticks.forEach((s, j) => s.classList.toggle("on", j <= i)); drawP(p, t); },
+  work(p) { track.style.transform = `translate3d(${-p * workDist}px,0,0)`; $("#wb").style.transform = `scaleX(${p})`; $("#wn").textContent = two(clamp(Math.ceil(p * WORK.length + .001), 1, WORK.length)) + " / " + two(WORK.length); },
+  proc(p) {
+    let a = 0, idx = 0; ST.forEach((s, j) => { if (p * 100 >= a) idx = j; a += s[1]; });
+    clips.forEach((c, j) => { c.classList.toggle("on", j === idx); c.classList.toggle("done", j < idx); });
+    stages.forEach((s, j) => s.classList.toggle("on", j === idx));
+    $("#ph").style.left = p * 100 + "%"; $("#ptc").textContent = fmt(Math.round(p * 719)); drawWave(p);
+  }
+};
+const pins = $$("[data-pin]").map(el => ({ el, st: $(".sticky", el), fn: PIN[el.dataset.pin], cur: 0 }));
+function layout() {
+  workDist = Math.max(0, track.scrollWidth - innerWidth); workEl.style.height = $(".sticky", workEl).offsetHeight + workDist + "px";
+  sizeHero(); sizeP(); fitName(); rows.forEach(r => r.w = r.el.scrollWidth / 4);
+}
+track.addEventListener("focusin", e => { const c = e.target.closest(".card"); if (!c || !e.target.matches(":focus-visible") || !workDist) return; scrollTo({ top: workEl.getBoundingClientRect().top + scrollY + clamp((c.offsetLeft - 60) / workDist) * workDist }); });
 
-// stats, contact, draft strip
-const st = [[SITE.years, "years behind the camera"], [SITE.films, "films delivered"], [SITE.clients, "hotels and brands"]].filter(x => x[0]);
-if (st.length) { $("#stats").hidden = false; $("#stats").innerHTML = st.map(x => `<div><b>${esc(x[0])}+</b><span class="mono">${x[1]}</span></div>`).join(""); }
+/* ---------- about words, stats, contact ---------- */
+const say = $("#say");
+(function split(node) { [...node.childNodes].forEach(n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) f.append(w); else { const s = document.createElement("span"); s.textContent = w; f.append(s); } }); n.replaceWith(f); } else split(n); }); })(say);
+const words = $$("span", say);
+const stats = [[SITE.years, "years behind the camera"], [SITE.films, "films delivered"], [SITE.clients, "hotels and brands"]].filter(x => x[0]);
+if (stats.length) { $("#stats").hidden = false; $("#stats").innerHTML = stats.map(x => `<div><b class="x" data-n="${+x[0]}">0+</b><span class="mono dim">${x[1]}</span></div>`).join(""); }
 const links = [
   SITE.whatsapp && ["WhatsApp", "+" + SITE.whatsapp, "https://wa.me/" + SITE.whatsapp],
   SITE.instagram && ["Instagram", "@" + SITE.instagram, "https://instagram.com/" + SITE.instagram],
-  SITE.email && ["Email", SITE.email, "mailto:" + SITE.email],
-  SITE.youtube && ["YouTube", "Watch the channel", SITE.youtube]
+  SITE.email && ["Email", SITE.email, "mailto:" + SITE.email]
 ].filter(Boolean);
-$("#btns").innerHTML = links.length
-  ? links.map(l => `<a class="btn" href="${esc(l[2])}" target="_blank" rel="noopener"><small class="mono">${l[0]}</small><span>${esc(l[1])}</span></a>`).join("")
-  : ["WhatsApp", "Instagram", "Email"].map(l => `<div class="btn slotbtn"><small class="mono">${l}</small><span>Pending</span></div>`).join("");
-$("#draft").hidden = !(document.querySelector(".slot") || !links.length);
+$("#links").innerHTML = links.length
+  ? links.map(l => `<a class="btn mag" href="${esc(l[2])}" target="_blank" rel="noopener"><small class="mono">${l[0]}</small><span>${esc(l[1])}</span></a>`).join("")
+  : ["WhatsApp", "Instagram", "Email"].map(l => `<div class="btn wait"><small class="mono">${l}</small><span>Pending</span></div>`).join("");
+$("#draft").hidden = !!(links.length && SITE.reel && WORK.every(w => w.films.length));
 
-// vertical strip buttons + arrow keys
-document.addEventListener("click", e => {
-  const b = e.target.closest(".striphead button"); if (!b) return;
-  const s = b.closest("section").querySelector(".strip");
-  s.scrollBy({ left: b.dataset.dir * s.clientWidth * .8, behavior: "smooth" });
-});
-document.querySelectorAll(".strip").forEach(s => s.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); s.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 230, behavior: "smooth" }); }
-}));
-
-// player: plays in the page on the live site, opens YouTube when the page is inside another frame
+/* ---------- player ---------- */
 const lb = $("#lb"), lbf = $("#lbf"), framed = window.self !== window.top;
-document.addEventListener("click", e => {
-  const a = e.target.closest("a[data-yt]"); if (!a || framed || !lb.showModal) return;
-  e.preventDefault();
-  lb.classList.toggle("v", !!a.dataset.v);
-  lbf.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1&rel=0";
-  lb.showModal();
-});
+function play(id, v) { if (framed || !lb.showModal) return false; lb.classList.toggle("v", !!v); lbf.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0"; lb.showModal(); return true; }
+document.addEventListener("click", e => { const a = e.target.closest("a[data-yt]"); if (a && play(a.dataset.yt, a.dataset.v)) e.preventDefault(); });
 lb.addEventListener("close", () => lbf.removeAttribute("src"));
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 $("#lbx").addEventListener("click", () => lb.close());
+$("#playreel").addEventListener("click", () => {
+  if (!SITE.reel) { $("#reelnote").textContent = "Showreel link pending"; return; }
+  if (!play(SITE.reel)) { const a = document.createElement("a"); a.href = "https://www.youtube.com/watch?v=" + SITE.reel; a.target = "_blank"; a.rel = "noopener"; a.click(); }
+});
 
-// scroll timecode: one pixel scrolled = one frame at 24 fps
-const tc = $("#tc"), two = n => String(n).padStart(2, "0");
-const fmt = f => `${two(Math.floor(f / 86400))}:${two(Math.floor(f / 1440) % 60)}:${two(Math.floor(f / 24) % 60)}:${two(f % 24)}`;
-let tick = 0;
-addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; tc.textContent = fmt(Math.max(0, Math.round(scrollY))); }); }, { passive: true });
+/* ---------- cursor, magnets, tilt ---------- */
+const cur = $("#cur"); let cx = innerWidth / 2, cy = innerHeight / 2, px0 = cx, py0 = cy;
+addEventListener("pointermove", e => { tmx = e.clientX / innerWidth; tmy = e.clientY / innerHeight; px0 = e.clientX; py0 = e.clientY; if (!TOUCH && cur.hidden) { cur.hidden = false; root.classList.add("cur"); cx = px0; cy = py0; } }, { passive: true });
+if (!TOUCH) {
+  document.addEventListener("pointerover", e => { const el = e.target.closest("[data-cur],a,button"); const l = el && el.dataset.cur; cur.dataset.l = l || ""; cur.classList.toggle("big", !!l); cur.classList.toggle("link", !!el && !l); });
+  document.addEventListener("pointermove", e => {
+    const m = e.target.closest(".mag"); $$(".mag").forEach(o => { if (o !== m) o.style.transform = ""; });
+    if (m) { const r = m.getBoundingClientRect(); m.style.transition = "transform .2s"; m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .28}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; }
+    const c = e.target.closest(".card"); $$(".card").forEach(o => { if (o !== c) { o.style.removeProperty("--rx"); o.style.removeProperty("--ry"); } });
+    if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 9 + "deg"); c.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 7 + "deg"); }
+  }, { passive: true });
+}
 
-// hero: the same frame as camera footage (left) and as an AI render resolving step by step (right)
-(() => {
-  const frame = $("#frame"), cv = $("#scene"), cx = cv.getContext("2d"), knob = $("#knob");
-  const off = document.createElement("canvas"), ox = off.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const blobs = Array.from({ length: 22 }, (_, i) => ({ x: rnd(), y: .08 + rnd() * .5, r: .03 + rnd() * .07, s: .3 + rnd() * .7, p: rnd() * 6.28, k: i % 3 }));
-  const WARM = { sky: ["#2b0f08", "#8a3a14", "#f08a3a"], sea: ["#5a2410", "#120a0a"], sun: "#ffe2b0", glow: "255,180,84", b: ["255,196,120", "255,140,70", "255,226,180"] };
-  const COOL = { sky: ["#061427", "#14406e", "#6fb4f2"], sea: ["#0e3358", "#070b14"], sun: "#eef7ff", glow: "142,197,255", b: ["150,205,255", "90,160,255", "225,242,255"] };
-  let W = 0, H = 0, split = .5, userAt = 0, drag = false;
+/* ---------- reveal + visibility ---------- */
+const vis = new Map();
+const io = new IntersectionObserver(es => es.forEach(e => { vis.set(e.target, e.isIntersecting); if (e.isIntersecting && e.target.classList.contains("rv")) e.target.classList.add("in"); }), { rootMargin: "60px" });
+$$(".rv,canvas.sh,#heroc,#stats").forEach(el => io.observe(el));
+let counted = false;
 
-  function paint(c, w, h, P, t) {
-    const hz = h * .6;
-    let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, P.sky[0]); g.addColorStop(.7, P.sky[1]); g.addColorStop(1, P.sky[2]);
-    c.fillStyle = g; c.fillRect(0, 0, w, hz);
-    g = c.createLinearGradient(0, hz, 0, h); g.addColorStop(0, P.sea[0]); g.addColorStop(1, P.sea[1]);
-    c.fillStyle = g; c.fillRect(0, hz, w, h - hz);
-    const sx = w * .5, sy = hz - h * .06, sr = h * .17;
-    g = c.createRadialGradient(sx, sy, 0, sx, sy, sr * 4); g.addColorStop(0, `rgba(${P.glow},.75)`); g.addColorStop(1, `rgba(${P.glow},0)`);
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-    c.save(); c.beginPath(); c.rect(0, 0, w, hz); c.clip(); c.fillStyle = P.sun; c.beginPath(); c.arc(sx, sy, sr, 0, 6.3); c.fill(); c.restore();
-    for (let i = 0; i < 16; i++) { // light on water
-      const y = hz + (i + .5) * (h - hz) / 16, k = i / 16, ww = sr * (1.2 + k * 3.2) * (.75 + .25 * Math.sin(t * 1.3 + i * 1.7));
-      c.fillStyle = `rgba(${P.glow},${.5 * (1 - k)})`; c.fillRect(sx - ww / 2 + Math.sin(t + i) * 6, y, ww, Math.max(1, h * .008));
-    }
-    for (const b of blobs) { // bokeh
-      const x = (b.x + Math.sin(t * .12 * b.s + b.p) * .03) * w, y = (b.y + Math.cos(t * .1 * b.s + b.p) * .02) * h, r = b.r * h;
-      c.fillStyle = `rgba(${P.b[b.k]},${.1 + .08 * Math.sin(t * b.s + b.p)})`; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill();
-    }
+/* ---------- main loop ---------- */
+const shs = $$("canvas.sh").map(c => ({ c, x: c.getContext("2d"), seed: +c.dataset.seed, zoom: +c.dataset.zoom, k: +(c.dataset.k || 0) }));
+const rf = $("#rf"), T0 = performance.now(); let lastY = scrollY, vel = 0, fr = 0;
+function frame(now) {
+  const t = (now - T0) / 1000, y = scrollY, vh = innerHeight; fr++;
+  vel = lerp(vel, Math.abs(y - lastY), .12); lastY = y;
+  mx = lerp(mx, tmx, .06); my = lerp(my, tmy, .06);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) LC[i][j] = lerp(LC[i][j], look.c[i][j], .05);
+  $("#prog").style.transform = `scaleX(${clamp(y / (root.scrollHeight - vh))})`;
+  if (heroR && vis.get(heroC) !== false) heroR(t, 0, 1.15);
+  if (y < vh * 1.2) { nameEl.style.transform = `translate3d(0,${y * .18}px,0)`; }
+  if (offR && (fr & 1 || RM)) for (const s of shs) if (vis.get(s.c)) { offR(t, s.seed, s.zoom, s.k); s.x.drawImage(off, 0, 0); }
+  for (const p of pins) {
+    const r = p.el.getBoundingClientRect(), tot = r.height - p.st.offsetHeight, tg = tot > 0 ? clamp(-r.top / tot) : 0;
+    p.cur = RM || Math.abs(p.cur - tg) < .0005 ? tg : lerp(p.cur, tg, .13);
+    if (r.bottom > -50 && r.top < vh + 50) p.fn(p.cur, t);
   }
-  function size() {
-    const d = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.round(frame.clientWidth * d); H = cv.height = Math.round(frame.clientHeight * d);
-  }
-  function setSplit(v) {
-    split = Math.min(.94, Math.max(.06, v)); frame.style.setProperty("--split", (split * 100).toFixed(2) + "%"); knob.setAttribute("aria-valuenow", Math.round(split * 100));
-  }
-  const PROMPT = "golden hour, infinity pool over the sea, slow dolly-in, 35mm anamorphic, soft bokeh";
-  function draw(ms) {
-    const t = ms / 1000;
-    if (!drag && !still && ms - userAt > 3500) setSplit(.5 + .16 * Math.sin(t * .45));
-    const sx = Math.round(split * W);
-    cx.save(); cx.beginPath(); cx.rect(0, 0, sx, H); cx.clip(); paint(cx, W, H, WARM, t); cx.restore();
-    // AI side: resolves from coarse blocks to a clean frame over 30 steps, holds, then starts again
-    const cyc = still ? .99 : (t % 9) / 9, step = Math.min(30, 1 + Math.floor(cyc / .7 * 30));
-    const block = Math.max(1, Math.round((H / 9) * Math.pow(1 - Math.min(1, cyc / .7), 2.2)));
-    off.width = Math.max(2, Math.ceil(W / block)); off.height = Math.max(2, Math.ceil(H / block));
-    paint(ox, off.width, off.height, COOL, t);
-    cx.save(); cx.beginPath(); cx.rect(sx, 0, W - sx, H); cx.clip(); cx.imageSmoothingEnabled = block < 3; cx.drawImage(off, 0, 0, W, H); cx.restore();
-    $("#step").textContent = "STEP " + two(step) + "/30";
-    $("#rtc").textContent = fmt(Math.floor(t * 24) + 296);
-    $("#prompt").textContent = PROMPT.slice(0, still ? 999 : Math.floor(Math.min(1, cyc / .55) * PROMPT.length));
-    if (!still) requestAnimationFrame(draw);
-  }
-  const at = e => { const r = frame.getBoundingClientRect(); userAt = performance.now(); setSplit((e.clientX - r.left) / r.width); if (still) draw(userAt); };
-  frame.addEventListener("pointerdown", e => { drag = true; frame.setPointerCapture(e.pointerId); at(e); });
-  frame.addEventListener("pointermove", e => { if (drag) at(e); });
-  ["pointerup", "pointercancel"].forEach(n => frame.addEventListener(n, () => { drag = false; }));
-  knob.addEventListener("keydown", e => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault(); userAt = performance.now(); setSplit(split + (e.key === "ArrowRight" ? .04 : -.04)); if (still) draw(userAt);
-  });
-  new ResizeObserver(() => { size(); if (still) draw(performance.now()); }).observe(frame);
-  size(); setSplit(.5); requestAnimationFrame(draw);
-})();
+  const rr = rf.getBoundingClientRect(), e = ease(clamp((vh - rr.top) / (vh * .85)));
+  rf.style.transform = `scale(${lerp(.8, 1, e)})`; rf.style.borderRadius = lerp(28, 10, e) + "px";
+  $("#rtc").textContent = fmt(Math.floor(t * 24) % 2160);
+  const sr = say.getBoundingClientRect(), sp = clamp((vh * .82 - sr.top) / (sr.height + vh * .3));
+  words.forEach((w, i) => w.classList.toggle("lit", i / words.length < sp));
+  if (!RM) for (const r of rows) { r.x = (r.x + r.d * (.7 + vel * .12)) % r.w; r.el.style.transform = `translate3d(${(r.d > 0 ? -r.x : r.x - r.w)}px,0,0) skewX(${clamp(vel * -.08 * r.d, -8, 8)}deg)`; }
+  if (!counted && vis.get($("#stats"))) { counted = true; $$("#stats b").forEach(b => { const n = +b.dataset.n, s = now; (function up(q) { const k = clamp((q - s) / 1400); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + "+"; if (k < 1) requestAnimationFrame(up); })(now); }); }
+  if (!cur.hidden) { cx = lerp(cx, px0, .22); cy = lerp(cy, py0, .22); cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", layout);
+layout(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+requestAnimationFrame(frame);
+
+/* ---------- film leader countdown ---------- */
+if (RM) root.classList.add("ready");
+else { let n = 3; const iv = setInterval(() => { n--; if (n > 0) $("#cnt").textContent = n; else { clearInterval(iv); root.classList.add("ready"); } }, 400); }
 </script>
 </body>
 </html>

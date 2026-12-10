@@ -284,7 +284,7 @@ function earK(g, P, x, y, s = 1) {
 function head(g, P, o = {}) {
   const kind = o.kind || 'arjun', view = o.view || 'q', V = VIEWS[view], Hh = HAIR[view];
   const E = { ...EXPR[o.expr || 'neutral'], ...(o.E || {}) }; E.plain = true;
-  const eh = kind === 'old' ? .66 : kind === 'cond' ? .7 : 1.02;
+  const eh = (kind === 'old' ? .66 : kind === 'cond' ? .7 : 1.02) * (o.desi?.eye ?? 1);
   const rim = o.rim, lx = o.light?.[0] ?? -1, ly = o.light?.[1] ?? -.8, SO = k => [lx * k, ly * k];
   const hairSt = { f: P.hair.f, s: P.hair.s, h: P.hair.h, l: P.hair.l, lw: LH, rim };
   if (kind === 'old') cel(g, HOOD[view].back, { f: P.sari.s, s: mix(P.sari.s, P.sari.l, .5), so: SO(16), l: P.sari.l, lw: LW });
@@ -310,6 +310,14 @@ function head(g, P, o = {}) {
   V.nose(P)(g);
   if (V.mouth) mouth(g, P, V.mouth.x, V.mouth.y, V.mouth.w * (kind === 'old' ? 1.75 : 1.15), E.mouth, V.mouth.fs);
   else sideMouth(g, P, E.mouth);
+  // desi look (long6+): stubble, moustache. desi: { stubble: 0..1, mush: 1, eye: scale }
+  if (o.desi && V.mouth) { const D = o.desi, mx = V.mouth.x, my = V.mouth.y, mw = V.mouth.w * 1.6;
+    if (D.stubble) { g.save(); g.clip(path(V.face, true)); let sd = 11; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+      g.fillStyle = rgba(P.hair.s, .38 * D.stubble);
+      for (let i = 0; i < 520; i++) { const x = mx + (r() - .5) * mw * 3.4, y = my - mw * .5 + r() * mw * 1.9; if (Math.hypot((x - mx) / (mw * 1.7), (y - my - mw * .35) / (mw * 1.05)) > 1) continue; g.fillRect(x, y, 1.7, 1.7); }
+      g.restore(); }
+    if (D.mush) { const w = mw * .7, h = mw * .16, y0 = my - mw * .42;
+      cel(g, [[mx - w, y0 + h * 1.4, 1], [mx - w * .5, y0], [mx, y0 + h * .3, 1], [mx + w * .5, y0], [mx + w, y0 + h * 1.4, 1], [mx + w * .4, y0 + h * .9], [mx, y0 + h * 1.1, 1], [mx - w * .4, y0 + h * .9]], { f: P.hair.f, s: P.hair.s, l: P.hair.l, lw: LS }); } }
   if (kind === 'old' && V.mouth && (E.mouth === 'smileopen' || E.mouth === 'pant')) { g.fillStyle = '#3a1020'; g.fillRect(V.mouth.x - 5, V.mouth.y - 4, 5, 8); g.fillRect(V.mouth.x + 6, V.mouth.y - 4, 4, 8); }
   for (const ey of V.eyes) { if (ey.side) eyeSide(g, P, ey.x, ey.y, ey.w, ey.h * eh, E); else eye(g, P, ey.x, ey.y, ey.w, ey.h * eh, ey.dir, ey.fs, E); }
   if (E.tears) for (const ey of V.eyes) { const x = ey.side ? ey.x + 4 : ey.x + ey.dir * ey.w * .28, y = ey.y + ey.h * eh * .5 + 5, k = ey.fs === .6 ? .7 : 1;
@@ -326,7 +334,7 @@ function head(g, P, o = {}) {
     for (const L of Hh.locks) { const [x0, y0, x1, y1, tx, ty, b] = L; cel(g, lock(x0, y0, x1, y1, tx, ty + lf, b), { ...lockSt, so: SO(6) }); }
     for (const [x0, y0, tx, ty, b] of Hh.strays) cel(g, lock(x0 - 2, y0, x0 + 2, y0, tx, ty + lf, b), { f: P.hair.f, l: mix(P.hair.l, P.hair.s, .3), lw: LH * .6 });
     const hz = Hh.halo; g.save(); const HC = new Path2D(); HC.addPath(path(Hh.cap)); for (const L of Hh.locks) { const [x0, y0, x1, y1, tx, ty, b] = L; HC.addPath(path(lock(x0, y0, x1, y1, tx, ty + lf, b))); }
-    g.clip(HC); halo(g, P, hz[0], hz[1], hz[2], hz[3], hz[4], hz[5], hz[6], hz[7]); g.restore();
+    g.clip(HC); if (!o.desi) halo(g, P, hz[0], hz[1], hz[2], hz[3], hz[4], hz[5], hz[6], hz[7]); g.restore();
   }
   if (kind === 'old') {
     if (view === 'q') line(g, [[10, -54], [15, -84]], P.hair.l, LH); else line(g, [[0, -54], [0, -80]], P.hair.l, LH);

@@ -22,7 +22,7 @@ A new episode `long<N>` each run, end to end, unattended: write + self-review th
 `bash shorts/setup.sh` first in a fresh container, then the pipeline below. Voice: run detached with `setsid nohup`
 (the clip cache in `<ep>/cache/` resumes a killed run). Cut 7 shorts (2 reels a day × 3.5 days), append them then the long video (with `thumb`) to `shorts/post/queue.json`,
 commit and push to the session branch AND to `main` (workflows run from main). Keep film.html lean: reuse long2's helpers/characters.
-**Look from long6 on (owner asked, 10 Dec):** low-key lamp-lit tone like the "Kahani Didi" reels: add `<script src="../opuscar/cel-anime-80s/tone.js"></script>` after the film script; every shot returns `light: [x, y]` (0..1, where its one warm light is: lamp, chulha, radio, phone) so the pool and orange rim light come from it. Desi faces: pass `desi: { stubble: 1, mush: 1, eye: .8 }` to `head()` for grown men (no stubble/moustache for kids and women, `eye: .85`). Desi settings: village homes, chulha, lantern, cot.
+**Look from long6 on (owner asked, 10 Dec):** low-key lamp-lit tone like the "Kahani Didi" reels: add `<script src="../opuscar/cel-anime-80s/tone.js"></script>` after the film script; every shot returns `light: [x, y]` (0..1, where its one warm light is: lamp, chulha, radio, phone) so the pool and orange rim light come from it. Desi faces: pass `desi: { stubble: 1, mush: 1, eye: .8 }` to `head()` for grown men (stubble = smooth soft jaw shadow; owner disliked dotted stubble, never use dots) (no stubble/moustache for kids and women, `eye: .85`). Desi settings: village homes, chulha, lantern, cot.
 
 ## Pipeline (`shorts/`)
 1. `<ep>/lines.json` — script lines (id, who, say).

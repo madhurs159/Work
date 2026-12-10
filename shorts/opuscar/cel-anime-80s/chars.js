@@ -312,10 +312,8 @@ function head(g, P, o = {}) {
   else sideMouth(g, P, E.mouth);
   // desi look (long6+): stubble, moustache. desi: { stubble: 0..1, mush: 1, eye: scale }
   if (o.desi && V.mouth) { const D = o.desi, mx = V.mouth.x, my = V.mouth.y, mw = V.mouth.w * 1.6;
-    if (D.stubble) { g.save(); g.clip(path(V.face, true)); let sd = 11; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-      g.fillStyle = rgba(P.hair.s, .38 * D.stubble);
-      for (let i = 0; i < 520; i++) { const x = mx + (r() - .5) * mw * 3.4, y = my - mw * .5 + r() * mw * 1.9; if (Math.hypot((x - mx) / (mw * 1.7), (y - my - mw * .35) / (mw * 1.05)) > 1) continue; g.fillRect(x, y, 1.7, 1.7); }
-      g.restore(); }
+    if (D.stubble) { g.save(); g.clip(path(V.face, true)); g.filter = `blur(${mw * .25}px)`; g.fillStyle = rgba(P.hair.s, .22 * D.stubble);   // smooth beard shadow, no dots
+      g.beginPath(); g.ellipse(mx, my + mw * .4, mw * 1.6, mw * 1.0, 0, 0, TAU); g.fill(); g.filter = 'none'; g.restore(); }
     if (D.mush) { const w = mw * .7, h = mw * .16, y0 = my - mw * .42;
       cel(g, [[mx - w, y0 + h * 1.4, 1], [mx - w * .5, y0], [mx, y0 + h * .3, 1], [mx + w * .5, y0], [mx + w, y0 + h * 1.4, 1], [mx + w * .4, y0 + h * .9], [mx, y0 + h * 1.1, 1], [mx - w * .4, y0 + h * .9]], { f: P.hair.f, s: P.hair.s, l: P.hair.l, lw: LS }); } }
   if (kind === 'old' && V.mouth && (E.mouth === 'smileopen' || E.mouth === 'pant')) { g.fillStyle = '#3a1020'; g.fillRect(V.mouth.x - 5, V.mouth.y - 4, 5, 8); g.fillRect(V.mouth.x + 6, V.mouth.y - 4, 4, 8); }

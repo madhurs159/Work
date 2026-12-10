@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhur film portfolio</title>
+<meta name="claude:search" content="Portfolio website of Madhur, a director, editor and AI filmmaker in Delhi. Visitors browse five reels of work: AI films and an original Hindi horror series, AI ad films, music videos, hotel and brand shoots, and event aftermovies, then find contact links. Dark screening-room look with a split hero frame comparing camera footage and AI generation, a scroll timecode and a film-poster credit block. Also a showreel page or filmmaker site.">
+<meta name="description" content="Madhur — director, editor and AI filmmaker in Delhi. Hotel and brand films, AI ad films, music videos and original series.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;600&family=Six+Caps&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One screening room. Every film is tagged by its light: tungsten 3200K = shot on camera, daylight 5600K = generated with AI. */
+  --ink:#0b0d12; --ink-2:#141720; --line:#2b2f3b;
+  --bone:#ece6d8; --dim:#a09c8d;
+  --tungsten:#ffb454; --daylight:#8ec5ff; --rec:#e5483b;
+  --display:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+  --hindi:"Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari",serif;
+  --credits:"Six Caps","Arial Narrow",Impact,sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
+.mono{font:400 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter)}
+.shot{color:var(--tungsten)} .gen{color:var(--daylight)}
+[lang="hi"]{font-family:var(--hindi)}
+
+/* draft strip */
+#draft{background:var(--tungsten);color:#1a1205;text-align:center;padding:7px var(--gutter)}
+#draft[hidden]{display:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:56px}
+.mark{font:italic 600 24px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;color:var(--dim)} nav a:hover{color:var(--bone)}
+.tc{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;color:var(--bone)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,72px)}
+.hero .eyebrow{color:var(--dim);margin:0 0 18px}
+h1{font:italic 500 clamp(2.7rem,8.2vw,7.2rem)/.96 var(--display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1 span{display:block}
+.lede{max-width:56ch;color:var(--dim);font-size:clamp(1rem,1.4vw,1.15rem);margin:26px 0 0}
+.lede b{color:var(--bone);font-weight:600}
+
+.frame{--split:50%;position:relative;margin-top:clamp(28px,4vw,48px);aspect-ratio:2.39/1;background:#000;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize;user-select:none}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;inset:0;pointer-events:none;padding:clamp(10px,2vw,22px);display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 8px #000a}
+.hud.cam{clip-path:inset(0 calc(100% - var(--split)) 0 0);color:#fff}
+.hud.ai{clip-path:inset(0 0 0 var(--split));color:#fff;align-items:flex-end;text-align:right}
+.hud .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hud.ai .row{justify-content:flex-end}
+.hud .big{font:italic 500 clamp(1.1rem,3vw,2.4rem)/1 var(--display);letter-spacing:-.01em;text-transform:none}
+.prompt{max-width:34ch;text-transform:none;letter-spacing:.02em;font-size:clamp(10px,1.1vw,13px)}
+.prompt::after{content:"▍";animation:blink 1s steps(2) infinite}
+.corner{position:absolute;width:18px;height:18px;border:1.5px solid #fff9;pointer-events:none}
+.corner.a{left:10px;top:10px;border-right:0;border-bottom:0}.corner.b{right:10px;top:10px;border-left:0;border-bottom:0}
+.corner.c{left:10px;bottom:10px;border-right:0;border-top:0}.corner.d{right:10px;bottom:10px;border-left:0;border-top:0}
+.knob{position:absolute;top:0;bottom:0;left:var(--split);width:44px;margin-left:-22px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:ew-resize;color:#fff}
+.knob::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;margin-left:-.75px;background:#fff}
+.knob i{position:relative;width:40px;height:40px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;font:500 13px/1 var(--mono);font-style:normal;box-shadow:0 2px 14px #0009}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.legend div:last-child{text-align:right}
+.legend p{margin:4px 0 0;color:var(--dim);font-size:15px;line-height:1.45}
+
+/* reel index */
+.index{border-top:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+.index a{display:grid;grid-template-columns:5.5rem 1fr auto auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
+.index a:hover{background:var(--ink-2);padding-left:14px;padding-right:14px}
+.index .t{font:italic 500 clamp(1.4rem,3.2vw,2.4rem)/1.1 var(--display);letter-spacing:-.015em}
+.index .n,.index .c{color:var(--dim)}
+@media(max-width:640px){.index a{grid-template-columns:4rem 1fr auto}.index .c{display:none}}
+
+/* reels */
+section.reel{padding:clamp(56px,8vw,112px) 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:20px 48px;align-items:end;margin-bottom:28px}
+.head .k{display:flex;gap:14px;align-items:center;margin-bottom:10px;color:var(--dim)}
+.chip{border:1px solid currentColor;border-radius:99px;padding:3px 10px}
+h2{font:italic 500 clamp(2rem,5.2vw,4.2rem)/1 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.head p{margin:0;color:var(--dim);font-size:16px}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 22px}
+.card{display:block;text-decoration:none;min-width:0}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--ink-2);overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .thumb img{transform:scale(1.045)}
+.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:#000b;color:#fff;padding:6px 10px 6px 8px;border-radius:99px;backdrop-filter:blur(6px)}
+.play::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.soon{position:absolute;left:12px;bottom:12px;background:#000b;color:var(--daylight);padding:6px 10px;border-radius:99px}
+.card h3{font:600 18px/1.3 var(--body);margin:12px 0 2px}
+.card h3[lang="hi"]{font:400 21px/1.35 var(--hindi)}
+.card .en{color:var(--bone);font-size:15px;margin:0}
+.card .meta{color:var(--dim);margin-top:6px}
+.slot .thumb{border:1px dashed #5a5f70;background:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff08 14px 15px);display:grid;place-items:center;text-align:center;color:var(--dim);padding:16px}
+.slot .thumb b{display:block;font:italic 500 1.5rem/1.1 var(--display);color:var(--bone);text-transform:none;letter-spacing:0;margin-bottom:6px}
+
+@media(min-width:700px){.grid.feature>:first-child{grid-column:span 2;grid-row:span 2}.grid.feature>:first-child h3[lang="hi"]{font-size:30px}}
+
+/* series banner + verticals */
+.series{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin:0 0 20px;padding-top:16px;border-top:1px solid var(--line)}
+.series strong{font:400 clamp(1.4rem,3vw,2rem)/1.2 var(--hindi)}
+.series span{color:var(--dim)}
+.striphead{display:flex;align-items:center;gap:12px;margin:44px 0 16px;color:var(--dim)}
+.striphead .sp{flex:1;height:1px;background:var(--line)}
+.striphead button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--bone);font:500 15px/1 var(--mono);cursor:pointer}
+.striphead button:hover{border-color:var(--bone)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.strip .card{flex:0 0 clamp(150px,19vw,210px);scroll-snap-align:start}
+.strip .thumb{aspect-ratio:9/16}
+.strip .card h3{font:400 16px/1.4 var(--hindi);margin-top:10px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.slate{background:#101218;border:1px solid var(--line);transform:rotate(-1.6deg)}
+.slate .sticks{height:34px;background:repeating-linear-gradient(115deg,var(--bone) 0 28px,#101218 28px 56px)}
+.slate dl{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0}
+.slate div{padding:10px 12px 12px;border-top:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.slate div.w{grid-column:1/-1;border-right:0}.slate div:nth-child(3n+1):not(.w){}
+.slate dt{color:var(--dim)}
+.slate dd{margin:4px 0 0;font:italic 500 1.55rem/1.1 var(--display)}
+.about p{max-width:62ch;margin:0 0 16px}
+.about p.big{font:italic 400 clamp(1.35rem,2.4vw,1.9rem)/1.3 var(--display);letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.cols h4{margin:0 0 10px;color:var(--dim);font-weight:400}
+.cols ul,.cols ol{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:16px}
+.cols ol{counter-reset:s}.cols ol li{counter-increment:s;display:flex;gap:10px}
+.cols ol li::before{content:counter(s,decimal-leading-zero);font:400 12px/1.9 var(--mono);color:var(--dim)}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin:8px 0 28px}
+.stats b{display:block;font:italic 500 3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.stats span{color:var(--dim)}
+
+/* contact */
+.contact{padding:clamp(72px,10vw,140px) 0 clamp(48px,6vw,80px);text-align:left}
+.contact h2{font-size:clamp(3rem,12vw,10rem);line-height:.9}
+.contact p{color:var(--dim);max-width:46ch;margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);padding:14px 20px;min-width:200px;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--bone);background:var(--ink-2)}
+.btn small{color:var(--dim)} .btn span{font-weight:600;overflow-wrap:anywhere}
+.btn.slotbtn{border-style:dashed;color:var(--dim)}
+
+/* billing block */
+footer{border-top:1px solid var(--line);padding:34px 0 40px;text-align:center}
+.billing{font:400 clamp(1.5rem,3.6vw,2.6rem)/1.25 var(--credits);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);max-width:1100px;margin:0 auto;text-wrap:balance}
+.billing b{font-weight:400;color:var(--bone);font-size:1.45em;letter-spacing:.07em}
+footer .mono{color:var(--dim);margin-top:18px}
+
+/* lightbox */
+dialog{border:0;padding:0;background:#000;width:min(94vw,1200px);max-height:92vh;overflow:visible}
+dialog.v{width:min(92vw,calc(86vh*9/16))}
+dialog::backdrop{background:#000d}
+dialog .pl{aspect-ratio:16/9}dialog.v .pl{aspect-ratio:9/16}
+dialog iframe{width:100%;height:100%;border:0;display:block}
+dialog button{position:absolute;right:0;top:-40px;background:none;border:0;color:#fff;cursor:pointer;padding:8px 0}
+
+@media(max-width:640px){
+  nav{display:none}.tc{margin-left:auto}
+  .frame{aspect-ratio:4/3}
+  .hud .hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="draft" class="mono" hidden>Draft · dashed frames are waiting for your film links</div>
+
+<header><div class="wrap bar">
+  <a class="mark" href="#top">Madhur</a>
+  <nav class="mono" aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="tc mono" aria-hidden="true"><span class="dot"></span><span id="tc">00:00:00:00</span></div>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <p class="mono eyebrow">Director · Editor · AI filmmaker — Delhi, India</p>
+  <h1><span>Shot on <em class="shot">camera.</em></span><span>Generated with <em class="gen">AI.</em></span></h1>
+  <p class="lede">I'm <b>Madhur</b>. I shoot and edit films for <b>hotels and brands</b>, and I make <b>AI ad films, music videos and original series</b>. Same director on both sides of the line. Drag it.</p>
+
+  <div class="frame" id="frame">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hud cam mono">
+      <div class="row"><span><span class="dot" style="display:inline-block;margin-right:6px"></span>REC</span><span id="rtc">00:00:12:08</span><span class="hide-s">3200K · 1/50 · f/2.8 · ISO 800</span></div>
+      <div><div class="big">Shot</div><div class="hide-s" style="margin-top:6px">Real light, real places</div></div>
+    </div>
+    <div class="hud ai mono">
+      <div class="row"><span class="hide-s">5600K · 24 fps · seed 482913</span><span id="step">STEP 01/30</span></div>
+      <div><div class="big">Generated</div><div class="prompt hide-s" id="prompt" style="margin-top:6px"></div></div>
+    </div>
+    <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+    <button class="knob" id="knob" role="slider" aria-label="Compare shot and generated" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>◂▸</i></button>
+  </div>
+  <div class="legend">
+    <div><span class="mono shot">Tungsten · 3200K</span><p>Hotels, brands, events. On location with a camera.</p></div>
+    <div><span class="mono gen">Daylight · 5600K</span><p>Ad films, music videos, series. Built with AI, finished by hand.</p></div>
+  </div>
+
+  <div class="index" id="work"></div>
+</div>
+
+<div id="reels"></div>
+
+<section class="reel wrap" id="about">
+  <div class="head"><div><div class="k mono"><span>Behind the camera</span></div><h2>About</h2></div></div>
+  <div class="about">
+    <div class="slate" aria-label="Clapper slate">
+      <div class="sticks"></div>
+      <dl>
+        <div class="w"><dt class="mono">Production</dt><dd>Portfolio 2026</dd></div>
+        <div><dt class="mono">Roll</dt><dd>A01</dd></div><div><dt class="mono">Scene</dt><dd>05</dd></div><div style="border-right:0"><dt class="mono">Take</dt><dd>1</dd></div>
+        <div class="w"><dt class="mono">Director</dt><dd>Madhur</dd></div>
+        <div class="w"><dt class="mono">Camera · Edit · AI</dt><dd>Madhur</dd></div>
+        <div class="w"><dt class="mono">Base</dt><dd>Delhi, India</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="stats" id="stats" hidden></div>
+      <p class="big">I started with a camera and an edit timeline. AI became the second unit.</p>
+      <p id="bio">I'm a filmmaker based in Delhi. I plan, shoot and cut films for hotels and brands, and I produce AI-generated ad films, music videos and series, where one person can carry a whole production from concept to final master.</p>
+      <p>Every film gets the same finishing, however it was made: an edit with rhythm, a proper grade, and sound design that does half the storytelling.</p>
+      <div class="cols">
+        <div><h4 class="mono">What I make</h4><ul><li>Hotel and property films</li><li>Brand films and social reels</li><li>AI ad films and spec films</li><li>Music videos</li><li>Event highlights, aftermovies, teasers</li><li>Original AI series</li></ul></div>
+        <div><h4 class="mono">How a film gets made</h4><ol><li>Concept and visual direction</li><li>Storyboard and shot plan</li><li>Shoot, or AI generation</li><li>Edit, pacing, sequencing</li><li>Colour grade</li><li>Sound design, score, mix</li></ol></div>
+        <div><h4 class="mono">Delivery</h4><ul><li>9:16 vertical and 16:9 horizontal</li><li>1080p masters, MP4 H.264</li><li>Cut-downs for Reels and Shorts</li><li>Finished in Premiere Pro</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap contact" id="contact">
+  <p class="mono" style="color:var(--dim);margin:0 0 14px">Next production</p>
+  <h2>Let's roll.</h2>
+  <p>Tell me what you're making: a hotel film, a brand campaign, an AI ad, a music video. I'll reply with an approach and a quote.</p>
+  <div class="btns" id="btns"></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p class="billing">a film portfolio by <b>Madhur</b> · directed by <b>Madhur</b> · director of photography <b>Madhur</b> · edit, colour and sound <b>Madhur</b> · AI generation <b>Madhur</b> · filmed and rendered in <b>Delhi, India</b></p>
+  <p class="mono">© 2026 Madhur · All films belong to their makers and clients</p>
+</div></footer>
+
+<dialog id="lb" aria-label="Film player"><button class="mono" id="lbx">Close ✕</button><div class="pl"><iframe id="lbf" title="Film" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div></dialog>
+
+<script>
+/* ===== EDIT HERE: everything on the page comes from SITE and REELS ===== */
+const SITE = {
+  years: null,            // e.g. 8  → shows "8 years behind the camera"
+  films: null,            // e.g. 120 → "120 films delivered"
+  clients: null,          // e.g. 30 → "30 hotels and brands"
+  whatsapp: "",           // e.g. "9198XXXXXXXX" (country code, no +)
+  instagram: "",          // handle without @
+  email: "",
+  youtube: ""             // channel URL
+};
+// item: {t, en, yt, img, dur, year, v:1 for vertical}  ·  no yt yet → {soon:1}  ·  waiting for a link → {slot:"what goes here"}
+const REELS = [
+ {id:"ai", title:"AI films & originals", light:"gen",
+  blurb:"Stories built end to end with AI: written, voiced, animated and scored, then finished like any other film.",
+  series:{name:"आधी रात की कहानियाँ", note:"Original Hindi horror series · 80s cel-anime look · two new episodes a week"},
+  items:[
+   {t:"आख़िरी बस", en:"The Last Bus", yt:"BBM5rG6uLl8", img:"img/ep1.jpg", dur:"4:11", year:2026},
+   {t:"किराए का कमरा", en:"The Rented Room", yt:"gsWYqEzL584", img:"img/ep2.jpg", dur:"5:47", year:2026},
+   {t:"2:13 की कॉल", en:"The 2:13 Call", yt:"tYEqGGRidwA", img:"img/ep3.jpg", dur:"4:15", year:2026},
+   {t:"चीनी वाली अम्मा", en:"The Woman Who Asks for Sugar", yt:"IIjcm6XlFEk", img:"img/ep4.jpg", dur:"3:37", year:2026},
+   {t:"कल की ख़बरें", en:"Tomorrow's News", soon:1, img:"img/ep5.jpg", dur:"4:57", year:2026}
+  ],
+  strip:[
+   {t:"कंडक्टर ने टिकट क्यों नहीं माँगा?", yt:"DWqaPefUpFA", img:"img/s1.jpg"},
+   {t:"रात बारह बजे दरवाज़े पर कौन था?", yt:"OWZstbH8HuM", img:"img/s2.jpg"},
+   {t:"कॉल उसके अपने नंबर से थी", yt:"cjFcxpA7kwc", img:"img/s3.jpg"},
+   {t:"“बेटा, थोड़ी चीनी मिलेगी?”", yt:"e4TLTnv4mhQ", img:"img/s4.jpg"},
+   {t:"बिना बैटरी का रेडियो बोल उठा", yt:"_EtYtajZ3ZQ", img:"img/s5.jpg"},
+   {t:"उसी कमरे में एक लड़का ग़ायब हुआ था", yt:"rBV6S_jGoSo", img:"img/s6.jpg"}
+  ]},
+ {id:"ads", title:"AI ad films", light:"gen",
+  blurb:"Thirty-second films for brands and campaigns. Concept, generation, edit, grade and sound from one desk.",
+  items:[ {slot:"SILAI · Diwali spec film · 30 sec"}, {slot:"AI ad film"}, {slot:"AI ad film"} ]},
+ {id:"music", title:"Music videos", light:"gen",
+  blurb:"Songs turned into pictures, cut on the beat.",
+  items:[ {slot:"Music video"}, {slot:"Music video"}, {slot:"Music video"} ]},
+ {id:"hotels", title:"Hotels & brands", light:"shot",
+  blurb:"On-location shoots: rooms, food, pools, people. Films that make a guest want to book.",
+  items:[ {slot:"Hotel film"}, {slot:"Hotel film"}, {slot:"Brand film"} ]},
+ {id:"events", title:"Events & aftermovies", light:"shot",
+  blurb:"Highlights, aftermovies and teasers cut from hours of footage. Edited for SAM Workshop youth events with a live rock band, musical ballets and packed halls.",
+  items:[ {slot:"SAM x IITF 2026 · teaser"}, {slot:"Event highlight"}, {slot:"Aftermovie"} ]}
+];
+/* ===== end of content ===== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hi = s => /[ऀ-ॿ]/.test(s) ? ' lang="hi"' : "";
+const K = { gen: ["gen", "Generated · 5600K"], shot: ["shot", "Shot · 3200K"] };
+
+function card(it, light, v) {
+  if (it.slot) return `<div class="card slot"><div class="thumb mono"><div><b>${esc(it.slot)}</b>Link pending</div></div></div>`;
+  const meta = [it.year, it.dur, it.client].filter(Boolean).join(" · ");
+  const inner = `<div class="thumb"><img src="${esc(it.img)}" alt="" loading="lazy">${it.yt ? `<span class="play mono">${v ? "Play" : "Play film"}</span>` : `<span class="soon mono">Releasing soon</span>`}</div>
+    <h3${hi(it.t)}>${esc(it.t)}</h3>${it.en ? `<p class="en">${esc(it.en)}</p>` : ""}${meta ? `<div class="meta mono">${esc(meta)}</div>` : ""}`;
+  return it.yt ? `<a class="card" href="https://www.youtube.com/watch?v=${esc(it.yt)}" target="_blank" rel="noopener" data-yt="${esc(it.yt)}"${v ? ' data-v="1"' : ""}>${inner}</a>` : `<div class="card">${inner}</div>`;
+}
+
+$("#work").innerHTML = REELS.map((r, i) => {
+  const n = r.items.filter(x => !x.slot).length + (r.strip ? r.strip.length : 0);
+  return `<a href="#${r.id}"><span class="mono n">Reel ${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(r.title)}</span><span class="mono c">${n ? n + " films" : "Loading reel"}</span><span class="mono ${K[r.light][0]}">${K[r.light][1]}</span></a>`;
+}).join("");
+
+$("#reels").innerHTML = REELS.map((r, i) => `<section class="reel wrap" id="${r.id}">
+  <div class="head"><div><div class="k mono"><span>Reel ${String(i + 1).padStart(2, "0")}</span><span class="chip ${K[r.light][0]}">${K[r.light][1]}</span></div><h2>${esc(r.title)}</h2></div><p>${esc(r.blurb)}</p></div>
+  ${r.series ? `<div class="series"><strong lang="hi">${esc(r.series.name)}</strong><span class="mono">${esc(r.series.note)}</span></div>` : ""}
+  <div class="grid${r.series ? " feature" : ""}">${r.items.map(it => card(it, r.light)).join("")}</div>
+  ${r.strip ? `<div class="striphead mono"><span>Cut for vertical · Shorts and Reels</span><span class="sp"></span><button type="button" data-dir="-1" aria-label="Previous shorts">←</button><button type="button" data-dir="1" aria-label="Next shorts">→</button></div>
+  <div class="strip" tabindex="0" aria-label="Vertical shorts">${r.strip.map(it => card(it, r.light, 1)).join("")}</div>` : ""}
+</section>`).join("");
+
+// stats, contact, draft strip
+const st = [[SITE.years, "years behind the camera"], [SITE.films, "films delivered"], [SITE.clients, "hotels and brands"]].filter(x => x[0]);
+if (st.length) { $("#stats").hidden = false; $("#stats").innerHTML = st.map(x => `<div><b>${esc(x[0])}+</b><span class="mono">${x[1]}</span></div>`).join(""); }
+const links = [
+  SITE.whatsapp && ["WhatsApp", "+" + SITE.whatsapp, "https://wa.me/" + SITE.whatsapp],
+  SITE.instagram && ["Instagram", "@" + SITE.instagram, "https://instagram.com/" + SITE.instagram],
+  SITE.email && ["Email", SITE.email, "mailto:" + SITE.email],
+  SITE.youtube && ["YouTube", "Watch the channel", SITE.youtube]
+].filter(Boolean);
+$("#btns").innerHTML = links.length
+  ? links.map(l => `<a class="btn" href="${esc(l[2])}" target="_blank" rel="noopener"><small class="mono">${l[0]}</small><span>${esc(l[1])}</span></a>`).join("")
+  : ["WhatsApp", "Instagram", "Email"].map(l => `<div class="btn slotbtn"><small class="mono">${l}</small><span>Pending</span></div>`).join("");
+$("#draft").hidden = !(document.querySelector(".slot") || !links.length);
+
+// vertical strip buttons + arrow keys
+document.addEventListener("click", e => {
+  const b = e.target.closest(".striphead button"); if (!b) return;
+  const s = b.closest("section").querySelector(".strip");
+  s.scrollBy({ left: b.dataset.dir * s.clientWidth * .8, behavior: "smooth" });
+});
+document.querySelectorAll(".strip").forEach(s => s.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); s.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 230, behavior: "smooth" }); }
+}));
+
+// player: plays in the page on the live site, opens YouTube when the page is inside another frame
+const lb = $("#lb"), lbf = $("#lbf"), framed = window.self !== window.top;
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-yt]"); if (!a || framed || !lb.showModal) return;
+  e.preventDefault();
+  lb.classList.toggle("v", !!a.dataset.v);
+  lbf.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.yt + "?autoplay=1&rel=0";
+  lb.showModal();
+});
+lb.addEventListener("close", () => lbf.removeAttribute("src"));
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+$("#lbx").addEventListener("click", () => lb.close());
+
+// scroll timecode: one pixel scrolled = one frame at 24 fps
+const tc = $("#tc"), two = n => String(n).padStart(2, "0");
+const fmt = f => `${two(Math.floor(f / 86400))}:${two(Math.floor(f / 1440) % 60)}:${two(Math.floor(f / 24) % 60)}:${two(f % 24)}`;
+let tick = 0;
+addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; tc.textContent = fmt(Math.max(0, Math.round(scrollY))); }); }, { passive: true });
+
+// hero: the same frame as camera footage (left) and as an AI render resolving step by step (right)
+(() => {
+  const frame = $("#frame"), cv = $("#scene"), cx = cv.getContext("2d"), knob = $("#knob");
+  const off = document.createElement("canvas"), ox = off.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const blobs = Array.from({ length: 22 }, (_, i) => ({ x: rnd(), y: .08 + rnd() * .5, r: .03 + rnd() * .07, s: .3 + rnd() * .7, p: rnd() * 6.28, k: i % 3 }));
+  const WARM = { sky: ["#2b0f08", "#8a3a14", "#f08a3a"], sea: ["#5a2410", "#120a0a"], sun: "#ffe2b0", glow: "255,180,84", b: ["255,196,120", "255,140,70", "255,226,180"] };
+  const COOL = { sky: ["#061427", "#14406e", "#6fb4f2"], sea: ["#0e3358", "#070b14"], sun: "#eef7ff", glow: "142,197,255", b: ["150,205,255", "90,160,255", "225,242,255"] };
+  let W = 0, H = 0, split = .5, userAt = 0, drag = false;
+
+  function paint(c, w, h, P, t) {
+    const hz = h * .6;
+    let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, P.sky[0]); g.addColorStop(.7, P.sky[1]); g.addColorStop(1, P.sky[2]);
+    c.fillStyle = g; c.fillRect(0, 0, w, hz);
+    g = c.createLinearGradient(0, hz, 0, h); g.addColorStop(0, P.sea[0]); g.addColorStop(1, P.sea[1]);
+    c.fillStyle = g; c.fillRect(0, hz, w, h - hz);
+    const sx = w * .5, sy = hz - h * .06, sr = h * .17;
+    g = c.createRadialGradient(sx, sy, 0, sx, sy, sr * 4); g.addColorStop(0, `rgba(${P.glow},.75)`); g.addColorStop(1, `rgba(${P.glow},0)`);
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.save(); c.beginPath(); c.rect(0, 0, w, hz); c.clip(); c.fillStyle = P.sun; c.beginPath(); c.arc(sx, sy, sr, 0, 6.3); c.fill(); c.restore();
+    for (let i = 0; i < 16; i++) { // light on water
+      const y = hz + (i + .5) * (h - hz) / 16, k = i / 16, ww = sr * (1.2 + k * 3.2) * (.75 + .25 * Math.sin(t * 1.3 + i * 1.7));
+      c.fillStyle = `rgba(${P.glow},${.5 * (1 - k)})`; c.fillRect(sx - ww / 2 + Math.sin(t + i) * 6, y, ww, Math.max(1, h * .008));
+    }
+    for (const b of blobs) { // bokeh
+      const x = (b.x + Math.sin(t * .12 * b.s + b.p) * .03) * w, y = (b.y + Math.cos(t * .1 * b.s + b.p) * .02) * h, r = b.r * h;
+      c.fillStyle = `rgba(${P.b[b.k]},${.1 + .08 * Math.sin(t * b.s + b.p)})`; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill();
+    }
+  }
+  function size() {
+    const d = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.round(frame.clientWidth * d); H = cv.height = Math.round(frame.clientHeight * d);
+  }
+  function setSplit(v) {
+    split = Math.min(.94, Math.max(.06, v)); frame.style.setProperty("--split", (split * 100).toFixed(2) + "%"); knob.setAttribute("aria-valuenow", Math.round(split * 100));
+  }
+  const PROMPT = "golden hour, infinity pool over the sea, slow dolly-in, 35mm anamorphic, soft bokeh";
+  function draw(ms) {
+    const t = ms / 1000;
+    if (!drag && !still && ms - userAt > 3500) setSplit(.5 + .16 * Math.sin(t * .45));
+    const sx = Math.round(split * W);
+    cx.save(); cx.beginPath(); cx.rect(0, 0, sx, H); cx.clip(); paint(cx, W, H, WARM, t); cx.restore();
+    // AI side: resolves from coarse blocks to a clean frame over 30 steps, holds, then starts again
+    const cyc = still ? .99 : (t % 9) / 9, step = Math.min(30, 1 + Math.floor(cyc / .7 * 30));
+    const block = Math.max(1, Math.round((H / 9) * Math.pow(1 - Math.min(1, cyc / .7), 2.2)));
+    off.width = Math.max(2, Math.ceil(W / block)); off.height = Math.max(2, Math.ceil(H / block));
+    paint(ox, off.width, off.height, COOL, t);
+    cx.save(); cx.beginPath(); cx.rect(sx, 0, W - sx, H); cx.clip(); cx.imageSmoothingEnabled = block < 3; cx.drawImage(off, 0, 0, W, H); cx.restore();
+    $("#step").textContent = "STEP " + two(step) + "/30";
+    $("#rtc").textContent = fmt(Math.floor(t * 24) + 296);
+    $("#prompt").textContent = PROMPT.slice(0, still ? 999 : Math.floor(Math.min(1, cyc / .55) * PROMPT.length));
+    if (!still) requestAnimationFrame(draw);
+  }
+  const at = e => { const r = frame.getBoundingClientRect(); userAt = performance.now(); setSplit((e.clientX - r.left) / r.width); if (still) draw(userAt); };
+  frame.addEventListener("pointerdown", e => { drag = true; frame.setPointerCapture(e.pointerId); at(e); });
+  frame.addEventListener("pointermove", e => { if (drag) at(e); });
+  ["pointerup", "pointercancel"].forEach(n => frame.addEventListener(n, () => { drag = false; }));
+  knob.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); userAt = performance.now(); setSplit(split + (e.key === "ArrowRight" ? .04 : -.04)); if (still) draw(userAt);
+  });
+  new ResizeObserver(() => { size(); if (still) draw(performance.now()); }).observe(frame);
+  size(); setSplit(.5); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

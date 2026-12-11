@@ -15,7 +15,7 @@ Read this first in every session. The owner should not have to repeat any of it.
 - Visual style: 80s cel anime, drawn in code (`shorts/opuscar/cel-anime-80s/`).
 - Voice: OmniVoice, narrator "voice A" (`shorts/voice_samples/narrator_A.wav`), heavy voice, directed delivery (`shorts/voice_ov.py`).
 - Formats: long video 16:9, 5–6 min (~700 Hindi words); 7 vertical Shorts cut from it; same Shorts go to Instagram Reels.
-- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts from `shorts/post/queue.json`: 2 reels a day (12:43/13:17 and 19:13/19:47 IST) and the long video (kind fbvideo) on Wednesday and Sunday (18:13/18:47); `KIND` picks reel or fbvideo (fired by `.github/workflows/scheduler.yml`, a self-restarting timer, because GitHub cron skipped slots) (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
+- Posting: Instagram + Facebook built: `.github/workflows/post-meta.yml` posts from `shorts/post/queue.json`: 2 reels a day (12:43/13:17 and 19:13/19:47 IST; FB re-posts of old reels stopped 11 Dec) and the long video (kind fbvideo) on Wednesday and Sunday (18:13/18:47); `KIND` picks reel or fbvideo (fired by `.github/workflows/scheduler.yml`, a self-restarting timer, because GitHub cron skipped slots) (needs secret `META_PAGE_TOKEN`; add new reels to the queue). YouTube: `.github/workflows/post-yt.yml` + `shorts/post/post_yt.py`, same queue (secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`). Channel name "आधी रात की कहानियाँ", art in `shorts/channel/`.
 
 ## Episodes (scheduled task, 3 am IST Tuesday and Saturday, so 2 long videos a week; fires into the owner's main session: fresh sessions had no push access)
 A new episode `long<N>` each run, end to end, unattended: write + self-review the story (~700 words, new premise, not a repeat),
@@ -29,7 +29,7 @@ commit and push to the session branch AND to `main` (workflows run from main). K
 2. `python voice_ov.py <ep>` → `voice.wav` + `timings.json` (CPU, slow: ~1.5 h for 4 min).
 3. `python3 audio.py <ep> unused dark` → `mix.wav` (music + SFX).
 4. `<ep>/film.html` — one shot per line; `node render.js <ep> --size 1920x1080` → `final.mp4`.
-5. `node <ep>/cut_shorts.js` → vertical shorts in `<ep>/shorts/`.
+5. `node cut_reels.js <ep>` (reads `<ep>/reels.json`) → vertical shorts `<ep>/shorts/short1..7.mp4`. **Reel format (owner, 11 Dec, views were falling):** every reel a complete standalone mini-story, 25–40 s: hook segment first (the scariest line), then setup, then payoff/twist; built from several line ranges (`segs`). No "भाग n/7". Caption: `<hook> · <title> | पूरी कहानी चैनल पर`.
 6. `node thumb.js <ep> "<line1>" "<line2>" [focusX%] [bgWidth]` → `<ep>/thumb.jpg` (bg = a frame saved as `<ep>/thumb_bg.jpg`); set `thumb` on the long item in `post/queue.json`.
 
 Keep videos under 100 MB (GitHub limit) and H.264 level 4.0 (`-preset medium`) so phones play them.

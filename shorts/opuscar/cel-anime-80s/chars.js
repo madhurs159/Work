@@ -340,7 +340,12 @@ function head(g, P, o = {}) {
     cel(g, HOOD[view].front, { f: P.sari.f, s: P.sari.s, so: SO(12), h: P.sari.h, ho: [-lx * 3, -ly * 3], l: P.sari.l, lw: LW,
       clipFn: gg => { gg.strokeStyle = P.border.f; gg.lineWidth = 7; const pts = HOOD[view].front, n = view === 'q' ? 9 : 11; gg.stroke(path(pts.slice(n).map(([x, y]) => [x, y]), false)); } });
   }
-  if (kind === 'cond' && view === 'side') {
+  if (kind === 'cond' && view === 'side' && o.pagdi) {   // village elder's turban (long6+)
+    const T = { f: '#e6dcc4', s: '#b0a488', h: '#fffaf0', l: '#4a4230', lw: LP };
+    cel(g, [[-80, -44, 1], [-88, -86], [-50, -124], [16, -132], [74, -112], [92, -76], [90, -44, 1]], { ...T, so: [-8, -6], ho: [3, 3] });
+    for (const k of [0, 1, 2]) line(g, path([[-84, -58 - k * 22], [0, -76 - k * 20], [90, -60 - k * 18]], false), '#8a7e64', LS * .9);
+  }
+  if (kind === 'cond' && view === 'side' && !o.pagdi) {
     cel(g, [[-72, -50, 1], [-78, -84], [-42, -114], [20, -118], [72, -102], [86, -72], [86, -50, 1]], { f: P.cap.f, s: P.cap.s, so: SO(12), h: P.cap.h, ho: [-lx * 3, -ly * 3], l: P.cap.l, lw: LP });
     cel(g, poly([[-72, -52], [86, -54], [86, -40], [-72, -38]]), { f: P.cap.s, l: P.cap.l, lw: LW });
     cel(g, [[56, -46, 1], [86, -48], [124, -36], [130, -29, 1], [88, -32], [56, -36, 1]], { f: P.brim.f, s: P.brim.s, h: P.brim.h, hi: [[[70, -44], [110, -38], [70, -41]]], l: P.brim.l, lw: LP });

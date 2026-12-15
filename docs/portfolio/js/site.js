@@ -3,7 +3,7 @@ import { initHelix } from './helix.js';
 
 // CLIENT FILE: where a quote request goes. WhatsApp number with country code, digits only (for example
 // "9198XXXXXXXX"), or an email address. With both empty the form says plainly that nothing was sent.
-const SITE = { whatsapp: '', email: '' };
+const SITE = { whatsapp: '919717297059', email: 'madhurs159@gmail.com' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -324,9 +324,18 @@ if (form) form.addEventListener('submit', e => {
   if (bad) { note.textContent = ''; bad.focus(); return; }
   const d = new FormData(form);
   const text = `Quote request\nName: ${d.get('name')}\nContact: ${d.get('contact')}\nKind of film: ${d.get('kind')}\nFor: ${d.get('about') || '-'}`;
-  if (SITE.whatsapp) { window.open('https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); note.textContent = 'WhatsApp opens with your brief. Press send there.'; }
-  else if (SITE.email) { location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Quote request: ' + d.get('kind')) + '&body=' + encodeURIComponent(text); note.textContent = 'Your mail app opens with the brief. Press send there.'; }
-  else note.textContent = 'This form is not connected yet. Nothing was sent.';
+  // nothing is sent from the page: the brief opens in WhatsApp or the mail app, and is sent from there
+  const ways = [];
+  if (SITE.whatsapp) ways.push(['Send it on WhatsApp', 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(text)]);
+  if (SITE.email) ways.push([ways.length ? 'by email' : 'Send it by email', 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Quote request: ' + d.get('kind')) + '&body=' + encodeURIComponent(text)]);
+  if (!ways.length) { note.textContent = 'This form is not connected yet. Nothing was sent.'; return; }
+  const parts = ['Your brief is ready. '];
+  ways.forEach(([t, h], i) => {
+    const a = document.createElement('a'); a.href = h; a.textContent = t;
+    if (h.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+    if (i) parts.push(' or '); parts.push(a);
+  });
+  note.replaceChildren(...parts, '.');
 });
 
 /* ---------- the loop ---------- */

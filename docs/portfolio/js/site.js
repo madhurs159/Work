@@ -164,31 +164,55 @@ if (FINE && !RM) $$('[data-tilt]').forEach(el => {
 // Another site's player cannot load inside a framed preview, so there a film's link opens it on YouTube.
 const FRAMED = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
 const player = $('[data-player]');
-// a film plays here when it is on YouTube (data-yt) or Google Drive (data-gd); data-v marks a vertical film
+// a film plays here when it is on YouTube (data-yt), Google Drive (data-gd) or a file of this site (data-src, it plays in a framed preview too); data-v marks a vertical film
 function play(a) {
-  if (!player || FRAMED || typeof player.showModal !== 'function') return false;
-  const { yt, gd } = a.dataset, title = a.dataset.title || a.textContent.trim();
-  const box = $('[data-player-frame]', player), f = document.createElement('iframe');
-  f.src = yt ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0&playsinline=1' : 'https://drive.google.com/file/d/' + encodeURIComponent(gd) + '/preview';
-  f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  const { yt, gd, src } = a.dataset, title = a.dataset.title || a.textContent.trim();
+  if (!player || (FRAMED && !src) || typeof player.showModal !== 'function') return false;
+  const box = $('[data-player-frame]', player);
+  let f;
+  if (src) {
+    f = document.createElement('video');
+    f.src = src; f.poster = src.replace(/\.mp4$/, '.webp'); f.controls = true; f.autoplay = true; f.playsInline = true;
+  } else {
+    f = document.createElement('iframe');
+    f.src = yt ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0&playsinline=1' : 'https://drive.google.com/file/d/' + encodeURIComponent(gd) + '/preview';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+  }
+  f.title = title;
   box.replaceChildren(f);
+  if (src) f.play().catch(() => {});   // started inside the click, so phones let it play with sound
   player.classList.toggle('player--v', a.hasAttribute('data-v'));
   $('[data-player-ttl]', player).textContent = title;
   const out = $('[data-player-out]', player);
-  out.href = a.href; out.textContent = yt ? 'Open on YouTube' : 'Open on Google Drive';
+  out.href = a.href; out.textContent = 'Open on ' + (/linkedin\.com/.test(a.href) ? 'LinkedIn' : yt ? 'YouTube' : 'Google Drive');
   player.showModal();
+  featSync();
   return true;
 }
 if (player) {
-  player.addEventListener('close', () => $('[data-player-frame]', player).replaceChildren());
+  player.addEventListener('close', () => { $('[data-player-frame]', player).replaceChildren(); featSync(); });
   player.addEventListener('click', e => { if (e.target === player) player.close(); });
   $('[data-player-close]', player).addEventListener('click', () => player.close());
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest ? e.target.closest('a[data-yt],a[data-gd]') : null;
+  const a = e.target.closest ? e.target.closest('a[data-yt],a[data-gd],a[data-src]') : null;
   if (a && play(a)) e.preventDefault();
 });
+
+/* ---------- 03 the featured film: a silent loop while it is on screen, with a pause button ---------- */
+const featV = $('[data-feat-video]'), featB = $('[data-feat-pause]');
+let featOn = !RM, featSeen = false;   // under reduced motion it waits for a press
+function featSync() {
+  if (!featV) return;
+  if (featOn && featSeen && !(player && player.open)) featV.play().catch(() => {}); else featV.pause();
+  featB.textContent = featOn ? 'Pause' : 'Play';
+}
+if (featV) {
+  new IntersectionObserver(es => es.forEach(e => { featSeen = e.isIntersecting; featSync(); }), { threshold: 0.2 }).observe(featV);
+  featB.addEventListener('click', () => { featOn = !featOn; featSync(); });
+  featSync();
+}
 
 /* ---------- the work: a spiral of stills from the films ---------- */
 const work = $('#work'), cvs = $('[data-helix]');
@@ -213,9 +237,9 @@ if (helix) {
   const setKind = ki => {
     const k = kinds[ki], my = ++token;
     num.textContent = String(ki + 1).padStart(2, '0'); meta.textContent = k.m;
-    const src = k.a, here = !!(src.dataset.yt || src.dataset.gd);
+    const src = k.a, here = !!(src.dataset.yt || src.dataset.gd || src.dataset.src);
     playA.href = src.href; playA.dataset.title = k.t;
-    for (const n of ['yt', 'gd', 'v']) { if (src.dataset[n] != null) playA.dataset[n] = src.dataset[n]; else delete playA.dataset[n]; }
+    for (const n of ['yt', 'gd', 'v', 'src']) { if (src.dataset[n] != null) playA.dataset[n] = src.dataset[n]; else delete playA.dataset[n]; }
     playL.textContent = here ? 'Play the film' : 'Watch on Instagram';
     playA.setAttribute('aria-label', here ? 'Play ' + k.t : 'Watch ' + k.t + ' on Instagram');
     if (kind >= 0 && kinds[kind].t === k.t) return;   // the next film of the same client keeps its title

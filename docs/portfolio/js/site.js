@@ -217,26 +217,33 @@ if (featV) {
 /* ---------- the work: a spiral of stills from the films ---------- */
 const work = $('#work'), cvs = $('[data-helix]');
 // each film's link says where it plays (see play); data-tall: its stills are 4:5
-const kinds = $$('[data-work-list] > li').map(li => ({ t: $('h3', li).textContent, m: $('p', li).textContent, a: $('a', li), tall: li.hasAttribute('data-tall'), shots: li.dataset.shots.split(' ') }));
+const kinds = $$('[data-work-list] > li').map(li => ({ li, cat: li.dataset.cat, t: $('h3', li).textContent, m: $('p', li).textContent, a: $('a', li), tall: li.hasAttribute('data-tall'), shots: li.dataset.shots.split(' ') }));
 const shots = [];
 kinds.forEach((k, ki) => k.shots.forEach(n => shots.push({ n, kind: ki, tall: k.tall })));
+const pad2 = n => String(n).padStart(2, '0');
+// the buttons over the spiral show one kind of film: view holds its prints, vk its films
+let view = shots.map((_, i) => i), vk = kinds.map((_, i) => i);
+const showCount = () => $$('[data-work-count]').forEach(el => { el.textContent = pad2(vk.length); });
 work.style.setProperty('--n', shots.length);
-$$('[data-work-count]').forEach(el => { el.textContent = String(kinds.length).padStart(2, '0'); });
+showCount();
+// without the spiral, the buttons filter the cards
+let workCat = cat => { kinds.forEach(k => { k.li.hidden = !(cat === 'all' || k.cat === cat); }); };
 let helix = null;
 try { helix = initHelix(cvs, shots.map(s => s.n), { small: phone(), still: RM, titles: [...new Set(kinds.map(k => k.t))], tall: shots.map(x => x.tall) }); } catch (e) { helix = null; }
 if (helix) {
   document.documentElement.classList.add('gl');
   const typed = helix.typed();
   if (typed) { document.documentElement.classList.add('gl-type'); if (document.fonts) document.fonts.ready.then(() => helix.repaint()); }
-  const N = shots.length, ttl = $('[data-work-ttl]'), meta = $('[data-work-meta]'), num = $('[data-work-n]'), scale = $('[data-work-scale]'), playA = $('[data-work-play]'), playL = $('[data-work-play-label]');
-  scale.innerHTML = '<i></i>'.repeat(N);
-  const ticks = $$('i', scale);
+  let N = shots.length, ticks = [];
+  const ttl = $('[data-work-ttl]'), meta = $('[data-work-meta]'), num = $('[data-work-n]'), scale = $('[data-work-scale]'), playA = $('[data-work-play]'), playL = $('[data-work-play-label]');
+  const setTicks = () => { scale.innerHTML = '<i></i>'.repeat(N); ticks = $$('i', scale); };
+  setTicks();
   let top = 0, total = 1, seen = false, near = false, cur = -1, kind = -1, token = 0;
   const measure = () => { top = work.offsetTop; total = Math.max(1, work.offsetHeight - innerHeight); helix.resize(); };
   onResize.push(measure);
   const setKind = ki => {
     const k = kinds[ki], my = ++token;
-    num.textContent = String(ki + 1).padStart(2, '0'); meta.textContent = k.m;
+    num.textContent = pad2(vk.indexOf(ki) + 1); meta.textContent = k.m;
     const src = k.a, here = !!(src.dataset.yt || src.dataset.gd || src.dataset.src);
     playA.href = src.href; playA.dataset.title = k.t;
     for (const n of ['yt', 'gd', 'v', 'src']) { if (src.dataset[n] != null) playA.dataset[n] = src.dataset[n]; else delete playA.dataset[n]; }
@@ -255,7 +262,9 @@ if (helix) {
   };
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) helix.load(); }), { rootMargin: '130% 0px' }).observe(work);
   new IntersectionObserver(es => es.forEach(e => { near = e.isIntersecting; })).observe(work);
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; helix.load(); helix.start(); work.classList.add('gl-ready'); } }), { rootMargin: '-45% 0px -45% 0px' }).observe(work);
+  const ready = () => { if (!seen) { seen = true; helix.load(); helix.start(); work.classList.add('gl-ready'); } };
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ready(); }), { rootMargin: '-45% 0px -45% 0px' }).observe(work);
+  work.addEventListener('focusin', ready);   // a key that reaches the buttons shows them at once
   subs.push((y, v, dt, now) => {
     if (!near) return;
     helix.set(clamp((y - top) / total) * (N - 1), v);
@@ -263,7 +272,7 @@ if (helix) {
     const c = clamp(Math.round(helix.focus()), 0, N - 1);
     if (c !== cur) {
       cur = c; ticks.forEach((t, i) => t.classList.toggle('on', i === c));
-      const ki = shots[c].kind;
+      const ki = shots[view[c]].kind;
       if (ki !== kind) { setKind(ki); kind = ki; }
     }
   });
@@ -282,12 +291,47 @@ if (helix) {
     if (d.moved < 6 && e.type === 'pointerup') {
       const k = helix.pick(e.clientX, e.clientY);
       if (k != null && k === Math.round(helix.focus())) playA.click();
-      else if (k != null && k >= 0 && k < N) scrollTo({ top: top + (k / (N - 1)) * total + 1, behavior: RM ? 'instant' : 'smooth' });
+      else if (k != null && k >= 0 && k < N) scrollTo({ top: top + (N > 1 ? k / (N - 1) : 0) * total + 1, behavior: RM ? 'instant' : 'smooth' });
     }
     d = null; cvs.classList.remove('grab');
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  // one kind of film: the spiral holds only its prints, shortens to fit them, and starts again from the first
+  workCat = cat => {
+    view = []; shots.forEach((s, i) => { if (cat === 'all' || kinds[s.kind].cat === cat) view.push(i); });
+    vk = [...new Set(view.map(i => shots[i].kind))];
+    N = view.length; work.style.setProperty('--n', N); showCount(); setTicks();
+    helix.only(view); measure();
+    cur = -1; kind = -1;
+    scrollTo({ top, behavior: 'instant' });
+  };
 }
+
+/* ---------- kinds of film: the buttons over the spiral and over the index ---------- */
+const filmsG = $('[data-films]');
+const filmsCat = cat => {
+  $$('.films__c', filmsG).forEach(g => {
+    const on = cat === 'all' || g.dataset.cat === cat;
+    if (on && g.hidden && !RM) g.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
+    g.hidden = !on;
+  });
+  filmsG.classList.toggle('one', cat !== 'all');
+};
+$$('[data-cats]').forEach(bar => {
+  const isWork = bar.dataset.cats === 'work', btns = $$('button', bar);
+  // each button counts its films, so the numbers stay true as films are added
+  btns.forEach(b => {
+    const c = b.dataset.cat, n = isWork ? kinds.filter(k => c === 'all' || k.cat === c).length
+      : $$('.films__c', filmsG).filter(g => c === 'all' || g.dataset.cat === c).reduce((a, g) => a + $$('li', g).length, 0);
+    $('b', b).textContent = pad2(n);
+  });
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    (isWork ? workCat : filmsCat)(b.dataset.cat);
+  });
+});
 
 /* ---------- camera x AI: one frame, twice ---------- */
 const fig = $('[data-split]');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madhur: filmmaker for hotels, brands and musicians</title>
-<meta name="claude:search" content="Portfolio website of Madhur Sharma, a filmmaker in New Delhi since 2013 (director, cameraman and editor) who makes hotel films, brand films, AI ad films, music videos, event films and short films. A paper-collage design: crumpled grid paper, torn edges, Madhur's own portrait cut out in black and white on a red paper shape, behind a very large name, and a spiral of stills from the films (hotel and restaurant films for The Lodhi, Crowne Plaza Today Gurugram, Kaansa and Amatrra Wellness, a UNICEF India documentary, a McLaren 720S car film, an industrial film for Vivan Textiles, a property film for MCRE World, a fashion ad, FarMart, AI music videos for RØBXN, AI spec ads and a short film) that turns in 3D as the page scrolls, then an index of all 41 films by client; each film opens to play. Right after the opening, a featured section plays Virasat. Remixed., an AI spec ad for Tanishq, as a silent loop in a tall paper frame, with a pause button and buttons to play it, or its second cut, with sound. It also compares a camera frame with an AI frame, shows the three steps from style frames to masters, and ends in a quote request form that hands the brief to WhatsApp or email. Also a filmmaker portfolio, videographer site or creative portfolio landing page.">
+<meta name="claude:search" content="Portfolio website of Madhur Sharma, a filmmaker in New Delhi since 2013 (director, cameraman and editor) who makes hotel films, brand films, AI ad films, music videos, event films and short films. A paper-collage design: crumpled grid paper, torn edges, Madhur's own portrait cut out in black and white on a red paper shape, behind a very large name, and a spiral of stills from the films (hotel and restaurant films for The Lodhi, Crowne Plaza Today Gurugram, Kaansa and Amatrra Wellness, a UNICEF India documentary, a McLaren 720S car film, an industrial film for Vivan Textiles, a property film for MCRE World, a fashion ad, FarMart, AI music videos for RØBXN, AI spec ads and a short film) that turns in 3D as the page scrolls, with buttons over it that show one kind of film at a time (hotel films, brand films, ad films, music videos or short films), then an index of all 41 films grouped by kind of film and client, with the same buttons; each film opens to play. Right after the opening, a featured section plays Virasat. Remixed., an AI spec ad for Tanishq, as a silent loop in a tall paper frame, with a pause button and buttons to play it, or its second cut, with sound. It also compares a camera frame with an AI frame, shows the three steps from style frames to masters, and ends in a quote request form that hands the brief to WhatsApp or email. Also a filmmaker portfolio, videographer site or creative portfolio landing page.">
 <meta name="description" content="Madhur Sharma is a filmmaker in New Delhi. Hotel films, brand films, AI ad films, music videos, event films and short films, shot on camera, made with AI, or both.">
 <meta property="og:title" content="Madhur: filmmaker for hotels, brands and musicians">
 <meta property="og:description" content="Hotel films, brand films, AI ad films, music videos, event films and short films. Shot on camera, made with AI, or both.">
@@ -148,7 +148,8 @@
   </div>
 </section>
 
-<!-- 05 THE WORK. Stills are frames from Madhur's own films. To add a film: one <li> with its YouTube id (data-yt),
+<!-- 05 THE WORK. Stills are frames from Madhur's own films. To add a film: one <li> with its kind (data-cat: hotel, brand, ad,
+     music or short; the list keeps the kinds together, in the order of the buttons), its YouTube id (data-yt),
      Instagram code (data-ig) or Google Drive file id (data-gd, data-v when the film is vertical), its stills (img/wNN.webp 800x450 + img/wNN-s.webp 480x270; with data-tall the
      stills are 4:5: 576x720 + 384x480), a title and one line. Films that share a title follow one another.
      Every film, with stills or not, also gets a row in the index below (#films). -->
@@ -158,45 +159,57 @@
     <i class="work__glow" aria-hidden="true"></i>
     <canvas class="work__gl" data-helix data-cur="DRAG" aria-hidden="true"></canvas>
     <div class="work__ui">
-      <p class="work__hint mono" aria-hidden="true">Scroll or drag</p>
       <h2 class="work__ttl"><span data-work-ttl>The work</span></h2>
-      <div class="work__head">
-        <p class="work__idx mono"><b data-work-n>01</b> / <span data-work-count>25</span></p>
-        <p class="work__meta mono" data-work-meta>Scroll the spiral. Pick a film to play it.</p>
-        <a class="btn work__play" data-work-play href="https://www.instagram.com/p/B3E3IzMppkh/" target="_blank" rel="noopener" data-title="The Lodhi"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2l8.3 4.8-8.3 4.8z"/></svg><span data-work-play-label>Watch on Instagram</span></a>
+      <div class="work__top">
+        <div class="work__side">
+          <div class="cats" role="group" aria-label="Show one kind of film" data-cats="work">
+            <button type="button" aria-pressed="true" data-cat="all">All<b>29</b></button>
+            <button type="button" aria-pressed="false" data-cat="hotel">Hotel films<b>13</b></button>
+            <button type="button" aria-pressed="false" data-cat="brand">Brand films<b>05</b></button>
+            <button type="button" aria-pressed="false" data-cat="ad">Ad films<b>04</b></button>
+            <button type="button" aria-pressed="false" data-cat="music">Music videos<b>05</b></button>
+            <button type="button" aria-pressed="false" data-cat="short">Short films<b>02</b></button>
+          </div>
+          <p class="work__hint mono" aria-hidden="true">Scroll or drag</p>
+        </div>
+        <div class="work__head">
+          <p class="work__idx mono"><b data-work-n>01</b> / <span data-work-count>29</span></p>
+          <p class="work__meta mono" data-work-meta>Scroll the spiral. Pick a film to play it.</p>
+          <a class="btn work__play" data-work-play href="https://www.instagram.com/p/B3E3IzMppkh/" target="_blank" rel="noopener" data-title="The Lodhi"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2l8.3 4.8-8.3 4.8z"/></svg><span data-work-play-label>Watch on Instagram</span></a>
+        </div>
       </div>
       <div class="work__scale" data-work-scale aria-hidden="true"></div>
     </div>
     <ol class="work__list" data-work-list>
-      <li data-shots="w13 w14"><a href="https://www.instagram.com/p/B3E3IzMppkh/" target="_blank" rel="noopener" data-title="The Lodhi"><span class="ph"><img src="img/w13-s.webp" width="480" height="270" alt="The Lodhi hotel in New Delhi at dusk" loading="lazy" decoding="async"></span><h3>The Lodhi</h3><p>A hotel film for The Lodhi, New Delhi.</p></a></li>
-      <li data-shots="w15"><a href="https://www.instagram.com/p/B3t1xqLJBx_/" target="_blank" rel="noopener" data-title="The Lodhi"><span class="ph"><img src="img/w15-s.webp" width="480" height="270" alt="Safari Lounge, a bar hung with framed wildlife drawings" loading="lazy" decoding="async"></span><h3>The Lodhi</h3><p>Safari Lounge, the bar at The Lodhi.</p></a></li>
-      <li data-shots="w16"><a href="https://www.instagram.com/p/B3v4xcfpBAm/" target="_blank" rel="noopener" data-title="The Lodhi"><span class="ph"><img src="img/w16-s.webp" width="480" height="270" alt="A chef plates a red dessert at Perbacco" loading="lazy" decoding="async"></span><h3>The Lodhi</h3><p>Perbacco at The Lodhi, with Michelin-star chef Adriano Baldassarre.</p></a></li>
-      <li data-shots="w40 w41" data-tall><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-seedance-ugcPost-7517277490428579840-ib9H/" target="_blank" rel="noopener" data-src="film/virasat.mp4" data-v data-title="Virasat. Remixed."><span class="ph"><img src="img/w40-s.webp" width="384" height="480" alt="A woman in a kundan choker and a denim jacket, diyas on the steps behind her" loading="lazy" decoding="async"></span><h3>Virasat. Remixed.</h3><p>An AI spec ad for Tanishq: Diwali, heritage gold and hip-hop.</p></a></li>
-      <li data-shots="w42" data-tall><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-specad-ugcPost-7517972446088495104-XE2Z/" target="_blank" rel="noopener" data-src="film/virasat-cut.mp4" data-v data-title="Virasat. Remixed."><span class="ph"><img src="img/w42-s.webp" width="384" height="480" alt="Dancers in white and gold under a burst of fireworks" loading="lazy" decoding="async"></span><h3>Virasat. Remixed.</h3><p>The second cut: the same world in 25 seconds.</p></a></li>
-      <li data-shots="w43 w44" data-tall><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aiadvertising-aifilmmaking-adfilm-ugcPost-7513513128886968321-qdHH/" target="_blank" rel="noopener" data-src="film/final-round.mp4" data-v data-title="Final Round"><span class="ph"><img src="img/w43-s.webp" width="384" height="480" alt="A boxer in blue takes a punch under arena lights" loading="lazy" decoding="async"></span><h3>Final Round</h3><p>A 30-second AI spec commercial: one fighter, one arena.</p></a></li>
-      <li data-shots="w30" data-tall><a href="https://www.instagram.com/p/Dd8G9OpytSh/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w30-s.webp" width="384" height="480" alt="Coffee poured over ice cream in a glass bowl" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>Coffee at Artisans&#x27; Atelier, the café at Crowne Plaza Today Gurugram.</p></a></li>
-      <li data-shots="w31" data-tall><a href="https://www.instagram.com/p/DfcOzNHSf6k/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w31-s.webp" width="384" height="480" alt="A Diwali dinner of curries and candles on a red cloth" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>Diwali dinner at Crowne Plaza Today Gurugram.</p></a></li>
-      <li data-shots="w32" data-tall><a href="https://www.instagram.com/p/DW3rIu9Ad4v/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w32-s.webp" width="384" height="480" alt="A hotel bed between two warm lamps" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>The rooms at Crowne Plaza, from key card to curtains.</p></a></li>
-      <li data-shots="w33" data-tall><a href="https://www.instagram.com/p/DXyWbvOBHEJ/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w33-s.webp" width="384" height="480" alt="A brass bowl of red petals with a yellow flower" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>The gym, the pool and the spa at Crowne Plaza.</p></a></li>
-      <li data-shots="w01"><a href="https://www.youtube.com/watch?v=4YwryrmKQRU" target="_blank" rel="noopener" data-yt="4YwryrmKQRU" data-title="Chidi"><span class="ph"><img src="img/w01-s.webp" width="480" height="270" alt="A figure in a white helmet walks through an alien market" loading="lazy" decoding="async"></span><h3>Chidi</h3><p>The Voyage Beyond, chapter 2. An AI music video for RØBXN.</p></a></li>
-      <li data-shots="w03"><a href="https://www.youtube.com/watch?v=A0CRCNieiMI" target="_blank" rel="noopener" data-yt="A0CRCNieiMI" data-title="Walk my walk"><span class="ph"><img src="img/w03-s.webp" width="480" height="270" alt="Two figures in white helmets touch hands through glass" loading="lazy" decoding="async"></span><h3>Walk my walk</h3><p>The Voyage Beyond, chapter 3. An AI music video for RØBXN.</p></a></li>
-      <li data-shots="w05"><a href="https://www.youtube.com/watch?v=DZGEsNo3Yv4" target="_blank" rel="noopener" data-yt="DZGEsNo3Yv4" data-title="Umeed"><span class="ph"><img src="img/w05-s.webp" width="480" height="270" alt="A figure in a white helmet raises glowing hands against a wall of hexagons" loading="lazy" decoding="async"></span><h3>Umeed</h3><p>The Voyage Beyond, chapter 4. An AI music video for RØBXN.</p></a></li>
-      <li data-shots="w07"><a href="https://www.youtube.com/watch?v=1h_piyeNI24" target="_blank" rel="noopener" data-yt="1h_piyeNI24" data-title="Real one"><span class="ph"><img src="img/w07-s.webp" width="480" height="270" alt="A lone figure crosses a desert planet under a red moon" loading="lazy" decoding="async"></span><h3>Real one</h3><p>The Voyage Beyond, chapter 5. An AI music video for RØBXN.</p></a></li>
-      <li data-shots="w34" data-tall><a href="https://www.instagram.com/p/DXbRoLDExgf/" target="_blank" rel="noopener" data-title="Kaansa"><span class="ph"><img src="img/w34-s.webp" width="384" height="480" alt="A chef tosses a flaming pan" loading="lazy" decoding="async"></span><h3>Kaansa</h3><p>Water in Kaansa&#x27;s kitchen, from rinse to boil.</p></a></li>
-      <li data-shots="w35" data-tall><a href="https://www.instagram.com/p/DZ9TvpVz3Dt/" target="_blank" rel="noopener" data-title="Kaansa"><span class="ph"><img src="img/w35-s.webp" width="384" height="480" alt="A mango pudding on a black plate" loading="lazy" decoding="async"></span><h3>Kaansa</h3><p>Mango sticky rice pudding at Kaansa.</p></a></li>
-      <li data-shots="w36" data-tall><a href="https://www.instagram.com/p/DeTYwnvTS-z/" target="_blank" rel="noopener" data-title="Kaansa"><span class="ph"><img src="img/w36-s.webp" width="384" height="480" alt="A server lays a round table in the dining room at Kaansa" loading="lazy" decoding="async"></span><h3>Kaansa</h3><p>The servers and the welcome at Kaansa.</p></a></li>
-      <li data-shots="w18 w19"><a href="https://www.youtube.com/watch?v=Yf-Kcl-modU" target="_blank" rel="noopener" data-yt="Yf-Kcl-modU" data-title="McLaren 720S"><span class="ph"><img src="img/w18-s.webp" width="480" height="270" alt="An orange McLaren 720S with its doors raised" loading="lazy" decoding="async"></span><h3>McLaren 720S</h3><p>A car film: the McLaren 720S in India.</p></a></li>
-      <li data-shots="w45 w46"><a href="https://www.youtube.com/watch?v=-gkYj0Vcnps" target="_blank" rel="noopener" data-yt="-gkYj0Vcnps" data-title="Vivan Textiles"><span class="ph"><img src="img/w45-s.webp" width="480" height="270" alt="A worker in a hard hat runs a hand along white fabric on a machine" loading="lazy" decoding="async"></span><h3>Vivan Textiles</h3><p>An industrial film inside a blanket factory.</p></a></li>
-      <li data-shots="w38 w39"><a href="https://www.instagram.com/p/DZpoWeujZ7e/" target="_blank" rel="noopener" data-title="MCRE World"><span class="ph"><img src="img/w38-s.webp" width="480" height="270" alt="The formal dining area of a villa under crystal chandeliers" loading="lazy" decoding="async"></span><h3>MCRE World</h3><p>A property film for MCRE World: a 22,000 sq ft villa at Jaypee Greens, Greater Noida.</p></a></li>
-      <li data-shots="w37"><a href="https://drive.google.com/file/d/18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2/view" target="_blank" rel="noopener" data-gd="18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2" data-v data-title="UNICEF"><span class="ph"><img src="img/w37-s.webp" width="480" height="270" alt="Trees on the bank of a village pond" loading="lazy" decoding="async"></span><h3>UNICEF</h3><p>A UNICEF India documentary on mohalla classes.</p></a></li>
-      <li data-shots="w22" data-tall><a href="https://www.instagram.com/p/DaCoj9tz93V/" target="_blank" rel="noopener" data-title="Amatrra"><span class="ph"><img src="img/w22-s.webp" width="384" height="480" alt="Takradhara, a thin stream poured on the forehead" loading="lazy" decoding="async"></span><h3>Amatrra</h3><p>Udwartana, Takradhara, Nabhivasti: Ayurveda at Amatrra.</p></a></li>
-      <li data-shots="w23" data-tall><a href="https://www.instagram.com/p/Damyqg7zrpS/" target="_blank" rel="noopener" data-title="Amatrra"><span class="ph"><img src="img/w23-s.webp" width="384" height="480" alt="A woman in a white robe with her hands joined" loading="lazy" decoding="async"></span><h3>Amatrra</h3><p>Three steps to wellness at Amatrra.</p></a></li>
-      <li data-shots="w24" data-tall><a href="https://www.instagram.com/p/DcS0pdgzMNx/" target="_blank" rel="noopener" data-title="Amatrra"><span class="ph"><img src="img/w24-s.webp" width="384" height="480" alt="Herbal bundles pressed along a back" loading="lazy" decoding="async"></span><h3>Amatrra</h3><p>A pain management programme at Amatrra.</p></a></li>
-      <li data-shots="w25 w26"><a href="https://www.youtube.com/watch?v=86BO7gOpDwk" target="_blank" rel="noopener" data-yt="86BO7gOpDwk" data-title="Hotness Redefined"><span class="ph"><img src="img/w25-s.webp" width="480" height="270" alt="Two women in dark make-up, lit from the side" loading="lazy" decoding="async"></span><h3>Hotness Redefined</h3><p>A high-fashion concept ad.</p></a></li>
-      <li data-shots="w27" data-tall><a href="https://www.instagram.com/p/DG1-SDwTDkl/" target="_blank" rel="noopener" data-title="FarMart"><span class="ph"><img src="img/w27-s.webp" width="384" height="480" alt="Shelves of FarMart Pantry packs at the Aahar stall" loading="lazy" decoding="async"></span><h3>FarMart</h3><p>FarMart Pantry at the Aahar food fair. An event film.</p></a></li>
-      <li data-shots="w29"><a href="https://www.instagram.com/p/DJobCj3MvwK/" target="_blank" rel="noopener" data-title="FarMart"><span class="ph"><img src="img/w29-s.webp" width="480" height="270" alt="A Future of Food fellow speaks in an office" loading="lazy" decoding="async"></span><h3>FarMart</h3><p>Future of Food Fellowship, winter 2025. A reel for FarMart.</p></a></li>
-      <li data-shots="w09"><a href="https://www.youtube.com/watch?v=rb0uGtwGM20" target="_blank" rel="noopener" data-yt="rb0uGtwGM20" data-title="Takli Babu"><span class="ph"><img src="img/w09-s.webp" width="480" height="270" alt="A barber at work on a man in a white helmet" loading="lazy" decoding="async"></span><h3>Takli Babu</h3><p>A music video for RØBXN.</p></a></li>
-      <li data-shots="w11 w12"><a href="https://www.youtube.com/watch?v=MjVMm5j_N_s" target="_blank" rel="noopener" data-yt="MjVMm5j_N_s" data-title="Pathbhrasht"><span class="ph"><img src="img/w11-s.webp" width="480" height="270" alt="A man smiles at his phone while he drives" loading="lazy" decoding="async"></span><h3>Pathbhrasht</h3><p>The Nomophobia. A short film I wrote and directed.</p></a></li>
+      <li data-cat="hotel" data-shots="w13 w14"><a href="https://www.instagram.com/p/B3E3IzMppkh/" target="_blank" rel="noopener" data-title="The Lodhi"><span class="ph"><img src="img/w13-s.webp" width="480" height="270" alt="The Lodhi hotel in New Delhi at dusk" loading="lazy" decoding="async"></span><h3>The Lodhi</h3><p>A hotel film for The Lodhi, New Delhi.</p></a></li>
+      <li data-cat="hotel" data-shots="w15"><a href="https://www.instagram.com/p/B3t1xqLJBx_/" target="_blank" rel="noopener" data-title="The Lodhi"><span class="ph"><img src="img/w15-s.webp" width="480" height="270" alt="Safari Lounge, a bar hung with framed wildlife drawings" loading="lazy" decoding="async"></span><h3>The Lodhi</h3><p>Safari Lounge, the bar at The Lodhi.</p></a></li>
+      <li data-cat="hotel" data-shots="w16"><a href="https://www.instagram.com/p/B3v4xcfpBAm/" target="_blank" rel="noopener" data-title="The Lodhi"><span class="ph"><img src="img/w16-s.webp" width="480" height="270" alt="A chef plates a red dessert at Perbacco" loading="lazy" decoding="async"></span><h3>The Lodhi</h3><p>Perbacco at The Lodhi, with Michelin-star chef Adriano Baldassarre.</p></a></li>
+      <li data-cat="hotel" data-shots="w30" data-tall><a href="https://www.instagram.com/p/Dd8G9OpytSh/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w30-s.webp" width="384" height="480" alt="Coffee poured over ice cream in a glass bowl" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>Coffee at Artisans&#x27; Atelier, the café at Crowne Plaza Today Gurugram.</p></a></li>
+      <li data-cat="hotel" data-shots="w31" data-tall><a href="https://www.instagram.com/p/DfcOzNHSf6k/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w31-s.webp" width="384" height="480" alt="A Diwali dinner of curries and candles on a red cloth" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>Diwali dinner at Crowne Plaza Today Gurugram.</p></a></li>
+      <li data-cat="hotel" data-shots="w32" data-tall><a href="https://www.instagram.com/p/DW3rIu9Ad4v/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w32-s.webp" width="384" height="480" alt="A hotel bed between two warm lamps" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>The rooms at Crowne Plaza, from key card to curtains.</p></a></li>
+      <li data-cat="hotel" data-shots="w33" data-tall><a href="https://www.instagram.com/p/DXyWbvOBHEJ/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span class="ph"><img src="img/w33-s.webp" width="384" height="480" alt="A brass bowl of red petals with a yellow flower" loading="lazy" decoding="async"></span><h3>Crowne Plaza</h3><p>The gym, the pool and the spa at Crowne Plaza.</p></a></li>
+      <li data-cat="hotel" data-shots="w34" data-tall><a href="https://www.instagram.com/p/DXbRoLDExgf/" target="_blank" rel="noopener" data-title="Kaansa"><span class="ph"><img src="img/w34-s.webp" width="384" height="480" alt="A chef tosses a flaming pan" loading="lazy" decoding="async"></span><h3>Kaansa</h3><p>Water in Kaansa&#x27;s kitchen, from rinse to boil.</p></a></li>
+      <li data-cat="hotel" data-shots="w35" data-tall><a href="https://www.instagram.com/p/DZ9TvpVz3Dt/" target="_blank" rel="noopener" data-title="Kaansa"><span class="ph"><img src="img/w35-s.webp" width="384" height="480" alt="A mango pudding on a black plate" loading="lazy" decoding="async"></span><h3>Kaansa</h3><p>Mango sticky rice pudding at Kaansa.</p></a></li>
+      <li data-cat="hotel" data-shots="w36" data-tall><a href="https://www.instagram.com/p/DeTYwnvTS-z/" target="_blank" rel="noopener" data-title="Kaansa"><span class="ph"><img src="img/w36-s.webp" width="384" height="480" alt="A server lays a round table in the dining room at Kaansa" loading="lazy" decoding="async"></span><h3>Kaansa</h3><p>The servers and the welcome at Kaansa.</p></a></li>
+      <li data-cat="hotel" data-shots="w22" data-tall><a href="https://www.instagram.com/p/DaCoj9tz93V/" target="_blank" rel="noopener" data-title="Amatrra"><span class="ph"><img src="img/w22-s.webp" width="384" height="480" alt="Takradhara, a thin stream poured on the forehead" loading="lazy" decoding="async"></span><h3>Amatrra</h3><p>Udwartana, Takradhara, Nabhivasti: Ayurveda at Amatrra.</p></a></li>
+      <li data-cat="hotel" data-shots="w23" data-tall><a href="https://www.instagram.com/p/Damyqg7zrpS/" target="_blank" rel="noopener" data-title="Amatrra"><span class="ph"><img src="img/w23-s.webp" width="384" height="480" alt="A woman in a white robe with her hands joined" loading="lazy" decoding="async"></span><h3>Amatrra</h3><p>Three steps to wellness at Amatrra.</p></a></li>
+      <li data-cat="hotel" data-shots="w24" data-tall><a href="https://www.instagram.com/p/DcS0pdgzMNx/" target="_blank" rel="noopener" data-title="Amatrra"><span class="ph"><img src="img/w24-s.webp" width="384" height="480" alt="Herbal bundles pressed along a back" loading="lazy" decoding="async"></span><h3>Amatrra</h3><p>A pain management programme at Amatrra.</p></a></li>
+      <li data-cat="brand" data-shots="w18 w19"><a href="https://www.youtube.com/watch?v=Yf-Kcl-modU" target="_blank" rel="noopener" data-yt="Yf-Kcl-modU" data-title="McLaren 720S"><span class="ph"><img src="img/w18-s.webp" width="480" height="270" alt="An orange McLaren 720S with its doors raised" loading="lazy" decoding="async"></span><h3>McLaren 720S</h3><p>A car film: the McLaren 720S in India.</p></a></li>
+      <li data-cat="brand" data-shots="w45 w46"><a href="https://www.youtube.com/watch?v=-gkYj0Vcnps" target="_blank" rel="noopener" data-yt="-gkYj0Vcnps" data-title="Vivan Textiles"><span class="ph"><img src="img/w45-s.webp" width="480" height="270" alt="A worker in a hard hat runs a hand along white fabric on a machine" loading="lazy" decoding="async"></span><h3>Vivan Textiles</h3><p>An industrial film inside a blanket factory.</p></a></li>
+      <li data-cat="brand" data-shots="w38 w39"><a href="https://www.instagram.com/p/DZpoWeujZ7e/" target="_blank" rel="noopener" data-title="MCRE World"><span class="ph"><img src="img/w38-s.webp" width="480" height="270" alt="The formal dining area of a villa under crystal chandeliers" loading="lazy" decoding="async"></span><h3>MCRE World</h3><p>A property film for MCRE World: a 22,000 sq ft villa at Jaypee Greens, Greater Noida.</p></a></li>
+      <li data-cat="brand" data-shots="w27" data-tall><a href="https://www.instagram.com/p/DG1-SDwTDkl/" target="_blank" rel="noopener" data-title="FarMart"><span class="ph"><img src="img/w27-s.webp" width="384" height="480" alt="Shelves of FarMart Pantry packs at the Aahar stall" loading="lazy" decoding="async"></span><h3>FarMart</h3><p>FarMart Pantry at the Aahar food fair. An event film.</p></a></li>
+      <li data-cat="brand" data-shots="w29"><a href="https://www.instagram.com/p/DJobCj3MvwK/" target="_blank" rel="noopener" data-title="FarMart"><span class="ph"><img src="img/w29-s.webp" width="480" height="270" alt="A Future of Food fellow speaks in an office" loading="lazy" decoding="async"></span><h3>FarMart</h3><p>Future of Food Fellowship, winter 2025. A reel for FarMart.</p></a></li>
+      <li data-cat="ad" data-shots="w40 w41" data-tall><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-seedance-ugcPost-7517277490428579840-ib9H/" target="_blank" rel="noopener" data-src="film/virasat.mp4" data-v data-title="Virasat. Remixed."><span class="ph"><img src="img/w40-s.webp" width="384" height="480" alt="A woman in a kundan choker and a denim jacket, diyas on the steps behind her" loading="lazy" decoding="async"></span><h3>Virasat. Remixed.</h3><p>An AI spec ad for Tanishq: Diwali, heritage gold and hip-hop.</p></a></li>
+      <li data-cat="ad" data-shots="w42" data-tall><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-specad-ugcPost-7517972446088495104-XE2Z/" target="_blank" rel="noopener" data-src="film/virasat-cut.mp4" data-v data-title="Virasat. Remixed."><span class="ph"><img src="img/w42-s.webp" width="384" height="480" alt="Dancers in white and gold under a burst of fireworks" loading="lazy" decoding="async"></span><h3>Virasat. Remixed.</h3><p>The second cut: the same world in 25 seconds.</p></a></li>
+      <li data-cat="ad" data-shots="w43 w44" data-tall><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aiadvertising-aifilmmaking-adfilm-ugcPost-7513513128886968321-qdHH/" target="_blank" rel="noopener" data-src="film/final-round.mp4" data-v data-title="Final Round"><span class="ph"><img src="img/w43-s.webp" width="384" height="480" alt="A boxer in blue takes a punch under arena lights" loading="lazy" decoding="async"></span><h3>Final Round</h3><p>A 30-second AI spec commercial: one fighter, one arena.</p></a></li>
+      <li data-cat="ad" data-shots="w25 w26"><a href="https://www.youtube.com/watch?v=86BO7gOpDwk" target="_blank" rel="noopener" data-yt="86BO7gOpDwk" data-title="Hotness Redefined"><span class="ph"><img src="img/w25-s.webp" width="480" height="270" alt="Two women in dark make-up, lit from the side" loading="lazy" decoding="async"></span><h3>Hotness Redefined</h3><p>A high-fashion concept ad.</p></a></li>
+      <li data-cat="music" data-shots="w01"><a href="https://www.youtube.com/watch?v=4YwryrmKQRU" target="_blank" rel="noopener" data-yt="4YwryrmKQRU" data-title="Chidi"><span class="ph"><img src="img/w01-s.webp" width="480" height="270" alt="A figure in a white helmet walks through an alien market" loading="lazy" decoding="async"></span><h3>Chidi</h3><p>The Voyage Beyond, chapter 2. An AI music video for RØBXN.</p></a></li>
+      <li data-cat="music" data-shots="w03"><a href="https://www.youtube.com/watch?v=A0CRCNieiMI" target="_blank" rel="noopener" data-yt="A0CRCNieiMI" data-title="Walk my walk"><span class="ph"><img src="img/w03-s.webp" width="480" height="270" alt="Two figures in white helmets touch hands through glass" loading="lazy" decoding="async"></span><h3>Walk my walk</h3><p>The Voyage Beyond, chapter 3. An AI music video for RØBXN.</p></a></li>
+      <li data-cat="music" data-shots="w05"><a href="https://www.youtube.com/watch?v=DZGEsNo3Yv4" target="_blank" rel="noopener" data-yt="DZGEsNo3Yv4" data-title="Umeed"><span class="ph"><img src="img/w05-s.webp" width="480" height="270" alt="A figure in a white helmet raises glowing hands against a wall of hexagons" loading="lazy" decoding="async"></span><h3>Umeed</h3><p>The Voyage Beyond, chapter 4. An AI music video for RØBXN.</p></a></li>
+      <li data-cat="music" data-shots="w07"><a href="https://www.youtube.com/watch?v=1h_piyeNI24" target="_blank" rel="noopener" data-yt="1h_piyeNI24" data-title="Real one"><span class="ph"><img src="img/w07-s.webp" width="480" height="270" alt="A lone figure crosses a desert planet under a red moon" loading="lazy" decoding="async"></span><h3>Real one</h3><p>The Voyage Beyond, chapter 5. An AI music video for RØBXN.</p></a></li>
+      <li data-cat="music" data-shots="w09"><a href="https://www.youtube.com/watch?v=rb0uGtwGM20" target="_blank" rel="noopener" data-yt="rb0uGtwGM20" data-title="Takli Babu"><span class="ph"><img src="img/w09-s.webp" width="480" height="270" alt="A barber at work on a man in a white helmet" loading="lazy" decoding="async"></span><h3>Takli Babu</h3><p>A music video for RØBXN.</p></a></li>
+      <li data-cat="short" data-shots="w11 w12"><a href="https://www.youtube.com/watch?v=MjVMm5j_N_s" target="_blank" rel="noopener" data-yt="MjVMm5j_N_s" data-title="Pathbhrasht"><span class="ph"><img src="img/w11-s.webp" width="480" height="270" alt="A man smiles at his phone while he drives" loading="lazy" decoding="async"></span><h3>Pathbhrasht</h3><p>The Nomophobia. A short film I wrote and directed.</p></a></li>
+      <li data-cat="short" data-shots="w37"><a href="https://drive.google.com/file/d/18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2/view" target="_blank" rel="noopener" data-gd="18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2" data-v data-title="UNICEF"><span class="ph"><img src="img/w37-s.webp" width="480" height="270" alt="Trees on the bank of a village pond" loading="lazy" decoding="async"></span><h3>UNICEF</h3><p>A UNICEF India documentary on mohalla classes.</p></a></li>
     </ol>
   </div>
 </section>
@@ -207,7 +220,7 @@
   <div class="player__bar mono"><span data-player-ttl></span><a data-player-out href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" type="button" data-player-close autofocus>Close</button></div>
 </dialog>
 
-<!-- 06 EVERY FILM: all of the films, by client; the same films as the spiral and the rest -->
+<!-- 06 EVERY FILM: all of the films, by kind of film and then by client (data-cat as in the spiral); the same films as the spiral and the rest -->
 <section class="sec paper t2 films" id="films" data-scene="06 / EVERY FILM">
   <i class="lip" aria-hidden="true"></i><i class="bg" aria-hidden="true"></i>
   <div class="wrap">
@@ -215,22 +228,23 @@
       <h2 class="big" data-rv>Every film</h2>
       <p data-rv style="--i:1">41 films for hotels, restaurants, brands, industry, property, UNICEF India and musicians, and AI spec ads. Films from YouTube, Google Drive and LinkedIn play on this page; reels open on Instagram.</p>
     </div>
+    <div class="cats" role="group" aria-label="Show one kind of film" data-cats="films">
+      <button type="button" aria-pressed="true" data-cat="all">All<b>41</b></button>
+      <button type="button" aria-pressed="false" data-cat="hotel">Hotel films<b>24</b></button>
+      <button type="button" aria-pressed="false" data-cat="brand">Brand films<b>05</b></button>
+      <button type="button" aria-pressed="false" data-cat="ad">Ad films<b>04</b></button>
+      <button type="button" aria-pressed="false" data-cat="music">Music videos<b>05</b></button>
+      <button type="button" aria-pressed="false" data-cat="short">Short films<b>03</b></button>
+    </div>
     <div class="films__g" data-films>
-      <section class="films__c" aria-label="AI ad films"><h3>AI ad films<small class="mono">Spec ads / 3 films</small></h3>
-        <ol>
-          <li><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-seedance-ugcPost-7517277490428579840-ib9H/" target="_blank" rel="noopener" data-src="film/virasat.mp4" data-v data-title="Virasat. Remixed."><span><b>Virasat. Remixed.</b> A spec ad for Tanishq: Diwali, heritage gold and hip-hop.</span><span class="mono">Play</span></a></li>
-          <li><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-specad-ugcPost-7517972446088495104-XE2Z/" target="_blank" rel="noopener" data-src="film/virasat-cut.mp4" data-v data-title="Virasat. Remixed."><span><b>Virasat. Remixed.</b> The second cut, 25 seconds.</span><span class="mono">Play</span></a></li>
-          <li><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aiadvertising-aifilmmaking-adfilm-ugcPost-7513513128886968321-qdHH/" target="_blank" rel="noopener" data-src="film/final-round.mp4" data-v data-title="Final Round"><span><b>Final Round.</b> A 30-second spec commercial for a made-up brand.</span><span class="mono">Play</span></a></li>
-        </ol>
-      </section>
-      <section class="films__c" aria-label="The Lodhi"><h3>The Lodhi<small class="mono">New Delhi / 3 films</small></h3>
+      <section class="films__c" data-cat="hotel" aria-label="The Lodhi"><p class="films__k mono">Hotel films</p><h3>The Lodhi<small class="mono">New Delhi / 3 films</small></h3>
         <ol>
           <li><a href="https://www.instagram.com/p/B3E3IzMppkh/" target="_blank" rel="noopener" data-title="The Lodhi"><span>A hotel film for The Lodhi, New Delhi.</span><span class="mono">Instagram</span></a></li>
           <li><a href="https://www.instagram.com/p/B3t1xqLJBx_/" target="_blank" rel="noopener" data-title="The Lodhi"><span>Safari Lounge, the bar at The Lodhi.</span><span class="mono">Instagram</span></a></li>
           <li><a href="https://www.instagram.com/p/B3v4xcfpBAm/" target="_blank" rel="noopener" data-title="The Lodhi"><span>Perbacco at The Lodhi, with Michelin-star chef Adriano Baldassarre.</span><span class="mono">Instagram</span></a></li>
         </ol>
       </section>
-      <section class="films__c" aria-label="Crowne Plaza Today"><h3>Crowne Plaza Today<small class="mono">Gurugram / 8 films</small></h3>
+      <section class="films__c" data-cat="hotel" aria-label="Crowne Plaza Today"><h3>Crowne Plaza Today<small class="mono">Gurugram / 8 films</small></h3>
         <ol>
           <li><a href="https://www.instagram.com/p/Dd8G9OpytSh/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span>Coffee at Artisans&#x27; Atelier, the café at Crowne Plaza Today Gurugram.</span><span class="mono">Instagram</span></a></li>
           <li><a href="https://www.instagram.com/p/DfcOzNHSf6k/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span>Diwali dinner at Crowne Plaza Today Gurugram.</span><span class="mono">Instagram</span></a></li>
@@ -242,7 +256,7 @@
           <li><a href="https://www.instagram.com/p/DR_zvzPgaiU/" target="_blank" rel="noopener" data-title="Crowne Plaza"><span>Terrace Garden opens: live grills and cocktails.</span><span class="mono">Instagram</span></a></li>
         </ol>
       </section>
-      <section class="films__c" aria-label="Kaansa"><h3>Kaansa<small class="mono">Gurugram / 8 films</small></h3>
+      <section class="films__c" data-cat="hotel" aria-label="Kaansa"><h3>Kaansa<small class="mono">Gurugram / 8 films</small></h3>
         <ol>
           <li><a href="https://www.instagram.com/p/DXbRoLDExgf/" target="_blank" rel="noopener" data-title="Kaansa"><span>Water in Kaansa&#x27;s kitchen, from rinse to boil.</span><span class="mono">Instagram</span></a></li>
           <li><a href="https://www.instagram.com/p/DZ9TvpVz3Dt/" target="_blank" rel="noopener" data-title="Kaansa"><span>Mango sticky rice pudding at Kaansa.</span><span class="mono">Instagram</span></a></li>
@@ -254,7 +268,7 @@
           <li><a href="https://www.instagram.com/p/DZMiAVnTq6e/" target="_blank" rel="noopener" data-title="Kaansa"><span>A table set for the evening.</span><span class="mono">Instagram</span></a></li>
         </ol>
       </section>
-      <section class="films__c" aria-label="Amatrra Wellness"><h3>Amatrra Wellness<small class="mono">Wellness / 5 films</small></h3>
+      <section class="films__c" data-cat="hotel" aria-label="Amatrra Wellness"><h3>Amatrra Wellness<small class="mono">Wellness / 5 films</small></h3>
         <ol>
           <li><a href="https://www.instagram.com/p/DaCoj9tz93V/" target="_blank" rel="noopener" data-title="Amatrra"><span>Udwartana, Takradhara, Nabhivasti: Ayurveda at Amatrra.</span><span class="mono">Instagram</span></a></li>
           <li><a href="https://www.instagram.com/p/Damyqg7zrpS/" target="_blank" rel="noopener" data-title="Amatrra"><span>Three steps to wellness at Amatrra.</span><span class="mono">Instagram</span></a></li>
@@ -263,13 +277,40 @@
           <li><a href="https://www.instagram.com/p/DZeofQAThNl/" target="_blank" rel="noopener" data-title="Amatrra"><span>Wellness starts here. A reel for Amatrra.</span><span class="mono">Instagram</span></a></li>
         </ol>
       </section>
-      <section class="films__c" aria-label="UNICEF India"><h3>UNICEF India<small class="mono">Documentary / 2 films</small></h3>
+      <section class="films__c" data-cat="brand" aria-label="McLaren 720S"><p class="films__k mono">Brand films</p><h3>McLaren 720S<small class="mono">Car film / 1 film</small></h3>
         <ol>
-          <li><a href="https://drive.google.com/file/d/18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2/view" target="_blank" rel="noopener" data-gd="18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2" data-v data-title="UNICEF"><span>A UNICEF India documentary on mohalla classes.</span><span class="mono">Play</span></a></li>
-          <li><a href="https://drive.google.com/file/d/1BjKLGAOWjTbVzkefMkW_4m0bLLwKzMJ3/view" target="_blank" rel="noopener" data-gd="1BjKLGAOWjTbVzkefMkW_4m0bLLwKzMJ3" data-v data-title="UNICEF"><span>A UNICEF India documentary, part 2.</span><span class="mono">Play</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Yf-Kcl-modU" target="_blank" rel="noopener" data-yt="Yf-Kcl-modU" data-title="McLaren 720S"><span>A car film: the McLaren 720S in India.</span><span class="mono">Play</span></a></li>
         </ol>
       </section>
-      <section class="films__c" aria-label="RØBXN"><h3>RØBXN<small class="mono">Music videos / 5 films</small></h3>
+      <section class="films__c" data-cat="brand" aria-label="Vivan Textiles"><h3>Vivan Textiles<small class="mono">Industrial film / 1 film</small></h3>
+        <ol>
+          <li><a href="https://www.youtube.com/watch?v=-gkYj0Vcnps" target="_blank" rel="noopener" data-yt="-gkYj0Vcnps" data-title="Vivan Textiles"><span><b>Vivan Textiles.</b> A corporate film inside a modern blanket factory.</span><span class="mono">Play</span></a></li>
+        </ol>
+      </section>
+      <section class="films__c" data-cat="brand" aria-label="MCRE World"><h3>MCRE World<small class="mono">Property film / 1 film</small></h3>
+        <ol>
+          <li><a href="https://www.instagram.com/p/DZpoWeujZ7e/" target="_blank" rel="noopener" data-title="MCRE World"><span>A property film for MCRE World: a 22,000 sq ft villa at Jaypee Greens, Greater Noida.</span><span class="mono">Instagram</span></a></li>
+        </ol>
+      </section>
+      <section class="films__c" data-cat="brand" aria-label="FarMart"><h3>FarMart<small class="mono">Brand and event films / 2 films</small></h3>
+        <ol>
+          <li><a href="https://www.instagram.com/p/DG1-SDwTDkl/" target="_blank" rel="noopener" data-title="FarMart"><span>FarMart Pantry at the Aahar food fair. An event film.</span><span class="mono">Instagram</span></a></li>
+          <li><a href="https://www.instagram.com/p/DJobCj3MvwK/" target="_blank" rel="noopener" data-title="FarMart"><span>Future of Food Fellowship, winter 2025. A reel for FarMart.</span><span class="mono">Instagram</span></a></li>
+        </ol>
+      </section>
+      <section class="films__c" data-cat="ad" aria-label="AI ad films"><p class="films__k mono">Ad films</p><h3>AI ad films<small class="mono">Spec ads / 3 films</small></h3>
+        <ol>
+          <li><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-seedance-ugcPost-7517277490428579840-ib9H/" target="_blank" rel="noopener" data-src="film/virasat.mp4" data-v data-title="Virasat. Remixed."><span><b>Virasat. Remixed.</b> A spec ad for Tanishq: Diwali, heritage gold and hip-hop.</span><span class="mono">Play</span></a></li>
+          <li><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aifilmmaking-aiadvertising-specad-ugcPost-7517972446088495104-XE2Z/" target="_blank" rel="noopener" data-src="film/virasat-cut.mp4" data-v data-title="Virasat. Remixed."><span><b>Virasat. Remixed.</b> The second cut, 25 seconds.</span><span class="mono">Play</span></a></li>
+          <li><a href="https://www.linkedin.com/posts/madhur-sharma-340a4b1a4_aiadvertising-aifilmmaking-adfilm-ugcPost-7513513128886968321-qdHH/" target="_blank" rel="noopener" data-src="film/final-round.mp4" data-v data-title="Final Round"><span><b>Final Round.</b> A 30-second spec commercial for a made-up brand.</span><span class="mono">Play</span></a></li>
+        </ol>
+      </section>
+      <section class="films__c" data-cat="ad" aria-label="Hotness Redefined"><h3>Hotness Redefined<small class="mono">Ad film / 1 film</small></h3>
+        <ol>
+          <li><a href="https://www.youtube.com/watch?v=86BO7gOpDwk" target="_blank" rel="noopener" data-yt="86BO7gOpDwk" data-title="Hotness Redefined"><span>A high-fashion concept ad.</span><span class="mono">Play</span></a></li>
+        </ol>
+      </section>
+      <section class="films__c" data-cat="music" aria-label="RØBXN"><p class="films__k mono">Music videos</p><h3>RØBXN<small class="mono">Music videos / 5 films</small></h3>
         <ol>
           <li><a href="https://www.youtube.com/watch?v=4YwryrmKQRU" target="_blank" rel="noopener" data-yt="4YwryrmKQRU" data-title="Chidi"><span><b>Chidi.</b> The Voyage Beyond, chapter 2. An AI music video for RØBXN.</span><span class="mono">Play</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=A0CRCNieiMI" target="_blank" rel="noopener" data-yt="A0CRCNieiMI" data-title="Walk my walk"><span><b>Walk my walk.</b> The Voyage Beyond, chapter 3. An AI music video for RØBXN.</span><span class="mono">Play</span></a></li>
@@ -278,35 +319,15 @@
           <li><a href="https://www.youtube.com/watch?v=rb0uGtwGM20" target="_blank" rel="noopener" data-yt="rb0uGtwGM20" data-title="Takli Babu"><span><b>Takli Babu.</b> A music video for RØBXN.</span><span class="mono">Play</span></a></li>
         </ol>
       </section>
-      <section class="films__c" aria-label="McLaren 720S"><h3>McLaren 720S<small class="mono">Car film / 1 film</small></h3>
-        <ol>
-          <li><a href="https://www.youtube.com/watch?v=Yf-Kcl-modU" target="_blank" rel="noopener" data-yt="Yf-Kcl-modU" data-title="McLaren 720S"><span>A car film: the McLaren 720S in India.</span><span class="mono">Play</span></a></li>
-        </ol>
-      </section>
-      <section class="films__c" aria-label="Vivan Textiles"><h3>Vivan Textiles<small class="mono">Industrial film / 1 film</small></h3>
-        <ol>
-          <li><a href="https://www.youtube.com/watch?v=-gkYj0Vcnps" target="_blank" rel="noopener" data-yt="-gkYj0Vcnps" data-title="Vivan Textiles"><span><b>Vivan Textiles.</b> A corporate film inside a modern blanket factory.</span><span class="mono">Play</span></a></li>
-        </ol>
-      </section>
-      <section class="films__c" aria-label="MCRE World"><h3>MCRE World<small class="mono">Property film / 1 film</small></h3>
-        <ol>
-          <li><a href="https://www.instagram.com/p/DZpoWeujZ7e/" target="_blank" rel="noopener" data-title="MCRE World"><span>A property film for MCRE World: a 22,000 sq ft villa at Jaypee Greens, Greater Noida.</span><span class="mono">Instagram</span></a></li>
-        </ol>
-      </section>
-      <section class="films__c" aria-label="FarMart"><h3>FarMart<small class="mono">Brand and event films / 2 films</small></h3>
-        <ol>
-          <li><a href="https://www.instagram.com/p/DG1-SDwTDkl/" target="_blank" rel="noopener" data-title="FarMart"><span>FarMart Pantry at the Aahar food fair. An event film.</span><span class="mono">Instagram</span></a></li>
-          <li><a href="https://www.instagram.com/p/DJobCj3MvwK/" target="_blank" rel="noopener" data-title="FarMart"><span>Future of Food Fellowship, winter 2025. A reel for FarMart.</span><span class="mono">Instagram</span></a></li>
-        </ol>
-      </section>
-      <section class="films__c" aria-label="Hotness Redefined"><h3>Hotness Redefined<small class="mono">Ad film / 1 film</small></h3>
-        <ol>
-          <li><a href="https://www.youtube.com/watch?v=86BO7gOpDwk" target="_blank" rel="noopener" data-yt="86BO7gOpDwk" data-title="Hotness Redefined"><span>A high-fashion concept ad.</span><span class="mono">Play</span></a></li>
-        </ol>
-      </section>
-      <section class="films__c" aria-label="Pathbhrasht"><h3>Pathbhrasht<small class="mono">Short film / 1 film</small></h3>
+      <section class="films__c" data-cat="short" aria-label="Pathbhrasht"><p class="films__k mono">Short films</p><h3>Pathbhrasht<small class="mono">Short film / 1 film</small></h3>
         <ol>
           <li><a href="https://www.youtube.com/watch?v=MjVMm5j_N_s" target="_blank" rel="noopener" data-yt="MjVMm5j_N_s" data-title="Pathbhrasht"><span>The Nomophobia. A short film I wrote and directed.</span><span class="mono">Play</span></a></li>
+        </ol>
+      </section>
+      <section class="films__c" data-cat="short" aria-label="UNICEF India"><h3>UNICEF India<small class="mono">Documentary / 2 films</small></h3>
+        <ol>
+          <li><a href="https://drive.google.com/file/d/18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2/view" target="_blank" rel="noopener" data-gd="18_CrmlqPGiFQgTrkPoIzMlCzgHjXucA2" data-v data-title="UNICEF"><span>A UNICEF India documentary on mohalla classes.</span><span class="mono">Play</span></a></li>
+          <li><a href="https://drive.google.com/file/d/1BjKLGAOWjTbVzkefMkW_4m0bLLwKzMJ3/view" target="_blank" rel="noopener" data-gd="1BjKLGAOWjTbVzkefMkW_4m0bLLwKzMJ3" data-v data-title="UNICEF"><span>A UNICEF India documentary, part 2.</span><span class="mono">Play</span></a></li>
         </ol>
       </section>
     </div>

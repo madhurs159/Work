@@ -76,7 +76,10 @@ export function initHelix(canvas, names, opt = {}) {
   const TY = [-1.13, -1.3];   // where the title sheet stands on the axis: desktop, phone
   const still = !!opt.still;
   let prog, loc, buf, tex = [], loaded = new Float32Array(N), wanted = false;
-  let f = 0, fT = 0, vel = 0, intro = still ? 1 : 0, introOn = still, mx = 0, my = 0, mxT = 0, myT = 0, t0 = 0;
+  let f = 0, fT = 0, vel = 0, intro = still ? 1 : 0, introOn = still, introMs = 1500, mx = 0, my = 0, mxT = 0, myT = 0, t0 = 0;
+  // the prints on show, in order: all of them, or one kind of film. Only a long run closes into a ring; a short one would show a print twice
+  let order = names.map((_, i) => i), n = N, ring = n > 19;
+  const at = c => order[((c % n) + n) % n], shown = c => ring || (c >= 0 && c < n);
   let W = 1, H = 1, VP = null, M = null, camZ = 3.5, wide = true;
   const titles = (opt.titles || []).map(t => t.toUpperCase());
   let prog2 = null, loc2 = null, tA = null, tB = null, tCur = '', tNext = '', tT = 1, tRatio = 0.1, tw = 4, tMode = '', tCv = null;
@@ -182,6 +185,8 @@ export function initHelix(canvas, names, opt = {}) {
     const yaw = mx * 0.16 + (still ? 0 : Math.sin(now * 0.0003) * 0.018) + e * 1.5;
     return mul(trans(0, wide ? 0.13 : 0.2, 0), mul(rotX(0.34 + my * 0.07), rotY(yaw)));
   };
+  // a 4:5 print grows upward from where a 16:9 print stands, so its foot stays clear of the title below
+  const lift = (i, d) => tall[i] ? (PH - H0) * (1 + 0.16 * d.w) / 2 : 0;
   const card = (k) => {
     const rel = k - f, w = smooth(Math.max(0, 1 - Math.abs(rel))), e = 1 - smooth(intro);
     return { a: rel * DA, y: -rel * DY * (1 + e * 1.3), r: R * (1 + 0.12 * w) + e * (1.1 + 0.22 * Math.abs(rel)), w };
@@ -191,7 +196,7 @@ export function initHelix(canvas, names, opt = {}) {
     if (!t0) t0 = now;
     const k = still ? 1 : 1 - Math.exp(-dt / 95);
     f += (fT - f) * k; mx += (mxT - mx) * 0.06; my += (myT - my) * 0.06;
-    if (introOn && intro < 1) intro = Math.min(1, intro + dt / 1500);
+    if (introOn && intro < 1) intro = Math.min(1, intro + dt / introMs);
     for (let i = 0; i < N; i++) if (loaded[i] > 0 && loaded[i] < 1) loaded[i] = Math.min(1, loaded[i] + dt / 450);
     M = group(now);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -203,9 +208,10 @@ export function initHelix(canvas, names, opt = {}) {
     gl.activeTexture(gl.TEXTURE0);
     const lo = Math.floor(f) - 9, hi = Math.ceil(f) + 9;
     for (let c = lo; c <= hi; c++) {
-      const i = ((c % N) + N) % N, d = card(c);
+      if (!shown(c)) continue;
+      const i = at(c), d = card(c);
       gl.bindTexture(gl.TEXTURE_2D, tex[i]);
-      gl.uniform1f(loc.uA, d.a); gl.uniform1f(loc.uY, d.y); gl.uniform1f(loc.uR, d.r);
+      gl.uniform1f(loc.uA, d.a); gl.uniform1f(loc.uY, d.y + lift(i, d)); gl.uniform1f(loc.uR, d.r);
       const pw = tall[i] ? PW : W0, ph = tall[i] ? PH : H0;
       gl.uniform1f(loc.uW, pw * (1 + 0.16 * d.w)); gl.uniform1f(loc.uH, ph * (1 + 0.16 * d.w)); gl.uniform2f(loc.uB, BD / pw, BD / ph);
       gl.uniform1f(loc.uFocus, d.w); gl.uniform1f(loc.uLoaded, loaded[i]);
@@ -233,9 +239,10 @@ export function initHelix(canvas, names, opt = {}) {
     const rc = canvas.getBoundingClientRect(), m = mul(VP, M);
     let best = null, bd = 1e9;
     for (let c = Math.floor(f) - 3; c <= Math.ceil(f) + 3; c++) {
+      if (!shown(c)) continue;
       const d = card(c);
       if (Math.cos(d.a) < 0.25) continue;
-      const p = [Math.sin(d.a) * d.r, d.y, Math.cos(d.a) * d.r];
+      const p = [Math.sin(d.a) * d.r, d.y + lift(at(c), d), Math.cos(d.a) * d.r];
       const x = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], y = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
       const sx = rc.left + (x / w * 0.5 + 0.5) * rc.width, sy = rc.top + (1 - (y / w * 0.5 + 0.5)) * rc.height;
       const half = (W0 * 0.5 / w) * (rc.height / 2) / Math.tan(17 * Math.PI / 180);
@@ -253,6 +260,13 @@ export function initHelix(canvas, names, opt = {}) {
     count: N,
     set(focus, v) { fT = focus; vel += (Math.max(-1, Math.min(1, v * 0.5)) - vel) * 0.12; },
     jump(focus) { f = fT = focus; },
+    // show only these prints (indices into names), from the first; they turn in again, quicker than at the start
+    only(list) {
+      order = list.length ? list.slice() : names.map((_, i) => i); n = order.length; ring = n > 19;
+      f = fT = 0; vel = 0;
+      if (!still && introOn) { intro = Math.min(intro, 0.3); introMs = 700; }
+    },
+    size: () => n,
     focus: () => f,
     pointer(x, y) { mxT = x; myT = y; },
     load() { if (!wanted) { wanted = true; fetchAll(); } },

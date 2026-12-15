@@ -199,8 +199,14 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .gl .work__gl{display:block}
 .work__ui{position:relative;z-index:2;pointer-events:none;padding:84px var(--pad) 0}
 .gl .work__ui{position:absolute;inset:0;padding:0}
-.gl .work__head{position:absolute;left:var(--pad);top:84px;width:min(340px,62vw);display:grid;gap:10px;justify-items:start}
-.gl .work__hint{position:absolute;right:var(--pad);top:84px}
+/* over the spiral: the film on show at the left, the kinds of film at the right; stacked on an upright screen */
+.work__side{margin-top:22px}
+.gl .work__top{position:absolute;left:var(--pad);right:var(--pad);top:84px;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:24px}
+.work__head{display:none}
+.gl .work__head{flex:none;width:min(340px,62vw);display:grid;gap:10px;justify-items:start}
+.gl .work__side{margin:0;min-width:0;display:grid;justify-items:end;gap:12px}
+.work__side .cats{pointer-events:auto}
+.gl .work__side .cats{justify-content:flex-end}
 .work__idx b{font-weight:500;color:var(--red)}
 .work__ttl{font:900 clamp(40px,7.2vw,116px)/.86 var(--f-d);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;margin-top:18px}
 .gl .work__ttl{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(12vh + 30px);margin:0;overflow:hidden;padding-bottom:.06em}
@@ -227,8 +233,29 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .gl.gl-type .work__scale{right:var(--pad);top:50%;bottom:auto;height:auto;flex-direction:column;align-items:flex-end;gap:8px;transform:translateY(-50%)}
 .gl.gl-type .work__scale i{width:10px;height:1.5px;transition:width .3s var(--e-out),opacity .3s,background-color .3s}
 .gl.gl-type .work__scale i.on{width:30px;height:1.5px}
-.gl .work:not(.gl-ready) .work__ttl,.gl .work:not(.gl-ready) .work__head{opacity:0}
+.gl .work:not(.gl-ready) .work__ttl,.gl .work:not(.gl-ready) .work__head,.gl .work:not(.gl-ready) .work__side{opacity:0}
 .work__ttl,.work__head{transition:opacity .5s}
+.work__side{transition:opacity .5s}
+.work__list li[hidden],.films__c[hidden]{display:none}
+
+/* kinds of film: a row of toggles, over the spiral and over the index */
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid;border-radius:0;font:600 11px/1 var(--f-m);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:transform .16s var(--e-out),background-color .2s,color .2s,border-color .2s}
+.cats b{font-weight:500;opacity:.55}
+.cats button[aria-pressed="true"] b{opacity:1}
+.cats button:active{transform:scale(.97)}
+.ink .cats button{background:rgba(13,13,12,.62);color:var(--paper-hi);border-color:rgba(251,249,244,.34)}
+.ink .cats button[aria-pressed="true"]{background:var(--paper-hi);color:var(--ink);border-color:var(--paper-hi)}
+.ink .cats button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.paper .cats button{background:transparent;color:var(--ink);border-color:rgba(13,13,12,.3)}
+.paper .cats button[aria-pressed="true"]{background:var(--ink);color:var(--paper-hi);border-color:var(--ink)}
+.paper .cats button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.ink .cats button:hover{border-color:var(--paper-hi)}.paper .cats button:hover{border-color:var(--ink)}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){
+  .gl .work__top{flex-direction:column;gap:16px}
+  .gl .work__side{justify-items:start}
+  .gl .work__side .cats{justify-content:flex-start}
+}
 
 /* ---------- 05 how: camera x AI, then the process ---------- */
 .how{padding:calc(var(--tear) + 10vh) 0 calc(var(--tear) + 12vh)}
@@ -371,7 +398,12 @@ html.js .in .tags li,html.js .tags.in li{opacity:1;scale:1}
   .hello__side{grid-template-columns:1fr;gap:6px;margin-top:0}
   .big{font-size:11.2vw}
   .gl .work{height:calc(100vh + var(--n,12) * 16vh)}
-  .gl .work__head,.gl .work__hint{top:70px}
+  .gl .work__top{top:70px;flex-direction:column;gap:14px}
+  .gl .work__side{justify-items:stretch}
+  .gl .work__hint{display:none}
+  /* one row of kinds that slides sideways, so the film on show stays clear of the spiral */
+  .gl .work__side .cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
+  .gl .work__side .cats::-webkit-scrollbar{display:none}
   .work__ttl{font-size:12.6vw}
   .gl .work__ttl{bottom:calc(13svh + 30px)}
   .gl .work__scale{bottom:48px}
@@ -412,7 +444,11 @@ html.js .in .tags li,html.js .tags.in li{opacity:1;scale:1}
 .films{padding:calc(var(--tear) + 9vh) 0 calc(var(--tear) + 8vh)}
 .films__top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-bottom:clamp(30px,4.4vw,56px)}
 .films__top p{max-width:46ch;font-size:clamp(16px,1.22vw,19px);line-height:1.5}
+.films .cats{margin-bottom:clamp(28px,3.4vw,44px)}
 .films__g{columns:3 290px;column-gap:clamp(24px,3.4vw,52px)}
+.films__k{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.films__k::before{content:"";width:9px;height:9px;background:var(--red)}
+.films__g.one .films__k{display:none}
 .films__c{break-inside:avoid;margin:0 0 36px}
 .films__c h3{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding-bottom:9px;border-bottom:2.5px solid var(--ink);font:800 clamp(19px,1.55vw,24px)/1.05 var(--f-d);font-stretch:112%;text-transform:uppercase}
 .films__c small{font:500 11px/1.2 var(--f-m);letter-spacing:.04em;text-transform:none}

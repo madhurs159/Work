@@ -71,7 +71,8 @@ export function initHelix(canvas, names, opt = {}) {
   if (!gl) gl = canvas.getContext('webgl', attrs);
   if (!gl) return null;
 
-  const N = names.length, SEG = 28, DA = 0.8, DY = 0.235, R = 1, W0 = 0.74, H0 = W0 * 0.8;
+  const N = names.length, SEG = 28, DA = 0.86, DY = 0.17, R = 1, W0 = 0.84, H0 = W0 * 0.5625;   // 16:9 prints
+  const PW = 0.576, PH = 0.72, BD = 0.034 * W0, tall = opt.tall || [];   // 4:5 prints from vertical films; one paper border for both
   const TY = [-1.13, -1.3];   // where the title sheet stands on the axis: desktop, phone
   const still = !!opt.still;
   let prog, loc, buf, tex = [], loaded = new Float32Array(N), wanted = false;
@@ -118,13 +119,16 @@ export function initHelix(canvas, names, opt = {}) {
     const split = t => { const i = t.lastIndexOf(' '); return two && i > 0 ? [t.slice(0, i), t.slice(i + 1)] : [t]; };
     const font = px => { x.font = `900 expanded ${px}px Archivo, system-ui, sans-serif`; if ('fontStretch' in x) x.fontStretch = 'expanded'; if ('letterSpacing' in x) x.letterSpacing = (-0.02 * px).toFixed(2) + 'px'; };
     font(100);
+    // one size for every title, set by the widest short line; a rare long line is set smaller on its own
     let mw = 1;
-    for (const t of titles) for (const l of split(t)) mw = Math.max(mw, x.measureText(l).width);
-    const fs = Math.floor(100 * cw * 0.97 / mw), lines = split(text), lh = fs * 0.8, ch = Math.ceil(lines.length * lh + fs * 0.08);
+    for (const t of titles) for (const l of split(t)) if (l.length <= 13) mw = Math.max(mw, x.measureText(l).width);
+    if (mw === 1) for (const t of titles) for (const l of split(t)) mw = Math.max(mw, x.measureText(l).width);
+    const fit = l => Math.min(1, mw / x.measureText(l).width);
+    const fs = Math.floor(100 * cw * 0.97 / mw), lines = split(text).map(l => [l, fit(l)]), lh = fs * 0.8, ch = Math.ceil((two ? 2 : 1) * lh + fs * 0.08);
     if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
     x.clearRect(0, 0, cw, ch);
-    font(fs); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
-    lines.forEach((l, i) => x.fillText(l, cw / 2, fs * 0.75 + i * lh));
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+    lines.forEach(([l, k], i) => { font(Math.floor(fs * k)); x.fillText(l, cw / 2, fs * 0.75 + i * lh); });
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, gl.ALPHA, gl.UNSIGNED_BYTE, c);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -168,7 +172,7 @@ export function initHelix(canvas, names, opt = {}) {
     W = canvas.clientWidth || 1; H = canvas.clientHeight || 1;
     const asp = W / H;
     wide = asp > 1.05;
-    camZ = 4.2 + Math.max(0, 1.3 - asp) * 3.7;
+    camZ = 3.55 + Math.max(0, 1.3 - asp) * 3.3;
     // the title takes nine tenths of what the screen shows at its depth
     tw = Math.min(5.2, 0.567 * (camZ + 0.36) * asp);
     VP = mul(persp(34 * Math.PI / 180, asp, 0.1, 40), trans(0, 0, -camZ));
@@ -202,7 +206,8 @@ export function initHelix(canvas, names, opt = {}) {
       const i = ((c % N) + N) % N, d = card(c);
       gl.bindTexture(gl.TEXTURE_2D, tex[i]);
       gl.uniform1f(loc.uA, d.a); gl.uniform1f(loc.uY, d.y); gl.uniform1f(loc.uR, d.r);
-      gl.uniform1f(loc.uW, W0 * (1 + 0.16 * d.w)); gl.uniform1f(loc.uH, H0 * (1 + 0.16 * d.w));
+      const pw = tall[i] ? PW : W0, ph = tall[i] ? PH : H0;
+      gl.uniform1f(loc.uW, pw * (1 + 0.16 * d.w)); gl.uniform1f(loc.uH, ph * (1 + 0.16 * d.w)); gl.uniform2f(loc.uB, BD / pw, BD / ph);
       gl.uniform1f(loc.uFocus, d.w); gl.uniform1f(loc.uLoaded, loaded[i]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 2 * (SEG + 1));
     }
@@ -216,7 +221,10 @@ export function initHelix(canvas, names, opt = {}) {
       gl.uniform1f(loc2.uT, e); gl.uniform1f(loc2.uAlpha, smooth(Math.max(0, Math.min(1, intro * 2.2 - 1.1))));
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tB);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tA);
+      // on a wide screen prints pass in front of the title; on a narrow one it stays on top, where it can be read
+      if (!wide) gl.disable(gl.DEPTH_TEST);
       gl.depthMask(false); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 2 * (SEG + 1)); gl.depthMask(true);
+      gl.enable(gl.DEPTH_TEST);
     }
   }
   // which print is under a point of the screen: the nearest one that faces the viewer
@@ -230,9 +238,9 @@ export function initHelix(canvas, names, opt = {}) {
       const p = [Math.sin(d.a) * d.r, d.y, Math.cos(d.a) * d.r];
       const x = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], y = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
       const sx = rc.left + (x / w * 0.5 + 0.5) * rc.width, sy = rc.top + (1 - (y / w * 0.5 + 0.5)) * rc.height;
-      const half = (H0 * 0.6 / w) * (rc.height / 2) / Math.tan(17 * Math.PI / 180);
+      const half = (W0 * 0.5 / w) * (rc.height / 2) / Math.tan(17 * Math.PI / 180);
       const dist = Math.hypot(px - sx, py - sy);
-      if (dist < half * 1.25 && dist < bd) { bd = dist; best = c; }
+      if (dist < half * 1.1 && dist < bd) { bd = dist; best = c; }
     }
     return best;
   }

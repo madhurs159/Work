@@ -160,18 +160,51 @@ if (FINE && !RM) $$('[data-tilt]').forEach(el => {
   el.addEventListener('pointerleave', () => { el.classList.remove('tilting'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
 });
 
-/* ---------- the work: a spiral of prints ---------- */
+/* ---------- the films: a player on the page ---------- */
+// Another site's player cannot load inside a framed preview, so there a film's link opens it on YouTube.
+const FRAMED = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+const player = $('[data-player]');
+// a film plays here when it is on YouTube (data-yt) or Google Drive (data-gd); data-v marks a vertical film
+function play(a) {
+  if (!player || FRAMED || typeof player.showModal !== 'function') return false;
+  const { yt, gd } = a.dataset, title = a.dataset.title || a.textContent.trim();
+  const box = $('[data-player-frame]', player), f = document.createElement('iframe');
+  f.src = yt ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0&playsinline=1' : 'https://drive.google.com/file/d/' + encodeURIComponent(gd) + '/preview';
+  f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.replaceChildren(f);
+  player.classList.toggle('player--v', a.hasAttribute('data-v'));
+  $('[data-player-ttl]', player).textContent = title;
+  const out = $('[data-player-out]', player);
+  out.href = a.href; out.textContent = yt ? 'Open on YouTube' : 'Open on Google Drive';
+  player.showModal();
+  return true;
+}
+if (player) {
+  player.addEventListener('close', () => $('[data-player-frame]', player).replaceChildren());
+  player.addEventListener('click', e => { if (e.target === player) player.close(); });
+  $('[data-player-close]', player).addEventListener('click', () => player.close());
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest ? e.target.closest('a[data-yt],a[data-gd]') : null;
+  if (a && play(a)) e.preventDefault();
+});
+
+/* ---------- the work: a spiral of stills from the films ---------- */
 const work = $('#work'), cvs = $('[data-helix]');
-const kinds = $$('[data-work-list] li').map(li => ({ t: $('h3', li).textContent, m: $('p', li).textContent, shots: li.dataset.shots.split(' ') }));
+// each film's link says where it plays (see play); data-tall: its stills are 4:5
+const kinds = $$('[data-work-list] > li').map(li => ({ t: $('h3', li).textContent, m: $('p', li).textContent, a: $('a', li), tall: li.hasAttribute('data-tall'), shots: li.dataset.shots.split(' ') }));
 const shots = [];
-kinds.forEach((k, ki) => k.shots.forEach(n => shots.push({ n, kind: ki })));
+kinds.forEach((k, ki) => k.shots.forEach(n => shots.push({ n, kind: ki, tall: k.tall })));
+work.style.setProperty('--n', shots.length);
+$$('[data-work-count]').forEach(el => { el.textContent = String(kinds.length).padStart(2, '0'); });
 let helix = null;
-try { helix = initHelix(cvs, shots.map(s => s.n), { small: phone(), still: RM, titles: kinds.map(k => k.t) }); } catch (e) { helix = null; }
+try { helix = initHelix(cvs, shots.map(s => s.n), { small: phone(), still: RM, titles: [...new Set(kinds.map(k => k.t))], tall: shots.map(x => x.tall) }); } catch (e) { helix = null; }
 if (helix) {
   document.documentElement.classList.add('gl');
   const typed = helix.typed();
   if (typed) { document.documentElement.classList.add('gl-type'); if (document.fonts) document.fonts.ready.then(() => helix.repaint()); }
-  const N = shots.length, ttl = $('[data-work-ttl]'), meta = $('[data-work-meta]'), num = $('[data-work-n]'), scale = $('[data-work-scale]');
+  const N = shots.length, ttl = $('[data-work-ttl]'), meta = $('[data-work-meta]'), num = $('[data-work-n]'), scale = $('[data-work-scale]'), playA = $('[data-work-play]'), playL = $('[data-work-play-label]');
   scale.innerHTML = '<i></i>'.repeat(N);
   const ticks = $$('i', scale);
   let top = 0, total = 1, seen = false, near = false, cur = -1, kind = -1, token = 0;
@@ -180,6 +213,12 @@ if (helix) {
   const setKind = ki => {
     const k = kinds[ki], my = ++token;
     num.textContent = String(ki + 1).padStart(2, '0'); meta.textContent = k.m;
+    const src = k.a, here = !!(src.dataset.yt || src.dataset.gd);
+    playA.href = src.href; playA.dataset.title = k.t;
+    for (const n of ['yt', 'gd', 'v']) { if (src.dataset[n] != null) playA.dataset[n] = src.dataset[n]; else delete playA.dataset[n]; }
+    playL.textContent = here ? 'Play the film' : 'Watch on Instagram';
+    playA.setAttribute('aria-label', here ? 'Play ' + k.t : 'Watch ' + k.t + ' on Instagram');
+    if (kind >= 0 && kinds[kind].t === k.t) return;   // the next film of the same client keeps its title
     ttl.getAnimations().forEach(a => a.cancel());
     if (typed) { ttl.textContent = k.t; helix.title(k.t, kind < 0); return; }
     if (RM || kind < 0) { ttl.textContent = k.t; return; }
@@ -208,13 +247,19 @@ if (helix) {
     work.addEventListener('pointermove', e => helix.pointer(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
     work.addEventListener('pointerleave', () => helix.pointer(0, 0));
   }
-  // a sideways drag scrubs the spiral; a click on a print brings it to the front
+  // a sideways drag scrubs the spiral; a click on a print brings it to the front, and on the front print plays its film
   let d = null;
+  const front = (x, y) => { const k = helix.pick(x, y); return k != null && k === Math.round(helix.focus()) ? k : null; };
+  cvs.addEventListener('pointermove', e => { if (!d) cvs.dataset.cur = front(e.clientX, e.clientY) != null ? 'PLAY' : 'DRAG'; });
   cvs.addEventListener('pointerdown', e => { if (e.button) return; d = { x: e.clientX, moved: 0 }; cvs.classList.add('grab'); });
   addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x; d.x = e.clientX; d.moved += Math.abs(dx); if (dx) scrollBy({ top: -dx * (phone() ? 3.2 : 1.7), behavior: 'instant' }); });
   const up = e => {
     if (!d) return;
-    if (d.moved < 6 && e.type === 'pointerup') { const k = helix.pick(e.clientX, e.clientY); if (k != null && k >= 0 && k < N) scrollTo({ top: top + (k / (N - 1)) * total + 1, behavior: RM ? 'instant' : 'smooth' }); }
+    if (d.moved < 6 && e.type === 'pointerup') {
+      const k = helix.pick(e.clientX, e.clientY);
+      if (k != null && k === Math.round(helix.focus())) playA.click();
+      else if (k != null && k >= 0 && k < N) scrollTo({ top: top + (k / (N - 1)) * total + 1, behavior: RM ? 'instant' : 'smooth' });
+    }
     d = null; cvs.classList.remove('grab');
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);

@@ -93,7 +93,7 @@ export function initHelix(canvas, items, opt = {}) {
   const mixes = new Float32Array(N);
   let frontC = -1, frontT = 0;
   // U: the height of a 16:9 print, in world units; TK: how much taller a 4:5 print stands; base: the floor of the row
-  let W = 1, H = 1, VP = null, M = null, camZ = 3.5, wide = true, VH = 2, U = 0.7, TK = 1.25, base = -0.4, ty = -0.8;
+  let W = 1, H = 1, VP = null, M = null, camZ = 3.5, wide = true, two = false, VH = 2, U = 0.7, U0 = 0.7, TK = 1.25, base = -0.4, ty = -0.8;
   const titles = (opt.titles || []).map(t => t.toUpperCase());
   let prog2 = null, loc2 = null, tA = null, tB = null, tCur = '', tNext = '', tT = 1, tRatio = 0.1, tw = 4, tMode = '', tCv = null;
   const pw = i => tall[i] ? U * TK * 0.8 : U * 16 / 9, ph = i => tall[i] ? U * TK : U;
@@ -129,9 +129,9 @@ export function initHelix(canvas, items, opt = {}) {
     if (prog2) { tA = gl.createTexture(); tB = gl.createTexture(); tMode = ''; }
     if (wanted) fetchAll();
   }
-  // type is set on a 2D canvas and kept as an alpha texture; a phone gets the title on two lines
+  // type is set on a 2D canvas and kept as an alpha texture; an upright screen gets the title on two lines
   function paint(texture, text) {
-    const two = !wide, cw = opt.small ? 1024 : 2560;
+    const cw = opt.small ? 1024 : 2560;
     const c = tCv || (tCv = document.createElement('canvas')), x = c.getContext('2d');
     const split = t => { const i = t.lastIndexOf(' '); return two && i > 0 ? [t.slice(0, i), t.slice(i + 1)] : [t]; };
     const font = px => { x.font = `900 expanded ${px}px Archivo, system-ui, sans-serif`; if ('fontStretch' in x) x.fontStretch = 'expanded'; if ('letterSpacing' in x) x.letterSpacing = (-0.02 * px).toFixed(2) + 'px'; };
@@ -157,7 +157,7 @@ export function initHelix(canvas, items, opt = {}) {
   function repaint() {
     if (!prog2 || gl.isContextLost()) return;
     paint(tA, tT < 1 ? tCur : tNext || tCur); paint(tB, tNext || tCur);
-    tMode = wide ? 'w' : 'n';
+    tMode = two ? 'n' : 'w';
   }
   function title(text, now) {
     if (!prog2) return;
@@ -188,20 +188,23 @@ export function initHelix(canvas, items, opt = {}) {
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     W = canvas.clientWidth || 1; H = canvas.clientHeight || 1;
     const asp = W / H;
-    wide = asp > 1.05;
+    wide = asp > 1.05; two = asp < 0.8;
     camZ = 3.55 + Math.max(0, 1.3 - asp) * 3.3;
     VH = 2 * camZ * Math.tan(17 * Math.PI / 180);
     const VW = VH * asp;
     // a 16:9 print in front takes some two fifths of a wide screen and three quarters of an upright one
     TK = wide ? 1.18 : 1.6;
-    U = Math.min(VH * 0.36, VW * (wide ? 0.44 : 0.74) * 0.5625 / FOC);
+    U0 = U = Math.min(VH * 0.36, VW * (wide ? 0.44 : 0.74) * 0.5625 / FOC);
     tw = Math.min(5.2, VW * (wide ? 0.8 : 0.92));
     VP = mul(persp(34 * Math.PI / 180, asp, 0.1, 40), trans(0, 0, -camZ));
   }
   // from the top: the controls, the tallest print in front, a gap, the title; the stack sits in the middle of the room left
   const layout = () => {
     const top = VH / 2 - VH * (wide ? 0.25 : 0.31), bot = -VH / 2 + VH * (wide ? 0.08 : 0.09);
-    const tallH = U * TK * FOC, th = tw * tRatio, gap = VH * 0.035;
+    const th = tw * tRatio, gap = VH * 0.035;
+    // a window too short for the tallest print, the gap and the title gets smaller prints, never a title past the floor
+    U = Math.min(U0, (top - bot - gap - th) / (TK * FOC));
+    const tallH = U * TK * FOC;
     base = top - Math.max(0, top - bot - tallH - gap - th) / 2 - tallH;
     ty = base - gap - th / 2;
   };
@@ -254,7 +257,7 @@ export function initHelix(canvas, items, opt = {}) {
     }
     // the title stands under the row, clear of every print
     if (prog2 && tNext) {
-      if (tMode !== (wide ? 'w' : 'n')) repaint();
+      if (tMode !== (two ? 'n' : 'w')) repaint();
       if (tT < 1) tT = Math.min(1, tT + dt / 620);
       const e = 1 - Math.pow(1 - tT, 3);
       gl.useProgram(prog2);

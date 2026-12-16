@@ -214,36 +214,32 @@ if (featV) {
   featSync();
 }
 
-/* ---------- the work: a spiral of stills from the films ---------- */
+/* ---------- the work: a row of prints from the films, in 3D ---------- */
 const work = $('#work'), cvs = $('[data-helix]');
 // each film's link says where it plays (see play); data-tall: its stills are 4:5
 const kinds = $$('[data-work-list] > li').map(li => ({ li, cat: li.dataset.cat, t: $('h3', li).textContent, m: $('p', li).textContent, a: $('a', li), tall: li.hasAttribute('data-tall'), shots: li.dataset.shots.split(' ') }));
-const shots = [];
-kinds.forEach((k, ki) => k.shots.forEach(n => shots.push({ n, kind: ki, tall: k.tall })));
 const pad2 = n => String(n).padStart(2, '0');
-// the buttons over the spiral show one kind of film: view holds its prints, vk its films
-let view = shots.map((_, i) => i), vk = kinds.map((_, i) => i);
-const showCount = () => $$('[data-work-count]').forEach(el => { el.textContent = pad2(vk.length); });
-work.style.setProperty('--n', shots.length);
+// the buttons over the row show one kind of film: view holds its films, in order
+let view = kinds.map((_, i) => i);
+const showCount = () => $$('[data-work-count]').forEach(el => { el.textContent = pad2(view.length); });
+work.style.setProperty('--n', view.length);
 showCount();
-// without the spiral, the buttons filter the cards
+// without WebGL, the buttons filter the cards
 let workCat = cat => { kinds.forEach(k => { k.li.hidden = !(cat === 'all' || k.cat === cat); }); };
 let helix = null;
-try { helix = initHelix(cvs, shots.map(s => s.n), { small: phone(), still: RM, titles: [...new Set(kinds.map(k => k.t))], tall: shots.map(x => x.tall) }); } catch (e) { helix = null; }
+try { helix = initHelix(cvs, kinds.map(k => ({ stills: k.shots, tall: k.tall })), { small: phone(), still: RM, titles: [...new Set(kinds.map(k => k.t))] }); } catch (e) { helix = null; }
 if (helix) {
   document.documentElement.classList.add('gl');
   const typed = helix.typed();
   if (typed) { document.documentElement.classList.add('gl-type'); if (document.fonts) document.fonts.ready.then(() => helix.repaint()); }
-  let N = shots.length, ticks = [];
-  const ttl = $('[data-work-ttl]'), meta = $('[data-work-meta]'), num = $('[data-work-n]'), scale = $('[data-work-scale]'), playA = $('[data-work-play]'), playL = $('[data-work-play-label]');
-  const setTicks = () => { scale.innerHTML = '<i></i>'.repeat(N); ticks = $$('i', scale); };
-  setTicks();
+  let N = view.length;
+  const ttl = $('[data-work-ttl]'), meta = $('[data-work-meta]'), num = $('[data-work-n]'), playA = $('[data-work-play]'), playL = $('[data-work-play-label]');
   let top = 0, total = 1, seen = false, near = false, cur = -1, kind = -1, token = 0;
   const measure = () => { top = work.offsetTop; total = Math.max(1, work.offsetHeight - innerHeight); helix.resize(); };
   onResize.push(measure);
   const setKind = ki => {
     const k = kinds[ki], my = ++token;
-    num.textContent = pad2(vk.indexOf(ki) + 1); meta.textContent = k.m;
+    num.textContent = pad2(view.indexOf(ki) + 1); meta.textContent = k.m;
     const src = k.a, here = !!(src.dataset.yt || src.dataset.gd || src.dataset.src);
     playA.href = src.href; playA.dataset.title = k.t;
     for (const n of ['yt', 'gd', 'v', 'src']) { if (src.dataset[n] != null) playA.dataset[n] = src.dataset[n]; else delete playA.dataset[n]; }
@@ -271,8 +267,8 @@ if (helix) {
     helix.frame(now, dt);
     const c = clamp(Math.round(helix.focus()), 0, N - 1);
     if (c !== cur) {
-      cur = c; ticks.forEach((t, i) => t.classList.toggle('on', i === c));
-      const ki = shots[view[c]].kind;
+      cur = c;
+      const ki = view[c];
       if (ki !== kind) { setKind(ki); kind = ki; }
     }
   });
@@ -280,7 +276,7 @@ if (helix) {
     work.addEventListener('pointermove', e => helix.pointer(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
     work.addEventListener('pointerleave', () => helix.pointer(0, 0));
   }
-  // a sideways drag scrubs the spiral; a click on a print brings it to the front, and on the front print plays its film
+  // a sideways drag slides the row; a click on a print brings it to the front, and on the front print plays its film
   let d = null;
   const front = (x, y) => { const k = helix.pick(x, y); return k != null && k === Math.round(helix.focus()) ? k : null; };
   cvs.addEventListener('pointermove', e => { if (!d) cvs.dataset.cur = front(e.clientX, e.clientY) != null ? 'PLAY' : 'DRAG'; });
@@ -296,18 +292,17 @@ if (helix) {
     d = null; cvs.classList.remove('grab');
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  // one kind of film: the spiral holds only its prints, shortens to fit them, and starts again from the first
+  // one kind of film: the row holds only its films, the section shortens to fit them, and starts again from the first
   workCat = cat => {
-    view = []; shots.forEach((s, i) => { if (cat === 'all' || kinds[s.kind].cat === cat) view.push(i); });
-    vk = [...new Set(view.map(i => shots[i].kind))];
-    N = view.length; work.style.setProperty('--n', N); showCount(); setTicks();
+    view = kinds.map((k, i) => cat === 'all' || k.cat === cat ? i : -1).filter(i => i >= 0);
+    N = view.length; work.style.setProperty('--n', N); showCount();
     helix.only(view); measure();
     cur = -1; kind = -1;
     scrollTo({ top, behavior: 'instant' });
   };
 }
 
-/* ---------- kinds of film: the buttons over the spiral and over the index ---------- */
+/* ---------- kinds of film: the buttons over the row and over the index ---------- */
 const filmsG = $('[data-films]');
 const filmsCat = cat => {
   $$('.films__c', filmsG).forEach(g => {

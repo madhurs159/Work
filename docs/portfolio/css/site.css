@@ -187,7 +187,7 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .kinds strong{font:800 16.5px/1.2 var(--f-d);font-stretch:112%;text-transform:uppercase}
 .kinds span{grid-column:2;font-size:14.5px;line-height:1.4;color:rgba(13,13,12,.76)}
 
-/* ---------- 04 work: a spiral of prints in 3D ---------- */
+/* ---------- 04 work: a row of prints in 3D ---------- */
 .work{background:var(--ink)}
 .gl .work{height:calc(100vh + var(--n,12) * 22vh)}
 .work > .bg{bottom:auto;height:calc(var(--tear) + 2px)}
@@ -199,7 +199,7 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .gl .work__gl{display:block}
 .work__ui{position:relative;z-index:2;pointer-events:none;padding:84px var(--pad) 0}
 .gl .work__ui{position:absolute;inset:0;padding:0}
-/* over the spiral: the film on show at the left, the kinds of film at the right; stacked on an upright screen */
+/* over the row: the film on show at the left, the kinds of film at the right; stacked on an upright screen */
 .work__side{margin-top:22px}
 .gl .work__top{position:absolute;left:var(--pad);right:var(--pad);top:84px;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:24px}
 .work__head{display:none}
@@ -213,10 +213,6 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .work__ttl span{display:block;white-space:nowrap}
 .work__meta{margin-top:12px}
 .gl .work__meta{margin:0}
-.work__scale{display:none}
-.gl .work__scale{position:absolute;right:var(--pad);bottom:58px;display:flex;gap:7px;align-items:flex-end;height:28px}
-.work__scale i{width:1.5px;height:10px;background:currentColor;opacity:.4;transition:height .3s var(--e-out),opacity .3s,background-color .3s}
-.work__scale i.on{height:28px;opacity:1;background:var(--red)}
 .work__idx,.work__hint{display:none}
 .gl .work__idx,.gl .work__hint{display:block}
 .gl .work__hint{opacity:.7}
@@ -230,15 +226,12 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .work__list p{font-size:14.5px;line-height:1.4;margin:0 2px}
 .gl .work__list{display:none}
 .gl.gl-type .work__ttl{left:0;right:auto;bottom:0;width:1px;height:1px;padding:0;clip-path:inset(50%)}
-.gl.gl-type .work__scale{right:var(--pad);top:50%;bottom:auto;height:auto;flex-direction:column;align-items:flex-end;gap:8px;transform:translateY(-50%)}
-.gl.gl-type .work__scale i{width:10px;height:1.5px;transition:width .3s var(--e-out),opacity .3s,background-color .3s}
-.gl.gl-type .work__scale i.on{width:30px;height:1.5px}
 .gl .work:not(.gl-ready) .work__ttl,.gl .work:not(.gl-ready) .work__head,.gl .work:not(.gl-ready) .work__side{opacity:0}
 .work__ttl,.work__head{transition:opacity .5s}
 .work__side{transition:opacity .5s}
 .work__list li[hidden],.films__c[hidden]{display:none}
 
-/* kinds of film: a row of toggles, over the spiral and over the index */
+/* kinds of film: a row of toggles, over the prints and over the index */
 .cats{display:flex;flex-wrap:wrap;gap:8px}
 .cats button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid;border-radius:0;font:600 11px/1 var(--f-m);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:transform .16s var(--e-out),background-color .2s,color .2s,border-color .2s}
 .cats b{font-weight:500;opacity:.55}
@@ -401,12 +394,11 @@ html.js .in .tags li,html.js .tags.in li{opacity:1;scale:1}
   .gl .work__top{top:70px;flex-direction:column;gap:14px}
   .gl .work__side{justify-items:stretch}
   .gl .work__hint{display:none}
-  /* one row of kinds that slides sideways, so the film on show stays clear of the spiral */
+  /* one row of kinds that slides sideways, so the film on show stays clear of the prints */
   .gl .work__side .cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
   .gl .work__side .cats::-webkit-scrollbar{display:none}
   .work__ttl{font-size:12.6vw}
   .gl .work__ttl{bottom:calc(13svh + 30px)}
-  .gl .work__scale{bottom:48px}
   .work__glow{background:radial-gradient(70% 36% at 50% 44%,rgba(255,255,255,.15),rgba(255,255,255,0) 70%)}
   .how{padding:calc(var(--tear) + 8vh) 0 calc(var(--tear) + 9vh)}
   .proc{margin-top:12vh}

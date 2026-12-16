@@ -163,9 +163,9 @@ html.js .hero:not(.on) .note path{stroke-dashoffset:1}
 .marq__t svg{flex:none;width:.4em;height:.4em;fill:var(--red)}
 .marq--a{top:9%}
 .marq--b{bottom:7%;color:transparent;-webkit-text-stroke:1.5px var(--paper-hi)}
-.band__cut{z-index:2;left:50%;bottom:-30px;height:112%;aspect-ratio:936/1363;transform:translate3d(-50%,calc(var(--bp,0) * -7vh),0) rotate(calc(-4deg + var(--bp,0) * 7deg))}
+.band__cut{z-index:2;left:50%;bottom:-30px;height:min(100%,84vw);aspect-ratio:1490/1363;transform:translate3d(-50%,calc(var(--bp,0) * -7vh),0) rotate(calc(-4deg + var(--bp,0) * 7deg))}
 .band__cut .cut__sticker{transform:translate(calc(-1.5% + var(--bp,0) * 3%),-1%) scale(1.03)}
-.band__cut .cut__ghost{-webkit-mask:url(../img/rig-s.webp) center/100% 100% no-repeat;mask:url(../img/rig-s.webp) center/100% 100% no-repeat}
+.band__cut .cut__ghost{-webkit-mask:url(../img/cam-s.webp) center/100% 100% no-repeat;mask:url(../img/cam-s.webp) center/100% 100% no-repeat}
 
 /* ---------- 03 hello ---------- */
 .hello{padding:calc(var(--tear) + 9vh) 0 calc(var(--tear) + 7vh)}
@@ -383,7 +383,7 @@ html.js .in .tags li,html.js .tags.in li{opacity:1;scale:1}
   .band{height:clamp(340px,58vh,500px)}
   .marq__t{font-size:25vw}
   .marq--a{top:5%}
-  .band__cut{height:84%;left:64%}
+  .band__cut{height:min(66%,84vw);left:50%}
   .hello{padding:calc(var(--tear) + 7vh) 0 calc(var(--tear) + 9vh)}
   .hello__g{grid-template-columns:1fr;gap:38px}
   .hello__txt{order:-1}

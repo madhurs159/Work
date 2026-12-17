@@ -28,6 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip:focus{top:12px}
 .wrap{position:relative;z-index:1;width:min(100% - 2 * var(--pad),1360px);margin-inline:auto}
 .mono{font:500 11.5px/1.45 var(--f-m);letter-spacing:.09em;text-transform:uppercase}
+.contact__direct a[href^="mailto:"]{text-transform:none;letter-spacing:.03em}
 
 /* ---------- sheets: every section is a sheet of paper; its top edge is torn and lies over the sheet above ---------- */
 .sec{position:relative;z-index:0;isolation:isolate;overflow-x:clip}

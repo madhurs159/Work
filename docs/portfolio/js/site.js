@@ -3,7 +3,7 @@ import { initHelix } from './helix.js';
 
 // CLIENT FILE: where a quote request goes. WhatsApp number with country code, digits only (for example
 // "9198XXXXXXXX"), or an email address. With both empty the form says plainly that nothing was sent.
-const SITE = { whatsapp: '919717297059', email: 'madhurs159@gmail.com' };
+const SITE = { whatsapp: '919315937731', email: 'madhurs159@gmail.com' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

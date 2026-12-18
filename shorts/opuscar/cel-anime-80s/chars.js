@@ -284,7 +284,7 @@ function earK(g, P, x, y, s = 1) {
 function head(g, P, o = {}) {
   const kind = o.kind || 'arjun', view = o.view || 'q', V = VIEWS[view], Hh = HAIR[view];
   const E = { ...EXPR[o.expr || 'neutral'], ...(o.E || {}) }; E.plain = true;
-  const eh = (kind === 'old' ? .66 : kind === 'cond' ? .7 : 1.02) * (o.desi?.eye ?? 1);
+  const eh = (kind === 'old' ? (o.young ? .92 : .66) : kind === 'cond' ? .7 : 1.02) * (o.desi?.eye ?? 1);
   const rim = o.rim, lx = o.light?.[0] ?? -1, ly = o.light?.[1] ?? -.8, SO = k => [lx * k, ly * k];
   const hairSt = { f: P.hair.f, s: P.hair.s, h: P.hair.h, l: P.hair.l, lw: LH, rim };
   if (kind === 'old') cel(g, HOOD[view].back, { f: P.sari.s, s: mix(P.sari.s, P.sari.l, .5), so: SO(16), l: P.sari.l, lw: LW });
@@ -304,11 +304,11 @@ function head(g, P, o = {}) {
       else gg.fillRect(-120, -120, 240, kind === 'old' ? 66 : view === 'side' ? 58 : 62);
     } });
   if (kind === 'arjun') for (const [x, y, rx, ry] of V.blush) { g.fillStyle = rgba(P.blush, (o.blush ?? E.blush ?? .16)); g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill(); }
-  if (kind === 'old' && WRINK[view]) for (const w of WRINK[view]) line(g, w, mix(P.skin.l, P.skin.f, .3), LS * .85);
+  if (kind === 'old' && !o.young && WRINK[view]) for (const w of WRINK[view]) line(g, w, mix(P.skin.l, P.skin.f, .3), LS * .85);
   if (E.gloom) { g.save(); g.clip(path(V.face, true)); g.fillStyle = rgba('#1a2a6a', .3 * E.gloom); g.fillRect(-120, -120, 240, 152);
     g.strokeStyle = rgba('#141a5a', .75 * E.gloom); g.lineWidth = 1.6 * LWK.k; for (let i = 0; i < 10; i++) { const x = -58 + i * 12.5; g.beginPath(); g.moveTo(x, -66); g.lineTo(x, -10 + (i * 7 % 3) * 9); g.stroke(); } g.restore(); }
   V.nose(P)(g);
-  if (V.mouth) mouth(g, P, V.mouth.x, V.mouth.y, V.mouth.w * (kind === 'old' ? 1.75 : 1.15), E.mouth, V.mouth.fs);
+  if (V.mouth) mouth(g, P, V.mouth.x, V.mouth.y, V.mouth.w * (kind === 'old' ? (o.young ? 1.25 : 1.75) : 1.15), E.mouth, V.mouth.fs);
   else sideMouth(g, P, E.mouth);
   // desi look (long6+): stubble, moustache. desi: { stubble: 0..1, mush: 1, eye: scale }
   if (o.desi && V.mouth) { const D = o.desi, mx = V.mouth.x, my = V.mouth.y, mw = V.mouth.w * 1.6;
